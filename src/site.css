@@ -57,8 +57,25 @@
   --color-night: #0C0D1A;
   --color-slate: #4A4D66;     /* secondary text on white */
   --color-white: #FAFAFC;
+  --color-band: #0C0D1A;      /* the night band: stays dark in both modes */
   --ease-snap: cubic-bezier(.2, .9, .1, 1);
 }
+
+/* Dark mode: set by the sun/moon switch (html[data-mode="dark"]). Cobalt fields stay cobalt. */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --color-night: #ECEDF7;     /* text */
+  --color-white: #0B0C17;     /* ground */
+  --color-slate: #A4A7C2;     /* secondary text */
+  --color-tint: #161935;      /* plate ground */
+  --color-line: #2A2D4A;      /* rules */
+  --color-band: #161830;      /* night band, lifted off the ground */
+  --color-base-100: #0B0C17;
+  --color-base-200: #161935;
+  --color-base-300: #2A2D4A;
+  --color-base-content: #ECEDF7;
+}
+html.mode-anim, html.mode-anim body, html.mode-anim .topbar, html.mode-anim .night, html.mode-anim .fig, html.mode-anim .case, html.mode-anim .row { transition: background-color .5s var(--ease-snap), color .5s var(--ease-snap), border-color .5s var(--ease-snap); }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
@@ -114,16 +131,16 @@
   .plate svg.mk { position: absolute; inset: 0; width: 100%; height: 100%; }
   .plate .stroke { fill: none; stroke: var(--color-cobalt); stroke-width: 12; stroke-linejoin: miter; stroke-linecap: butt; transition: stroke-width .5s var(--ease-snap); }
   .plate .cons .r, .plate .cons .axis, .plate .cons .node, .plate .cons text { opacity: 0; transition: opacity .4s var(--ease-snap); }
-  .plate .cons line, .plate .cons circle.r { stroke: var(--color-base-300); stroke-width: .3; fill: none; }
+  .plate .cons line, .plate .cons circle.r { stroke: #DADDF5; stroke-width: .3; fill: none; }
   .plate .cons .axis { stroke: var(--color-cobalt); stroke-width: .3; stroke-dasharray: 1.2 1.2; }
   .plate .cons .node { fill: #fff; stroke: var(--color-cobalt); stroke-width: .5; }
   .plate .cons text { font-family: var(--font-mono); font-size: 2.6px; fill: var(--color-cobalt); }
   .plate[data-view="grid"] .cons .r, .plate[data-view="grid"] .cons .axis, .plate[data-view="grid"] .cons .node, .plate[data-view="grid"] .cons text { opacity: 1; }
   .plate[data-view="grid"] .stroke { stroke-width: .9; }
-  .plate .code { position: absolute; inset: 0; background: var(--color-night); color: #E6E8FF; padding: clamp(1rem, 3vw, 2rem); font-family: var(--font-mono); font-size: clamp(.8rem, 1.3vw, .98rem); line-height: 1.7; white-space: pre-wrap; overflow: auto; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease-snap), visibility 0s .35s; }
+  .plate .code { position: absolute; inset: 0; background: #0C0D1A; color: #E6E8FF; padding: clamp(1rem, 3vw, 2rem); font-family: var(--font-mono); font-size: clamp(.8rem, 1.3vw, .98rem); line-height: 1.7; white-space: pre-wrap; overflow: auto; opacity: 0; visibility: hidden; transition: opacity .35s var(--ease-snap), visibility 0s .35s; }
   .plate[data-view="code"] .code { opacity: 1; visibility: visible; transition: opacity .35s var(--ease-snap); }
   .code .t { color: #8C96FF; } .code .a { color: #C9CDFF; } .code .v { color: #fff; } .code .c { color: #8A8DA8; }
-  .plate-cap { position: absolute; right: .9rem; bottom: .8rem; background: #fff; padding: .25rem .45rem; }
+  .plate-cap { position: absolute; right: .9rem; bottom: .8rem; color: #4A4D66; background: #fff; padding: .25rem .45rem; }
   .plate[data-view="code"] .plate-cap { background: transparent; }
   .plate[data-view="code"] .plate-cap { color: #C9CDFF; }
   .js .plate.draw .stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s .25s var(--ease-snap) forwards; }
@@ -137,7 +154,7 @@
   .fig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .fig svg * { fill: none; stroke: var(--color-cobalt); stroke-width: 2; vector-effect: non-scaling-stroke; transition: stroke .45s var(--ease-snap), fill .45s var(--ease-snap); }
   .fig svg .f { fill: var(--color-cobalt); stroke: none; }
-  .fig .tag { position: absolute; left: .85rem; bottom: .85rem; z-index: 1; background: #fff; color: var(--color-night); padding: .3rem .55rem; }
+  .fig .tag { position: absolute; left: .85rem; bottom: .85rem; z-index: 1; background: var(--color-white); color: var(--color-night); padding: .3rem .55rem; }
   .case:hover .fig { background: var(--color-cobalt); }
   .case:hover .fig svg * { stroke: #fff; }
   .case:hover .fig svg .f { fill: #fff; }
@@ -154,11 +171,11 @@
   .steps li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding-block: .8rem; border-top: 1px solid var(--color-line); }
 
   /* Night band: brand to browser */
-  .night { background: var(--color-night); color: #fff; }
+  .night { background: var(--color-band); color: #fff; }
   .night ::selection { background: var(--color-cobalt); color: #fff; }
   .rail { position: relative; }
   .rail::before { content: ""; position: absolute; left: 0; right: 0; top: .7rem; height: 2px; background: var(--color-cobalt); }
-  .node { width: 1.4rem; height: 1.4rem; background: var(--color-night); border: 2px solid var(--color-cobalt); position: relative; }
+  .node { width: 1.4rem; height: 1.4rem; background: var(--color-band); border: 2px solid var(--color-cobalt); position: relative; }
   .node.end { background: var(--color-cobalt); }
   @media (max-width: 767px) {
     .rail::before { left: .6rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
@@ -188,7 +205,7 @@
 
 /* White buttons on cobalt, unlayered so they win over daisyUI */
 .btn-white { background: #fff; color: var(--color-cobalt); border-color: #fff; }
-.btn-white:hover { background: var(--color-night); color: #fff; border-color: var(--color-night); }
+.btn-white:hover { background: #0C0D1A; color: #fff; border-color: #0C0D1A; }
 .btn-line-white { background: transparent; color: #fff; border-color: #fff; }
 .btn-line-white:hover { background: #fff; color: var(--color-cobalt); }
 
@@ -197,11 +214,41 @@
 .switch input.btn:hover { border-color: #fff; }
 .switch input.btn:checked { --btn-bg: #fff; --btn-fg: var(--color-cobalt); --btn-border: #fff; background-color: #fff; color: var(--color-cobalt); border-color: #fff; }
 
+/* Day/night switch (the user's reference: sun in a cloudy sky, moon in a starry night). Unlayered. */
+.dn { --w: 4.6rem; --h: 2.15rem; --k: calc(var(--h) - 10px); position: relative; flex: none; width: var(--w); height: var(--h); padding: 3px; border-radius: 999px; background: #E3E7EF; box-shadow: inset 0 1px 2px rgb(12 13 26 / .22), 0 1px 0 rgb(255 255 255 / .9); cursor: pointer; }
+html[data-mode="dark"] .dn { background: #1C1F36; box-shadow: inset 0 1px 2px rgb(0 0 0 / .6), 0 1px 0 rgb(255 255 255 / .06); }
+.dn:focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 3px; }
+.dn-track { position: relative; display: block; width: 100%; height: 100%; border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 4px rgb(0 0 0 / .3); }
+.dn-day, .dn-night { position: absolute; inset: 0; transition: opacity .6s var(--ease-snap); }
+.dn-day { background: radial-gradient(circle at 21% 50%, #9DCCF7 0 26%, #86BEF3 26% 40%, #74B2EF 40% 56%, #62A5EA 56%); }
+.dn-night { opacity: 0; background: radial-gradient(circle at 79% 50%, #3B4058 0 26%, #30354B 26% 40%, #272B3F 40% 56%, #1C1F30 56%); }
+.dn svg { position: absolute; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1), opacity .5s; }
+.dn .clouds { right: -3px; bottom: -2px; width: 72%; height: 100%; }
+.dn .stars { left: 4px; top: 0; width: 62%; height: 100%; transform: translateY(-100%); opacity: 0; }
+.dn-knob { position: absolute; top: 2px; left: 2px; width: var(--k); height: var(--k); border-radius: 50%; transition: transform .7s cubic-bezier(.45, 1.45, .4, 1); }
+.dn-sun, .dn-moon { position: absolute; inset: 0; border-radius: 50%; transition: opacity .45s, transform .7s cubic-bezier(.45, 1.45, .4, 1); }
+.dn-sun { background: radial-gradient(circle at 35% 30%, #FFE27A, #F9C41C 70%); box-shadow: 0 1px 3px rgb(0 0 0 / .35), inset -1px -2px 2px rgb(160 100 0 / .18); }
+.dn-moon { opacity: 0; transform: rotate(-90deg); background: radial-gradient(circle at 35% 30%, #F0F2F5, #CDD2DA 75%); box-shadow: 0 1px 3px rgb(0 0 0 / .5), inset -1px -2px 2px rgb(0 0 0 / .12); }
+.dn-moon i { position: absolute; border-radius: 50%; background: #AEB5C2; box-shadow: inset 1px 1px 1px rgb(0 0 0 / .18); }
+.dn-moon i:nth-child(1) { width: 34%; height: 34%; left: 22%; top: 24%; }
+.dn-moon i:nth-child(2) { width: 22%; height: 22%; left: 58%; top: 52%; }
+.dn-moon i:nth-child(3) { width: 14%; height: 14%; left: 34%; top: 66%; }
+.dn[aria-checked="true"] .dn-knob { transform: translateX(calc(var(--w) - 10px - var(--k))); }
+.dn[aria-checked="true"] .dn-day { opacity: 0; }
+.dn[aria-checked="true"] .dn-night { opacity: 1; }
+.dn[aria-checked="true"] .clouds { transform: translateY(105%); opacity: 0; }
+.dn[aria-checked="true"] .stars { transform: none; opacity: 1; }
+.dn[aria-checked="true"] .dn-sun { opacity: 0; transform: rotate(90deg); }
+.dn[aria-checked="true"] .dn-moon { opacity: 1; transform: none; }
+.dn:hover .dn-knob { scale: 1.06; }
+@media (prefers-reduced-motion: reduce) { .dn *, .dn *::before { transition: none !important; } }
+
 /* Printed CV: one clean A4 document, no colour fields, no interface */
 @media print {
+  html[data-mode="dark"] { color-scheme: light; --color-night: #0C0D1A; --color-white: #FAFAFC; --color-slate: #4A4D66; --color-tint: #EEF0FF; --color-line: #DADDF5; --color-band: #0C0D1A; }
   @page { size: A4; margin: 14mm 15mm; }
   html, body { background: #fff !important; color: #000 !important; font-size: 10pt; }
-  .topbar, .plate-wrap, .hero-actions, #work, .no-print, .skip { display: none !important; }
+  .dn, .topbar, .plate-wrap, .hero-actions, #work, .no-print, .skip { display: none !important; }
   .field, .night, .deep { background: #fff !important; color: #000 !important; }
   .field *, .night *, .deep * { color: #000 !important; }
   .sec { padding-block: 0 6mm !important; }

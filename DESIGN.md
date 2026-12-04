@@ -272,6 +272,10 @@ A square white plate on the cobalt hero showing the monogram three ways, picked 
 ### Contact Rows
 Four rows stacked in a fixed order: Email, Phone, LinkedIn, GitHub. Each row with a real detail is a whole link (only Email for now); a row still showing XXXXX is a plain row with no link and no arrow until its real detail arrives. Each row has a 1.6rem line icon (square caps, miter joins), the label in haze above the value in the contact-value voice, and an arrow on the right. 2px white-at-35% rules separate the rows and close the list. On hover the value underlines (2px) and the arrow slides 0.4rem.
 
+### Dark Mode and the Day/Night Switch
+- **Mode:** `html[data-mode="dark"]` swaps the tokens: ground #0B0C17, text #ECEDF7, slate #A4A7C2, tint #161935, line #2A2D4A, band #161830. Cobalt fields, the white brand plate and the code panel stay the same in both modes. The first visit follows the system setting; the choice is then remembered in localStorage. Print always uses the light tokens.
+- **Switch (user's own reference image):** a pill in the nav bar. Day shows a sun knob on the left, a blue sky with soft rings and clouds. Night shows a moon knob with craters on the right, a navy sky with rings and stars. The knob slides with a small spring; the sun turns into the moon. This is the one place the page allows rounded shapes, soft shadows and gradients, because the user asked for this exact look. It is a `button role="switch"` with `aria-checked`.
+
 ### Skills Rail
 On the night band: a 2px cobalt line with 1.4rem square nodes outlined in cobalt; the last node (Code) is filled cobalt. Stage names in the title voice at 140% width, lists in night mist.
 

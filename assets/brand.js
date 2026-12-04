@@ -46,6 +46,20 @@ d.querySelectorAll('input[name="plate"]').forEach(r => r.addEventListener('chang
   if (r.checked && plate) plate.dataset.view = r.value;
 }));
 
+/* Light / dark switch (choice remembered in localStorage) */
+const html = d.documentElement;
+d.querySelectorAll('[data-mode-switch]').forEach(sw => {
+  const show = () => sw.setAttribute('aria-checked', String(html.dataset.mode === 'dark'));
+  show();
+  sw.addEventListener('click', () => {
+    html.classList.add('mode-anim');
+    html.dataset.mode = html.dataset.mode === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('mode', html.dataset.mode); } catch (e) {}
+    show();
+    setTimeout(() => html.classList.remove('mode-anim'), 700);
+  });
+});
+
 /* 3. Menu state: underline the section in view */
 const links = [...d.querySelectorAll('.navlink')];
 const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; links.forEach(a => a.removeAttribute('aria-current')); const a = links.find(l => l.hash === '#' + e.target.id); if (a) a.setAttribute('aria-current', 'true'); }), { rootMargin: '-45% 0px -50% 0px' });
