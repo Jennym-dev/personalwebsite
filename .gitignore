@@ -1,3 +1,6 @@
 # Impeccable design tool: installed on this computer, not part of the website
 .claude/skills/
 .claude/agents/
+
+# Build tools (reinstall with: npm install)
+node_modules/

@@ -30,8 +30,8 @@ A hybrid designer who covers the whole path from brand to browser: graphic desig
 
 ## Capabilities and Constraints
 
-- A single static file, `index.html`, with inline CSS and JavaScript. No framework and no build step. Web fonts (Archivo, Newsreader) load from Google Fonts.
-- Sections: hero, about, experience, portfolio carousel (6 slots), expertise, tools, education, languages, contact.
+- One page, `index.html`. Styles are Tailwind CSS v4 + daisyUI 5 (custom "ink" theme) in `src/site.css`, built with `npm run build` to `assets/site.css`. The built CSS is committed, so Cloudflare needs no build step. Script: `assets/ink.js` (live WebGL ink hero, marbled placeholders, print line). Font: Alegreya Sans, self-hosted in `assets/fonts` (redesign of 2026-12-04).
+- Sections: hero, about (with portrait slot), experience, selected work (6 placeholder projects), skills (brand → print → screen → code), tools, education and languages, contact.
 - Content is in English only.
 - Print-to-PDF must keep working whenever the screen design changes.
 - Still to be supplied by Jenny: phone number, LinkedIn URL and GitHub URL (currently placeholders), and confirmation that `jennym@gmail.com` is the contact email to show.

@@ -10,6 +10,9 @@
 wrangler.jsonc
 .wrangler
 node_modules
+package.json
+package-lock.json
+src
 
 # Design tools and notes
 .claude

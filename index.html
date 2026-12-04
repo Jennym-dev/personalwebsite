@@ -1,412 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="ink">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny M. | Graphic Designer, Web Designer, UI/UX Designer & Front-end Developer</title>
 <meta name="description" content="Personal website and CV of Jenny M., a multidisciplinary graphic and digital designer in Athens, Greece: branding, print, UI/UX, web design and front-end development.">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#F6F7F9">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Jenny M. | Hybrid Designer">
-<meta property="og:description" content="From brand to browser: graphic design, UI/UX, web design and front-end development.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2300AEEF'/%3E%3Ccircle cx='20' cy='12' r='10' fill='%23EC008C' fill-opacity='.8'/%3E%3Ccircle cx='16' cy='20' r='10' fill='%23FFE800' fill-opacity='.8'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<meta property="og:title" content="Jenny M. | From brand to browser">
+<meta property="og:description" content="Graphic design, UI/UX, web design and front-end development, by one designer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F6F7F9' stroke='%230A1A33' stroke-width='2'/%3E%3Cpath d='M6 18c5-6 9 4 14-2s6-2 6-2' fill='none' stroke='%230A1A33' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/alegreya-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jenny M.","jobTitle":"Graphic Designer, Web Designer, UI/UX Designer, Front-end Developer","email":"mailto:jennym@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"alumniOf":"University of West Attica"}</script>
-<style>
-/* Design system: CMYK process inks on white paper. One signature moment: the name printed with misregistered plates. */
-:root{--p:#FAFAFA;--k:#000;--c:#00AEEF;--m:#EC008C;--y:#FFE800;--d:"Archivo","Arial Narrow",Arial,sans-serif;--s:"Newsreader",Georgia,serif;--pad:clamp(1.25rem,5vw,4.5rem)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
-body{background:var(--p);color:var(--k);font:400 1.05rem/1.55 var(--d);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--m);outline-offset:3px}
-section{padding:clamp(3rem,6vw,5.5rem) var(--pad)}
-.disp,h1,h2,h3{font-family:var(--d);font-weight:900;font-stretch:62%;letter-spacing:-.01em}
-h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
-.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--k);color:var(--p);padding:.5rem 1rem;z-index:50}
-/* Navigation + progress (a CMYK strip that fills as you scroll) */
-/* Frosted white bar: translucent paper over a blurred page */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem var(--pad);color:var(--k);background:rgba(250,250,250,.76);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-bottom:1px solid rgba(0,0,0,.08);font-weight:600;font-size:.9rem}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:rgba(250,250,250,.94)}}
-.nav a:hover,.nav button:hover{color:var(--m)}
-.nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}
-.nav a,.nav button{text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
-.nav a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
-.nav .logo{font:900 1.3rem/1 var(--d);font-stretch:62%}
-.prog{position:fixed;inset:0 0 auto;height:5px;z-index:30;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0);clip-path:inset(0 calc(100% - var(--pg,0%)) 0 0)}
-@media(max-width:860px){.nav li:not(.keep){display:none}}
-/* Hero */
-.hero{position:relative;min-height:100svh;padding-top:6rem;padding-bottom:2.5rem;display:flex;flex-direction:column;gap:2rem;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-5vw;top:20%;width:min(48vw,46rem);aspect-ratio:1;border-radius:50%;background:var(--y);mix-blend-mode:multiply;translate:calc(var(--mx,0)*34px) calc(var(--my,0)*34px);transition:translate .4s ease-out;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) backwards}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;font-weight:600;line-height:1.3}
-.top ul{list-style:none;padding:0}
-.reg{width:2.2rem;aspect-ratio:1;border:2px solid var(--k);border-radius:50%;background:linear-gradient(var(--k),var(--k)) center/2px 150% no-repeat,linear-gradient(var(--k),var(--k)) center/150% 2px no-repeat}
-.nm{position:relative;margin:auto 0 .2em -.03em;font-size:clamp(3.5rem,20.5vw,22rem);line-height:.8;letter-spacing:-.02em;white-space:nowrap}
-.ov::before,.ov::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
-.ov::before{color:var(--c);translate:calc(-.016em + var(--mx,0)*-.025em) calc(.012em + var(--my,0)*-.02em);animation:pc 1.8s cubic-bezier(.2,.8,.2,1) backwards}
-.ov::after{color:var(--m);translate:calc(.016em + var(--mx,0)*.025em) calc(-.012em + var(--my,0)*.02em);animation:pm 1.8s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes pc{from{translate:-.16em .08em}}@keyframes pm{from{translate:.16em -.08em}}@keyframes rise{from{scale:.5;opacity:0}}
-.hb{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem 2rem;align-items:end}
-.head{grid-column:1/8;grid-row:1;font-size:clamp(2rem,4.6vw,4rem);line-height:.95;font-stretch:75%}
-/* Proof line: the strongest credential, on the first screen */
-.proof{grid-column:1/8;grid-row:2;max-width:38ch;font:500 clamp(1.05rem,1.45vw,1.3rem)/1.35 var(--d)}.proof b{font-weight:800;white-space:nowrap}
-.intro{grid-column:9/13;grid-row:1/3;font:italic 400 1.3rem/1.45 var(--s)}
-.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.8rem}
-.btn{display:inline-block;padding:.85rem 1.4rem;background:var(--k);color:var(--p);border:2px solid var(--k);font:600 1rem var(--d);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.btn.o{background:none;color:var(--k)}.btn:hover{background:var(--m);color:var(--k)}
-.cb{position:absolute;inset:auto 0 0;height:12px;display:flex}.cb i{flex:1}
-@media(max-width:860px){.head,.intro,.proof{grid-column:1/-1;grid-row:auto}.hero::before{width:70vw;top:14%}}
-/* About: three disciplines overprinting into one */
-.about{display:grid;grid-template-columns:repeat(12,1fr);gap:1.75rem 2rem;align-items:center}
-.about h2{grid-column:1/8}.txt{grid-column:1/7;max-width:60ch}
-.lead{font:italic 400 1.45rem/1.35 var(--s);margin-bottom:.9rem}
-.venn{grid-column:8/13;grid-row:1/3;justify-self:end;width:100%;max-width:26rem;position:relative;aspect-ratio:1;isolation:isolate;container-type:inline-size}
-.venn b{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;display:grid;text-align:center;font:700 clamp(.72rem,1.6vw,1.05rem)/1.1 var(--d)}
-.v1{left:0;top:0;background:var(--c);place-items:start;padding:22% 0 0 13%}
-.v2{right:0;top:0;background:var(--m);place-items:start end;padding:22% 13% 0 0}
-.v3{left:17%;bottom:0;background:var(--y);place-items:end center;padding:0 0 12%}
-.vc{position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:2;text-align:center;color:#fff;white-space:nowrap;word-spacing:.3em;letter-spacing:.02em;font:900 clamp(.6rem,3.4cqw,1.3rem)/1.25 var(--d);font-stretch:62%}
-/* One shared size for all four labels so they stay consistent and inside the circle guides */
-.venn b,.vc{font-size:clamp(.7rem,4.2cqw,1.5rem)}
-@media(max-width:860px){.about h2,.txt,.venn{grid-column:1/-1;grid-row:auto}.venn{max-width:28rem}}
-/* Experience */
-.exp{background:var(--k);color:var(--p)}
-.rows{list-style:none;padding:0;margin-top:2rem}
-.rows li{display:grid;grid-template-columns:1fr auto;gap:.6rem 2rem;align-items:end;padding:1.2rem 0 1.4rem;border-top:2px solid var(--p)}
-.rows h3{font-size:clamp(2.4rem,6.5vw,5.5rem);line-height:.88}
-.role{font:italic 400 1.2rem var(--s)}
-.yrs{grid-row:1/3;grid-column:2;text-align:right;font:900 clamp(2.8rem,6vw,5rem)/.8 var(--d);font-stretch:62%}
-.yrs small{display:block;font:500 1rem/1.4 var(--d)}
-.trk{grid-column:1/-1;height:10px;margin-top:.8rem;background:rgba(255,255,255,.16)}
-.trk i{display:block;height:100%;width:var(--w);background:var(--a);transform-origin:0 50%}
-.js .trk i{transform:scaleX(0);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}.js .trk.in i{transform:none}
-/* Portfolio: scroll-snap carousel (arrows, dots, keys, touch swipe) with a rotating four-ink "aura" on each card */
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-.work{background:var(--p);padding-inline:0;padding-bottom:clamp(2rem,4vw,3.5rem)}
-.work>h2,.work>.wlead,.wc{margin-inline:var(--pad)}
-.wlead{font:italic 400 1.35rem/1.35 var(--s);margin-top:.9rem;max-width:40ch}
-.work>.wask{margin:1.3rem var(--pad) 0}
-.wc{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
-.wn{font:900 clamp(1.8rem,3vw,2.6rem)/1 var(--d);font-stretch:62%;white-space:nowrap}.wn span{opacity:.4}
-.wb{display:flex;gap:.7rem}
-.wb button{width:3.2rem;aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--k);border-radius:50%;background:none;color:var(--k);cursor:pointer;transition:background .2s}
-.wb button:hover:not(:disabled){background:var(--m)}.wb button:disabled{opacity:.3;cursor:default}
-.wb svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.wg{list-style:none;margin:1rem 0 0;padding:.6rem var(--pad) 1rem;display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
-.wg::-webkit-scrollbar{display:none}
-.w{flex:0 0 min(80vw,25rem);scroll-snap-align:start}
-.aura{padding:4px;border-radius:2px;background:conic-gradient(from var(--ang,0deg),var(--c),var(--m),var(--y),var(--k),var(--c));animation:spin 5s linear infinite}
-@keyframes spin{to{--ang:360deg}}
-/* A slot without a project image yet stays still: the aura is for real work */
-.w:not(:has(img)) .aura{animation:none;background:none;padding:0}
-.w:nth-child(3n+1){--g:var(--c)}.w:nth-child(3n+2){--g:var(--m)}.w:nth-child(3n){--g:var(--y)}
-.w figure{display:block}
-.ph{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:var(--g)}
-.ph .n{font:900 clamp(4rem,8vw,7rem)/.8 var(--d);font-stretch:62%;letter-spacing:-.02em}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.w:hover .ph img{transform:scale(1.04)}
-.w figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.7rem}
-.w h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:.95;font-stretch:68%}
-.w figcaption p{font:italic 400 1.05rem var(--s);white-space:nowrap}
-.wd{display:flex;gap:.6rem;margin:.5rem var(--pad) 0}
-.wd button{width:2.2rem;height:.7rem;border:2px solid var(--k);background:none;padding:0;cursor:pointer;transition:background .2s}
-.wd button[aria-current="true"]{background:var(--k)}.wd button:hover{background:var(--m)}
-/* Expertise: four ink bands */
-.xp{padding-inline:0;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:0;display:grid;grid-template-columns:1fr 1fr}.xp>h2{grid-column:1/-1;padding-inline:var(--pad);margin-bottom:2rem}
-.band{display:grid;grid-template-columns:1fr;align-content:start;gap:1.1rem;padding:1.8rem var(--pad)}
-.band h3{font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:.92;font-stretch:68%}
-.band p{margin-top:.5rem;font:italic 400 1.15rem var(--s);max-width:30ch}
-.band ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.band li{border:2px solid currentColor;padding:.3rem .75rem;font-size:.95rem;font-weight:500;transition:background .2s,color .2s}
-.band li:hover{background:var(--k);color:var(--p);border-color:var(--k)}
-.big li{font-size:1.25rem;font-weight:700;padding:.4rem 1rem}
-.b1{background:var(--c)}.b2{background:var(--m)}.b3{background:var(--y)}.b4{background:var(--k);color:var(--p)}.b4 li:hover{background:var(--p);color:var(--k);border-color:var(--p)}
-@media(max-width:860px){.xp{grid-template-columns:1fr}}
-/* Tools */
-.tools{background:#EDEDED}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem 2.5rem;margin-top:2rem}
-.tg h3{font:700 1.15rem var(--d);font-stretch:100%;padding-bottom:.55rem;margin-bottom:.8rem;border-bottom:4px solid var(--g)}
-.tl{list-style:none;padding:0;display:grid;gap:.45rem}
-.tl li{display:flex;align-items:center;gap:.9rem;font-weight:500}
-.bd{flex:none;width:2.35rem;aspect-ratio:1;display:grid;place-items:center;background:var(--b);color:var(--f);font:800 .9rem var(--d);box-shadow:inset 0 0 0 2px var(--f)}
-/* Education as a type specimen */
-.duo{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--k)}
-.edu{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2.5rem;align-items:center}
-.aa{position:relative;font:900 clamp(6rem,12vw,11rem)/.8 var(--d);font-stretch:62%;letter-spacing:-.02em}
-.edu h2{max-width:none}.edu p{font:italic 400 1.25rem/1.35 var(--s);margin-top:.8rem;max-width:32ch}
-@media(max-width:1000px){.duo{grid-template-columns:1fr}.duo .lang{border-left:0;border-top:2px solid var(--k)}}
-@media(max-width:560px){.edu{grid-template-columns:1fr}}
-/* Languages */
-.lang{border-left:2px solid var(--k);display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-content:center}
-.lang h2{grid-column:1/-1}
-.lang h3{font-size:clamp(2.2rem,4vw,3.6rem);line-height:.9}.lang p{font:italic 400 1.2rem var(--s);margin:.3rem 0 .8rem}
-.sc{height:1rem;background:linear-gradient(var(--h),var(--h)) 100% 0/calc(16.666% - 4px) 100% no-repeat,repeating-linear-gradient(90deg,var(--k) 0 calc(16.666% - 4px),transparent 0 16.666%)}
-.lv{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;margin-top:.3rem}.lv span{flex:1}
-@media(max-width:480px){.lang{grid-template-columns:1fr}}
-/* Contact */
-.ct{background:var(--y)}
-.ct h2{font-size:clamp(3rem,9vw,8.5rem);line-height:.84;max-width:none}
-/* Contact rows stack one below the other */
-.cl{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:1fr;border-bottom:2px solid var(--k)}
-.cl a{display:grid;grid-template-columns:2rem 1fr;gap:1.2rem;align-items:center;padding:.9rem 0;border-top:2px solid var(--k);text-decoration:none;transition:background .25s,color .25s,padding .25s}
-.cl a:hover,.cl a:focus-visible{background:var(--k);color:var(--y);padding-inline:1.2rem}
-.cl small{display:block;font-size:.9rem;font-weight:500}.cl b{font:800 clamp(1.15rem,2.2vw,1.7rem)/1.1 var(--d);overflow-wrap:anywhere}
-.i{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-footer{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-weight:500}
-.pc{display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .trk i{transform:none}}
-/* Print: a clean one-document CV, no interactive chrome */
-@page{size:A4;margin:13mm}
-@media print{
-*,::before,::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html{font-size:10pt}body{background:#fff}
-.nav,.prog,.cb,.reg,.btns,.venn,.work,.ct,.ov::before,.ov::after,.hero::before,.trk{display:none!important}
-section{padding:0 0 7mm!important;background:none!important;color:#000!important}
-/* Long sections may break across pages; their individual entries may not */
-.rows li,.band,.tg>div,.edu,.lang>div{break-inside:avoid}h2,h3{break-after:avoid}
-.hero{display:block;min-height:0}.top{margin-bottom:3mm}.nm{font-size:54pt;margin:0 0 3mm}
-/* Contact line under the name, so a forwarded PDF always says how to reach Jenny */
-.pc{display:block;margin:0 0 6mm;font:600 11pt/1.3 var(--d)}.pc a{text-decoration:none}
-.hb{display:block}.head{font-size:18pt}.proof{font-size:11pt;margin-top:2mm;max-width:none}.intro{font-size:11pt;margin-top:2mm}
-h2{font-size:22pt;max-width:none;margin-bottom:3mm}
-.about,.edu,.lang,.duo,.xp{display:block}.lead{font-size:12pt}.txt{max-width:none}
-.rows{margin-top:2mm}.rows li{padding:2mm 0 3mm;border-color:#000}.rows h3{font-size:24pt}.yrs{font-size:20pt}.role{font-size:11pt}
-.xp{padding-inline:0!important}.xp>h2{padding:0;margin-bottom:3mm}
-.band{padding:2.5mm 0;background:none!important;color:#000!important;border-top:1px solid #000;grid-template-columns:4fr 8fr}.band h3{font-size:14pt}.band p{display:none}
-.band li{padding:.5mm 2mm;font-size:9pt;border-width:1px}
-.tg{margin-top:2mm;gap:4mm}.aa{font-size:60pt;display:inline-block}.edu p{font-size:12pt}
-.lang h3{font-size:22pt}.lang{border:0}.lang>div{margin-bottom:3mm}
-.cl{margin-top:2mm}.cl a{padding:1.5mm 0}.ct h2{font-size:26pt}
-}
-</style>
 </head>
-<body>
-<a class="skip" href="#about">Skip to content</a>
-<div class="prog" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Jenny M., back to top">J.M</a>
-  <ul>
-    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#tools">Tools</a></li><li><a href="#education">Education</a></li><li><a href="#languages">Languages</a></li>
-    <li class="keep"><a href="#contact">Contact</a></li>
-    <li class="keep"><button type="button" data-print>Save as PDF</button></li>
-  </ul>
-</nav>
+<body class="bg-paper text-ink-depth antialiased">
+<a class="skip btn btn-primary btn-sm fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0" href="#about">Skip to content</a>
+
+<!-- Frosted top bar -->
+<header class="topbar fixed inset-x-0 top-0 z-50">
+  <nav class="shell flex h-16 items-center gap-6" aria-label="Main">
+    <a href="#top" class="mr-auto text-lg font-medium tracking-tight no-underline" aria-label="Jenny M., back to top">Jenny M.</a>
+    <ul class="hidden items-center gap-7 md:flex">
+      <li><a class="navlink caps no-underline" href="#about">About</a></li>
+      <li><a class="navlink caps no-underline" href="#experience">Experience</a></li>
+      <li><a class="navlink caps no-underline" href="#work">Work</a></li>
+      <li><a class="navlink caps no-underline" href="#skills">Skills</a></li>
+      <li><a class="navlink caps no-underline" href="#contact">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-outline btn-sm hidden sm:inline-flex" data-print>Save as PDF</button>
+    <div class="dropdown dropdown-end md:hidden">
+      <div tabindex="0" role="button" class="btn btn-ghost btn-sm" aria-label="Open menu">Menu</div>
+      <ul tabindex="0" class="dropdown-content menu z-10 mt-3 w-56 border border-mist bg-paper p-2">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#education">Education &amp; languages</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button type="button" data-print>Save as PDF</button></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
 <main>
-<section class="hero" id="top" aria-labelledby="name">
-  <div class="top">
-    <ul><li>Graphic Designer</li><li>Web Designer</li><li>UI/UX Designer</li><li>Front-end Developer</li></ul>
-    <i class="reg" aria-hidden="true"></i>
-    <p>Athens,<br>Greece</p>
-  </div>
-  <h1 class="nm ov" id="name" data-t="Jenny M.">Jenny M.</h1>
-  <!-- Print only. The script below rebuilds this line from the visible contact rows plus the site address. -->
-  <p class="pc"><a href="mailto:jennym@gmail.com">jennym@gmail.com</a></p>
-  <div class="hb">
-    <p class="head disp">From brand to browser. One designer, every layer.</p>
-    <p class="proof">Seven years as a graphic designer at <b>Riot Games</b> and <b>NetEase Games</b>.</p>
-    <p class="intro">A multidisciplinary graphic and digital designer. I move between brand identity, print, interface design and front-end code, and I work AI tools into the creative process.</p>
-    <div class="btns"><a class="btn" href="#experience">See my experience</a><button class="btn o" type="button" data-print>Save as PDF</button></div>
-  </div>
-  <div class="cb" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></div>
-</section>
+<!-- HERO: the ink basin is live WebGL. Without WebGL, or with reduced motion, a still marbling is drawn instead. -->
+<section id="top" class="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-[clamp(3rem,9vh,6rem)] pt-28 md:items-center md:pb-0" aria-labelledby="name">
+  <div class="basin-still marble absolute inset-0" data-marble="7" data-freq="0.0045" aria-hidden="true"></div>
+  <canvas class="basin" aria-hidden="true"></canvas>
+  <div class="hero-wash" aria-hidden="true"></div>
 
-<section class="about" id="about" aria-labelledby="h-about">
-  <h2 id="h-about">Not one discipline. Every layer.</h2>
-  <div class="venn" role="img" aria-label="Three overlapping circles: graphic design, UI/UX and web, and front-end development. They meet in the middle.">
-    <b class="v1">Graphic<br>design</b><b class="v2">UI/UX<br>&amp; web</b><b class="v3">Front-end<br>code</b><span class="vc">Hybrid<br>designer</span>
-  </div>
-  <div class="txt">
-    <p class="lead">I think of myself as a hybrid designer.</p>
-    <p>On one side: branding, corporate identity, editorial and print design, packaging and social media. On the other: UI/UX, responsive web design and front-end development in HTML, CSS and JavaScript. Knowing how something is drawn and how it is built lets me carry an idea from the first sketch to a working screen. AI tools are one more instrument in the kit.</p>
-  </div>
-</section>
+  <div class="shell relative">
+    <div class="max-w-[40rem]">
 
-<section class="exp" id="experience" aria-labelledby="h-exp">
-  <h2 id="h-exp">Experience</h2>
-  <ol class="rows">
-    <li><h3>Riot Games</h3><p class="role">Graphic Designer</p><p class="yrs">5<small>years</small></p><div class="trk" aria-hidden="true" style="--w:71.43%;--a:var(--c)"><i></i></div></li>
-    <li><h3>NetEase Games</h3><p class="role">Graphic Designer</p><p class="yrs">2<small>years</small></p><div class="trk" aria-hidden="true" style="--w:28.57%;--a:var(--m)"><i></i></div></li>
-  </ol>
-</section>
-
-<section class="work" id="portfolio" aria-labelledby="h-work">
-  <h2 id="h-work">Selected work.</h2>
-  <p class="wlead">Case studies are on their way. Until then, I’m happy to send samples of brand, print and screen work.</p>
-  <a class="btn wask" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
-  <div class="wc">
-    <p class="wn" aria-live="polite"><b>01</b><span> / 06</span></p>
-    <div class="wb">
-      <button type="button" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <h1 id="name" class="name">Jenny M.</h1>
+      <!-- Print only. The script rebuilds this line from the contact rows that hold real details. -->
+      <p class="pc"><a href="mailto:jennym@gmail.com">jennym@gmail.com</a></p>
+      <p class="caps mt-4 text-dilute">Graphic Designer · Web Designer · UI/UX Designer · Front-end Developer</p>
+      <p class="mt-7 max-w-[30ch] text-[clamp(1.35rem,2.3vw,1.75rem)] font-light leading-snug">From brand to browser. I design the identity, then I build it in code.</p>
+      <p class="mt-4 max-w-[46ch] text-dilute">Seven years as a graphic designer at Riot Games and NetEase Games. Based in Athens, Greece.</p>
+      <div class="hero-actions mt-9 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="mailto:jennym@gmail.com">Email me
+          <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="btn btn-outline bg-paper/70" data-print>Save CV as PDF</button>
+      </div>
+      <p class="hint caps mt-8 hidden text-dilute md:block">This ink is live code. Move through it, or click to drop more.</p>
     </div>
   </div>
-  <ul class="wg" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects">
-    <li class="w" role="group" aria-roledescription="slide" aria-label="1 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-01.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">01</span>
-      </div></div>
-      <figcaption><h3>Branding</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="2 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-02.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">02</span>
-      </div></div>
-      <figcaption><h3>UI/UX</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="3 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-03.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">03</span>
-      </div></div>
-      <figcaption><h3>Print</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="4 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-04.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">04</span>
-      </div></div>
-      <figcaption><h3>Web design</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="5 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-05.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">05</span>
-      </div></div>
-      <figcaption><h3>Packaging</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="6 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-06.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">06</span>
-      </div></div>
-      <figcaption><h3>Social media</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-  </ul>
-  <div class="wd" role="group" aria-label="Choose a position in the carousel"></div>
 </section>
 
-<section class="xp" id="expertise" aria-labelledby="h-xp">
-  <h2 id="h-xp">What I do, layer by layer.</h2>
-  <div class="band b1"><h3>Graphic Design &amp; Visual Communication</h3><ul><li>Graphic Design</li><li>Branding</li><li>Corporate Identity</li><li>Visual Communication</li><li>Social Media Design</li><li>Print Design</li><li>Editorial Design</li><li>Packaging Design</li></ul></div>
-  <div class="band b2"><h3>Digital Design &amp; UI/UX</h3><ul><li>UI Design</li><li>UX Design</li><li>UI/UX Design</li><li>Web Design</li><li>Responsive Web Design</li><li>Digital Experiences</li><li>User Interface Design</li></ul></div>
-  <div class="band b3"><h3>Front-end Development</h3><ul class="big"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-  <div class="band b4"><div><h3>AI &amp; Generative Technologies</h3><p>An added creative advantage, used daily in my workflow.</p></div><ul><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li><li>Prompt Engineering</li><li>AI-assisted Content Creation</li><li>Generative AI Workflows</li></ul></div>
-</section>
-
-<section class="tools" id="tools" aria-labelledby="h-tools">
-  <h2 id="h-tools">The tools on my desk.</h2>
-  <div class="tg">
-    <div style="--g:var(--m)"><h3>Adobe Creative Suite</h3><ul class="tl">
-      <li><span class="bd" style="--b:#330000;--f:#FF9A00" aria-hidden="true">Ai</span>Adobe Illustrator</li>
-      <li><span class="bd" style="--b:#001E36;--f:#31A8FF" aria-hidden="true">Ps</span>Adobe Photoshop</li>
-      <li><span class="bd" style="--b:#49021F;--f:#FF3366" aria-hidden="true">Id</span>Adobe InDesign</li>
-      <li><span class="bd" style="--b:#00005B;--f:#EA77FF" aria-hidden="true">Pr</span>Adobe Premiere Pro</li>
-      <li><span class="bd" style="--b:#00005B;--f:#9999FF" aria-hidden="true">Ae</span>Adobe After Effects</li>
-      <li><span class="bd" style="--b:#00263A;--f:#00D0FF" aria-hidden="true">Me</span>Adobe Media Encoder</li></ul></div>
-    <div style="--g:var(--c)"><h3>UI/UX &amp; Web Development</h3><ul class="tl">
-      <li><span class="bd" style="--b:#1E1E1E;--f:#F24E1E" aria-hidden="true">Fg</span>Figma</li>
-      <li><span class="bd" style="--b:#0B2A4A;--f:#3AA0FF" aria-hidden="true">VS</span>Visual Studio Code</li></ul>
-      <h3 style="margin-top:1.6rem;--g:var(--y)">Productivity</h3><ul class="tl">
-      <li><span class="bd" style="--b:#3A0A0A;--f:#FF6A3D" aria-hidden="true">Of</span>Microsoft Office</li></ul></div>
-    <div style="--g:var(--k)"><h3>AI tools</h3><ul class="tl">
-      <li><span class="bd" style="--b:#0F2F2A;--f:#74E0C3" aria-hidden="true">GPT</span>ChatGPT</li>
-      <li><span class="bd" style="--b:#3A1A0E;--f:#E8956B" aria-hidden="true">Cl</span>Claude AI</li>
-      <li><span class="bd" style="--b:#12163A;--f:#8AA4FF" aria-hidden="true">Gm</span>Google Gemini</li></ul></div>
+<!-- ABOUT -->
+<section id="about" class="sec" aria-labelledby="h-about">
+  <div class="shell grid gap-12 md:grid-cols-12 md:gap-8">
+    <!-- PORTRAIT: replace the marbled box with your photo, for example:
+         <img src="images/jenny.jpg" alt="Jenny M., portrait" class="h-full w-full object-cover" width="800" height="1000">  -->
+    <figure class="portrait md:col-span-5 lg:col-span-4">
+      <div class="marble aspect-[4/5]" data-marble="21" data-freq="0.009">
+        <span class="tag caps">Your photo goes here</span>
+      </div>
+    </figure>
+    <div class="md:col-span-7 md:col-start-6 lg:col-start-6 lg:col-span-6 md:pt-6">
+      <h2 id="h-about" class="sec-title">One designer, from the first sketch to the working screen.</h2>
+      <div class="mt-8 max-w-[62ch] space-y-5">
+        <p class="text-[1.3rem] font-light leading-snug">I think of myself as a hybrid designer.</p>
+        <p>On one side: branding, corporate identity, editorial and print design, packaging and social media. On the other: UI/UX, responsive web design and front-end development in HTML, CSS and JavaScript. Knowing how something is drawn and how it is built lets me carry an idea from the first sketch to a working screen. AI tools are one more instrument in the kit.</p>
+        <p class="text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="duo">
-<section class="edu" id="education" aria-labelledby="h-edu">
-  <div class="aa ov" data-t="Aa" aria-hidden="true">Aa</div>
-  <div><h2 id="h-edu">Graphic Design</h2><p>University of West Attica (UNIWA). My academic background in graphic design.</p></div>
+<!-- EXPERIENCE (dates and details are placeholders) -->
+<section id="experience" class="sec border-t border-mist" aria-labelledby="h-exp">
+  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
+    <h2 id="h-exp" class="sec-title md:col-span-4">Experience</h2>
+    <ul class="timeline timeline-vertical timeline-compact timeline-snap-icon md:col-span-8 [--timeline-col-start:0]">
+      <li class="print-break-avoid">
+        <div class="timeline-middle"><svg class="h-5 w-5" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#0A1A33"/></svg></div>
+        <div class="timeline-end mb-14 ml-4 md:ml-6">
+
+          <h3 class="mt-2 text-[1.9rem] font-light leading-tight">Riot Games</h3>
+          <p class="mt-1 font-medium">Graphic Designer</p>
+          <p class="caps num mt-2 text-dilute">5 years · 20XX – 20XX</p>
+          <p class="mt-4 max-w-[60ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+          <ul class="mt-4 max-w-[60ch] list-disc space-y-1 pl-5 marker:text-feather">
+            <li>Lorem ipsum dolor sit amet, consectetur adipiscing.</li>
+            <li>Maecenas faucibus mollis interdum, sed posuere consectetur.</li>
+            <li>Cras mattis consectetur purus sit amet fermentum.</li>
+          </ul>
+        </div>
+        <hr class="bg-ink-depth">
+      </li>
+      <li class="print-break-avoid">
+        <hr class="bg-ink-depth">
+        <div class="timeline-middle"><svg class="h-5 w-5" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.25" fill="none" stroke="#0A1A33" stroke-width="1.5"/></svg></div>
+        <div class="timeline-end ml-4 md:ml-6">
+
+          <h3 class="mt-2 text-[1.9rem] font-light leading-tight">NetEase Games</h3>
+          <p class="mt-1 font-medium">Graphic Designer</p>
+          <p class="caps num mt-2 text-dilute">2 years · 20XX – 20XX</p>
+          <p class="mt-4 max-w-[60ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+          <ul class="mt-4 max-w-[60ch] list-disc space-y-1 pl-5 marker:text-feather">
+            <li>Donec id elit non mi porta gravida at eget metus.</li>
+            <li>Etiam porta sem malesuada magna mollis euismod.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
 </section>
 
-<section class="lang" id="languages" aria-labelledby="h-lang">
-  <h2 id="h-lang">Languages</h2>
-  <div><h3>Greek</h3><p>Native</p><div class="sc" style="--h:var(--c)" aria-hidden="true"></div></div>
-  <div><h3>English</h3><p>C2 Proficiency</p><div class="sc" style="--h:var(--m)" aria-hidden="true"></div><div class="lv" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div></div>
-</section>
-</div>
+<!-- WORK: six placeholder projects. Replace each marbled box with an image when ready:
+     <img src="images/project-01.jpg" alt="Describe the project" class="h-full w-full object-cover" loading="lazy"> -->
+<section id="work" class="sec border-t border-mist" aria-labelledby="h-work">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-[40rem]">
+        <h2 id="h-work" class="sec-title">Selected work</h2>
+        <p class="mt-5 text-dilute">Case studies are on their way. Until then, I’m happy to send samples of brand, print and screen work.</p>
+      </div>
+      <a class="btn btn-outline" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
+    </div>
 
-<section class="ct" id="contact" aria-labelledby="h-ct">
-  <h2 id="h-ct">Let’s make something.</h2>
-  <ul class="cl">
-    <li><a href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><small>Email</small><b>jennym@gmail.com</b></span></a></li>
-    <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
-    <li><a href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Phone</small><b>XXXXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full LinkedIn profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small>LinkedIn</small><b>XXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full GitHub profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small>GitHub</small><b>XXXXX</b></span></a></li>
-  </ul>
-  <footer><span>© 2026 Jenny M., Athens, Greece</span><button class="btn" type="button" data-print>Save as PDF</button></footer>
+    <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
+      <article class="proj proj-wide md:col-span-8">
+        <figure><div class="marble" data-marble="3" data-freq="0.006"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Lorem Ipsum Brand Identity</h3><p class="caps num shrink-0 text-dilute">Branding · 20XX</p></div>
+        <p class="max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Identity, logo and guidelines.</p>
+      </article>
+      <article class="proj proj-tall md:col-span-4 md:mt-24">
+        <figure><div class="marble" data-marble="11" data-freq="0.011"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Dolor Sit Packaging</h3><p class="caps num shrink-0 text-dilute">Packaging · 20XX</p></div>
+        <p class="text-dilute">Sed posuere consectetur est at lobortis.</p>
+      </article>
+      <article class="proj proj-tall md:col-span-4">
+        <figure><div class="marble" data-marble="17" data-freq="0.008"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Amet Magazine</h3><p class="caps num shrink-0 text-dilute">Editorial · 20XX</p></div>
+        <p class="text-dilute">Aenean lacinia bibendum nulla sed consectetur.</p>
+      </article>
+      <article class="proj proj-wide md:col-span-8 md:mt-24">
+        <figure><div class="marble" data-marble="29" data-freq="0.005"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Consectetur Mobile App</h3><p class="caps num shrink-0 text-dilute">UI/UX · 20XX</p></div>
+        <p class="max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet. Research, flows, interface and prototype.</p>
+      </article>
+      <article class="proj md:col-span-6">
+        <figure><div class="marble" data-marble="41" data-freq="0.007"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Adipiscing Website</h3><p class="caps num shrink-0 text-dilute">Web design &amp; code · 20XX</p></div>
+        <p class="text-dilute">Vestibulum id ligula porta felis euismod semper.</p>
+      </article>
+      <article class="proj md:col-span-6">
+        <figure><div class="marble" data-marble="53" data-freq="0.01"><span class="tag caps">Placeholder image</span></div></figure>
+        <div class="flex items-baseline justify-between gap-4"><h3>Elit Social Campaign</h3><p class="caps num shrink-0 text-dilute">Social media · 20XX</p></div>
+        <p class="text-dilute">Nulla vitae elit libero, a pharetra augue.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS: one current from brand to browser -->
+<section id="skills" class="sec border-t border-mist" aria-labelledby="h-skills">
+  <div class="shell">
+    <h2 id="h-skills" class="sec-title max-w-[18ch]">From brand to browser, in one current.</h2>
+    <div class="current mt-14">
+      <svg class="current-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 90 2, 170 38, 250 20 S 410 2, 500 20 S 660 38, 750 20 S 910 2, 1000 20"/></svg>
+      <ol class="grid gap-12 md:grid-cols-4 md:gap-8">
+        <li class="stage">
+          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="5" fill="#0A1A33"/></svg>
+          <h3 class="mt-5 text-[1.6rem] font-light">Brand</h3>
+          <ul class="mt-3 space-y-1 text-dilute"><li>Branding</li><li>Corporate identity</li><li>Visual communication</li><li>Graphic design</li></ul>
+        </li>
+        <li class="stage">
+          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="7" fill="none" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="2.5" fill="#0A1A33"/></svg>
+          <h3 class="mt-5 text-[1.6rem] font-light">Print</h3>
+          <ul class="mt-3 space-y-1 text-dilute"><li>Print design</li><li>Editorial design</li><li>Packaging design</li><li>Social media design</li></ul>
+        </li>
+        <li class="stage">
+          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="9" fill="none" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="5" fill="none" stroke="#0A1A33" stroke-width="1.25"/></svg>
+          <h3 class="mt-5 text-[1.6rem] font-light">Screen</h3>
+          <ul class="mt-3 space-y-1 text-dilute"><li>UI design</li><li>UX design</li><li>Web design</li><li>Responsive web design</li><li>Digital experiences</li></ul>
+        </li>
+        <li class="stage">
+          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#0A1A33"/><path d="M14 13l-5 5 5 5M22 13l5 5-5 5" fill="none" stroke="#F6F7F9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3 class="mt-5 text-[1.6rem] font-light">Code</h3>
+          <ul class="mt-3 space-y-1 text-dilute"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </li>
+      </ol>
+    </div>
+    <p class="mt-16 max-w-[70ch] border-t border-mist pt-6"><span class="caps mr-3 text-dilute">Also in the kit</span>AI and generative tools, used daily: ChatGPT, Claude AI, Google Gemini, prompt engineering, AI-assisted content creation and generative AI workflows.</p>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="sec border-t border-mist" aria-labelledby="h-tools">
+  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
+    <h2 id="h-tools" class="sec-title md:col-span-4">Tools</h2>
+    <div class="grid gap-10 sm:grid-cols-3 md:col-span-8">
+      <div><h3 class="caps text-dilute">Adobe Creative Cloud</h3><ul class="mt-4 space-y-1.5"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Premiere Pro</li><li>After Effects</li><li>Media Encoder</li></ul></div>
+      <div><h3 class="caps text-dilute">Design &amp; code</h3><ul class="mt-4 space-y-1.5"><li>Figma</li><li>Visual Studio Code</li></ul>
+        <h3 class="caps mt-8 text-dilute">Productivity</h3><ul class="mt-4 space-y-1.5"><li>Microsoft Office</li></ul></div>
+      <div><h3 class="caps text-dilute">AI</h3><ul class="mt-4 space-y-1.5"><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & LANGUAGES (degree and years are placeholders) -->
+<section id="education" class="sec border-t border-mist" aria-labelledby="h-edu">
+  <div class="shell grid gap-14 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-6 print-break-avoid">
+      <h2 id="h-edu" class="sec-title">Education</h2>
+      <h3 class="mt-8 text-[1.6rem] font-light leading-tight">Graphic Design</h3>
+      <p class="mt-1">University of West Attica (UNIWA)</p>
+      <p class="caps num mt-3 text-dilute">Degree · 20XX – 20XX</p>
+      <p class="mt-4 max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
+    </div>
+    <div class="md:col-span-5 md:col-start-8 print-break-avoid" id="languages">
+      <h2 class="sec-title">Languages</h2>
+      <dl class="mt-8 space-y-7">
+        <div><div class="flex items-baseline justify-between"><dt class="text-[1.35rem] font-light">Greek</dt><dd class="caps text-dilute">Native</dd></div>
+          </div>
+        <div><div class="flex items-baseline justify-between"><dt class="text-[1.35rem] font-light">English</dt><dd class="caps text-dilute">C2 Proficiency</dd></div>
+
+          </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT: the one drenched indigo basin -->
+<section id="contact" class="deep sec" aria-labelledby="h-ct">
+  <div class="marble" data-marble="5" data-freq="0.004" data-dark aria-hidden="true"></div>
+  <div class="shell relative grid gap-12 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-5">
+      <h2 id="h-ct" class="sec-title">Let’s make something.</h2>
+      <button type="button" class="btn mt-10 border-paper bg-transparent text-paper hover:bg-paper hover:text-ink-depth no-print" data-print>Save CV as PDF</button>
+    </div>
+    <ul class="md:col-span-7">
+      <li><a class="crow" href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small class="caps block">Email</small><b>jennym@gmail.com</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
+      <li><a class="crow" href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small class="caps block">Phone</small><b>XXXXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <!-- Replace href="#" with the full LinkedIn profile URL -->
+      <li><a class="crow" href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small class="caps block">LinkedIn</small><b>XXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <!-- Replace href="#" with the full GitHub profile URL -->
+      <li><a class="crow" href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small class="caps block">GitHub</small><b>XXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+  </div>
+  <footer class="shell relative mt-20 flex flex-wrap items-center justify-between gap-4 text-[#C3CEE0]">
+    <span>© 2026 Jenny M., Athens, Greece</span>
+    <a href="#top" class="caps no-underline hover:text-paper no-print">Back to top</a>
+  </footer>
 </section>
 </main>
-<script>
-(()=>{
-const d=document,r=d.documentElement;r.classList.add('js');
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// One scroll reveal: experience bars fill when they enter view
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.6});
-d.querySelectorAll('.trk').forEach(t=>io.observe(t));
-// Active nav link
-const links=[...d.querySelectorAll('.nav a[href^="#"]')];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=links.find(l=>l.hash==='#'+e.target.id);if(a&&e.target.id!=='top')a.setAttribute('aria-current','true')}}),{rootMargin:'-45% 0px -50% 0px'});
-d.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
-// Progress strip
-const pg=d.querySelector('.prog');let t=0;
-const upd=()=>{pg.style.setProperty('--pg',Math.min(100,scrollY/Math.max(1,r.scrollHeight-innerHeight)*100)+'%');t=0};
-addEventListener('scroll',()=>{t||(t=requestAnimationFrame(upd))},{passive:true});upd();
-// Hero: the cyan and magenta plates drift with the pointer (misregistration)
-const h=d.querySelector('.hero');
-if(!rm&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',e=>{const b=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));h.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
-// Portfolio carousel. The track ends with project 6 against the right edge (no empty space), so on wide
-// screens there are fewer stops than cards. Arrows, dots and the counter all work from those stops.
-const wg=d.querySelector('.wg');
-if(wg){
-  const cs=[...wg.children],wd=d.querySelector('.wd'),pv=d.querySelector('[data-dir="-1"]'),nx=d.querySelector('[data-dir="1"]'),num=d.querySelector('.wn b');
-  const p2=n=>String(n).padStart(2,'0');
-  let stops=[0],dots=[],q=0;
-  const cur=()=>stops.reduce((b,s,k)=>Math.abs(s-wg.scrollLeft)<Math.abs(stops[b]-wg.scrollLeft)?k:b,0);
-  const go=k=>wg.scrollTo({left:stops[Math.max(0,Math.min(stops.length-1,k))],behavior:rm?'auto':'smooth'});
-  const sync=()=>{q=0;const i=cur(),r=wg.getBoundingClientRect();
-    // Counter shows the projects that are (almost) fully in view, e.g. "05–06"
-    const vis=cs.map((c,k)=>{const b=c.getBoundingClientRect();return (Math.min(b.right,r.right)-Math.max(b.left,r.left))/b.width>=.9?k+1:0}).filter(Boolean);
-    num.textContent=vis.length?p2(vis[0])+(vis.length>1?'\u2013'+p2(vis[vis.length-1]):''):p2(i+1);
-    dots.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-    pv.disabled=i===0;nx.disabled=i===stops.length-1};
-  const build=()=>{const m=Math.max(0,wg.scrollWidth-wg.clientWidth),o=cs.map(c=>c.offsetLeft-cs[0].offsetLeft),st=o[1]-o[0];
-    // One stop per card start, except starts the track cannot (or can barely) reach; the last stop is the end of the track
-    stops=o.filter(x=>x<m-st*.25);if(!stops.length||m>stops[stops.length-1])stops.push(m);
-    wd.innerHTML=stops.map((_,k)=>`<button type="button" aria-label="Go to position ${k+1} of ${stops.length}"></button>`).join('');
-    dots=[...wd.children];dots.forEach((b,k)=>b.addEventListener('click',()=>go(k)));sync()};
-  wg.addEventListener('scroll',()=>{q||(q=requestAnimationFrame(sync))},{passive:true});
-  pv.addEventListener('click',()=>go(cur()-1));nx.addEventListener('click',()=>go(cur()+1));
-  wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
-  addEventListener('resize',build);build();
-}
-// Print contact line: built from the contact rows that hold real details (rows still showing "#" or XXX are skipped),
-// plus this site's address when served over http(s)
-const pc=d.querySelector('.pc');
-if(pc){
-  const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
-  const real=a=>{const h=a.getAttribute('href')||'';return h!=='#'&&!/X{3,}/.test(h+a.textContent)};
-  const items=[...d.querySelectorAll('.cl li:not([hidden]) a')].filter(real).map(a=>{const h=a.getAttribute('href'),x=d.createElement('a');x.href=h;x.textContent=/^(mailto|tel):/.test(h)?a.querySelector('b').textContent:bare(h);return x});
-  if(/^https?:$/.test(location.protocol)){const x=d.createElement('a');x.href=location.origin+location.pathname.replace(/index\.html$/,'');x.textContent=bare(x.href);items.push(x)}
-  if(items.length)pc.replaceChildren(...items.flatMap((x,k)=>k?[' · ',x]:[x]));
-}
-d.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
-})();
-</script>
+
+<script src="assets/ink.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Jenny M.",
+  "extensions": {
+    "colorMeta": {
+      "ink-depth": { "role": "primary", "displayName": "Indigo Depth", "canonical": "#0A1A33", "tonalRamp": ["oklch(15% 0.045 262)", "oklch(21% 0.055 262)", "oklch(30% 0.055 262)", "oklch(42% 0.045 262)", "oklch(55% 0.035 262)", "oklch(70% 0.025 262)", "oklch(84% 0.015 262)", "oklch(95% 0.006 262)"] },
+      "ink": { "role": "secondary", "displayName": "Ink Current", "canonical": "#1E2D4A", "tonalRamp": ["oklch(15% 0.04 262)", "oklch(22% 0.045 262)", "oklch(30% 0.05 262)", "oklch(42% 0.045 262)", "oklch(55% 0.035 262)", "oklch(70% 0.025 262)", "oklch(84% 0.015 262)", "oklch(95% 0.006 262)"] },
+      "dilute": { "role": "neutral", "displayName": "Dilute", "canonical": "#606D80", "tonalRamp": ["oklch(15% 0.02 258)", "oklch(25% 0.025 258)", "oklch(36% 0.03 258)", "oklch(46% 0.03 258)", "oklch(52% 0.03 258)", "oklch(68% 0.022 258)", "oklch(83% 0.012 258)", "oklch(95% 0.005 258)"] },
+      "feather": { "role": "neutral", "displayName": "Feathered", "canonical": "#AEB6C2", "tonalRamp": ["oklch(15% 0.015 258)", "oklch(27% 0.018 258)", "oklch(40% 0.02 258)", "oklch(53% 0.02 258)", "oklch(65% 0.02 258)", "oklch(77% 0.018 258)", "oklch(87% 0.01 258)", "oklch(95% 0.005 258)"] },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#DDE2E8", "tonalRamp": ["oklch(15% 0.01 255)", "oklch(28% 0.012 255)", "oklch(42% 0.012 255)", "oklch(56% 0.012 255)", "oklch(70% 0.011 255)", "oklch(82% 0.01 255)", "oklch(91% 0.009 255)", "oklch(96% 0.005 255)"] },
+      "still-water": { "role": "neutral", "displayName": "Still Water", "canonical": "#EDF0F3", "tonalRamp": ["oklch(15% 0.008 255)", "oklch(28% 0.008 255)", "oklch(42% 0.008 255)", "oklch(56% 0.008 255)", "oklch(70% 0.008 255)", "oklch(84% 0.007 255)", "oklch(95% 0.006 255)", "oklch(98% 0.003 255)"] },
+      "paper": { "role": "neutral", "displayName": "Paper-White Water", "canonical": "#F6F7F9", "tonalRamp": ["oklch(15% 0.006 255)", "oklch(28% 0.006 255)", "oklch(42% 0.006 255)", "oklch(56% 0.006 255)", "oklch(70% 0.005 255)", "oklch(84% 0.005 255)", "oklch(93% 0.004 255)", "oklch(97.5% 0.003 255)"] },
+      "basin-dilute": { "role": "neutral", "displayName": "Basin Dilute", "canonical": "#C3CEE0", "tonalRamp": ["oklch(15% 0.02 262)", "oklch(28% 0.025 262)", "oklch(42% 0.03 262)", "oklch(56% 0.03 262)", "oklch(70% 0.03 262)", "oklch(84% 0.027 262)", "oklch(91% 0.015 262)", "oklch(96% 0.007 262)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the hero only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, balanced wrapping." },
+      "title": { "displayName": "Title", "purpose": "Employer names, skill stages, the degree; contact values use the same light voice larger." },
+      "title-project": { "displayName": "Project Title", "purpose": "Project names in the work grid; underline on hover." },
+      "lead": { "displayName": "Lead", "purpose": "The hero pitch and the opening line of About, about 30ch." },
+      "body": { "displayName": "Body", "purpose": "Running text at a 46ch to 62ch measure, pretty wrapping." },
+      "label": { "displayName": "Label Caps", "purpose": "Tracked capitals for metadata beside or under its subject: nav, dates, categories, levels, field names, placeholder tags. Never a kicker above a heading." },
+      "button": { "displayName": "Button Caps", "purpose": "Button labels; 0.72rem on small buttons." }
+    },
+    "shadows": [],
+    "frosting": [
+      { "name": "topbar-frost", "value": "background: color-mix(in oklab, #F6F7F9 72%, transparent); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid color-mix(in oklab, #AEB6C2 55%, transparent)", "purpose": "The fixed see-through top bar. The only blur in the system." },
+      { "name": "hero-wash", "value": "linear-gradient(90deg, paper 94% 0%, paper 92% 40%, transparent 64%); on phones a vertical wash from paper 30% to 92%", "purpose": "Lifts hero text off the live ink." }
+    ],
+    "motion": [
+      { "name": "ease-ink", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Underline draws (0.5s) and arrow nudges (0.4s)." },
+      { "name": "color-fade", "value": "color .3s", "purpose": "Nav link color change." },
+      { "name": "ink-drop-cadence", "value": "first drop at 3.5s, then every 3.8s to 7s", "purpose": "Autonomous drops in the WebGL hero basin; pointer stirs, click drops ink; pauses when hidden." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce", "purpose": "Removes the WebGL canvas (a still marbled SVG shows) and turns smooth scroll off." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ],
+    "print": {
+      "page": "A4, margins 14mm 15mm",
+      "type": "black on white, 10.5pt base, name 40pt, section titles 16pt",
+      "hidden": "top bar, ink basin, hero wash and actions, hint, work grid, portrait, all marbling, skill current marks",
+      "added": "print-only contact line under the name, rebuilt from contact rows holding real details"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled indigo, tracked caps, trailing arrow; one per view (Email me).",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Email me <svg class=\"ds-arw\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: .5rem; height: 3rem; padding: 0 1.5rem; border: 1px solid transparent; border-radius: 2px; font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; } .ds-btn-primary { background: var(--color-ink-depth, #0A1A33); border-color: var(--color-ink-depth, #0A1A33); color: var(--color-paper, #F6F7F9); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--color-ink-depth, #0A1A33), #000 7%); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink-depth, #0A1A33); outline-offset: 3px; } .ds-arw { width: 1rem; height: 1rem; transition: translate .4s cubic-bezier(.16,1,.3,1); } .ds-btn:hover .ds-arw { translate: .25rem 0; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ink hairline and text on transparent; Save as PDF, Ask for samples.",
+      "html": "<button type=\"button\" class=\"ds-btn-o\">Save CV as PDF</button>",
+      "css": ".ds-btn-o { display: inline-flex; align-items: center; height: 3rem; padding: 0 1.5rem; background: transparent; border: 1px solid var(--color-ink-depth, #0A1A33); border-radius: 2px; color: var(--color-ink-depth, #0A1A33); font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .2s, border-color .2s; } .ds-btn-o:hover { background: color-mix(in oklab, #EDF0F3, #000 7%); border-color: color-mix(in oklab, #EDF0F3, #000 7%); } .ds-btn-o:focus-visible { outline: 2px solid #0A1A33; outline-offset: 3px; }"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Paper hairline and text on the drenched Contact basin; fills with paper on hover.",
+      "html": "<div class=\"ds-deep-bg\"><button type=\"button\" class=\"ds-btn-inv\">Save CV as PDF</button></div>",
+      "css": ".ds-deep-bg { background: #0A1A33; padding: 2rem; } .ds-btn-inv { display: inline-flex; align-items: center; height: 3rem; padding: 0 1.5rem; background: transparent; border: 1px solid #F6F7F9; border-radius: 2px; color: #F6F7F9; font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; font-size: .8rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .2s, color .2s; } .ds-btn-inv:hover { background: #F6F7F9; color: #0A1A33; } .ds-btn-inv:focus-visible { outline: 2px solid #F6F7F9; outline-offset: 3px; }"
+    },
+    {
+      "name": "Frosted Top Bar",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Fixed see-through bar: frosted paper, label-caps links with a drawn underline, small outline Save as PDF.",
+      "html": "<header class=\"ds-topbar\"><nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Jenny M.</a><a class=\"ds-navlink\" href=\"#\" aria-current=\"true\">About</a><a class=\"ds-navlink\" href=\"#\">Experience</a><a class=\"ds-navlink\" href=\"#\">Work</a><a class=\"ds-navlink\" href=\"#\">Contact</a><button type=\"button\" class=\"ds-btn-sm\">Save as PDF</button></nav></header>",
+      "css": ".ds-topbar { background: color-mix(in oklab, #F6F7F9 72%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid color-mix(in oklab, #AEB6C2 55%, transparent); font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; } .ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 4rem; padding: 0 1.5rem; } .ds-brand { margin-right: auto; font-size: 1.125rem; font-weight: 500; color: #0A1A33; text-decoration: none; } .ds-navlink { position: relative; padding: .4rem 0; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #606D80; text-decoration: none; transition: color .3s; } .ds-navlink::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.16,1,.3,1); } .ds-navlink:hover, .ds-navlink[aria-current] { color: #0A1A33; } .ds-navlink:hover::after, .ds-navlink[aria-current]::after { transform: scaleX(1); } .ds-navlink:focus-visible, .ds-btn-sm:focus-visible { outline: 2px solid #0A1A33; outline-offset: 3px; } .ds-btn-sm { height: 2.25rem; padding: 0 1rem; background: transparent; border: 1px solid #0A1A33; border-radius: 2px; color: #0A1A33; font: 500 .72rem 'Alegreya Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }"
+    },
+    {
+      "name": "Contact Row",
+      "kind": "custom",
+      "refersTo": "contact-row",
+      "description": "One of the four stacked rows (Email, Phone, LinkedIn, GitHub) in the drenched basin.",
+      "html": "<div class=\"ds-deep\"><a class=\"ds-crow\" href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1\"/><path d=\"M3 6.5l9 6.5 9-6.5\"/></svg><span><small class=\"ds-lbl\">Email</small><b class=\"ds-val\">name@example.com</b></span><svg class=\"ds-arw2\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-deep { background: #0A1A33; color: #F6F7F9; padding: 1rem 2rem; font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; } .ds-crow { display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 0; border-top: 1px solid color-mix(in oklab, #F6F7F9 22%, transparent); border-bottom: 1px solid color-mix(in oklab, #F6F7F9 22%, transparent); color: inherit; text-decoration: none; } .ds-i, .ds-arw2 { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; } .ds-i { width: 1.5rem; height: 1.5rem; } .ds-arw2 { width: 1.4rem; height: 1.4rem; transition: translate .4s cubic-bezier(.16,1,.3,1); } .ds-lbl { display: block; color: #C3CEE0; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; } .ds-val { font-weight: 300; font-size: clamp(1.35rem, 3.2vw, 2.25rem); line-height: 1.1; overflow-wrap: anywhere; } .ds-crow:hover .ds-arw2 { translate: .35rem 0; } .ds-crow:hover .ds-val { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; } .ds-crow:focus-visible { outline: 2px solid #F6F7F9; outline-offset: 3px; }"
+    },
+    {
+      "name": "Marbled Placeholder",
+      "kind": "card",
+      "refersTo": "placeholder-tag",
+      "description": "Script-drawn SVG marbling on Still Water with an honest label-caps tag; stands in for missing images.",
+      "html": "<div class=\"ds-marble\"><svg viewBox=\"0 0 800 600\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><filter id=\"ds-mf\" x=\"0\" y=\"0\" width=\"100%\" height=\"100%\" color-interpolation-filters=\"sRGB\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.006 0.0144\" numOctaves=\"1\" seed=\"3\" result=\"n\"/><feTurbulence type=\"turbulence\" baseFrequency=\"0.0033\" numOctaves=\"2\" seed=\"10\" result=\"w\"/><feDisplacementMap in=\"n\" in2=\"w\" scale=\"80\" xChannelSelector=\"R\" yChannelSelector=\"G\" result=\"s0\"/><feGaussianBlur in=\"s0\" stdDeviation=\"1.5\" result=\"s\"/><feComponentTransfer in=\"s\" result=\"c\"><feFuncR type=\"linear\" slope=\"2.6\" intercept=\"-0.8\"/></feComponentTransfer><feComponentTransfer in=\"c\" result=\"b\"><feFuncR type=\"table\" tableValues=\"0 0.35 1 0.35 0 0 0 0.21 0.6 0.21 0 0 0 0.35 1 0.35 0 0 0 0.21 0.6 0.21 0 0\"/></feComponentTransfer><feColorMatrix in=\"b\" type=\"matrix\" values=\"0 0 0 0 0.118 0 0 0 0 0.176 0 0 0 0 0.290 .6 0 0 0 0\"/></filter><rect width=\"800\" height=\"600\" filter=\"url(#ds-mf)\"/></svg><span class=\"ds-tag\">Placeholder image</span></div>",
+      "css": ".ds-marble { position: relative; overflow: hidden; aspect-ratio: 4 / 3; width: 20rem; background: #EDF0F3; } .ds-marble > svg { position: absolute; inset: 0; width: 100%; height: 100%; } .ds-tag { position: absolute; left: .75rem; bottom: .75rem; background: #F6F7F9; color: #0A1A33; padding: .3rem .6rem; font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; line-height: 1.4; }"
+    },
+    {
+      "name": "Section Title with Metadata",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Light headline, then a light title with label-caps metadata beneath it; the still-margin rhythm.",
+      "html": "<div class=\"ds-sec\"><h2 class=\"ds-h\">Experience</h2><h3 class=\"ds-t\">Studio name</h3><p class=\"ds-role\">Graphic Designer</p><p class=\"ds-meta\">5 years · 2019 – 2024</p><p class=\"ds-body\">Running text sits at Body size in Dilute or Indigo Depth, never lighter.</p></div>",
+      "css": ".ds-sec { font-family: 'Alegreya Sans', 'Segoe UI', sans-serif; color: #0A1A33; background: #F6F7F9; padding: 2rem; border-top: 1px solid #DDE2E8; } .ds-h { margin: 0 0 2rem; font-weight: 300; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.02; letter-spacing: -.02em; } .ds-t { margin: 0; font-weight: 300; font-size: 1.9rem; line-height: 1.25; } .ds-role { margin: .25rem 0 0; font-weight: 500; } .ds-meta { margin: .5rem 0 0; color: #606D80; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; font-variant-numeric: tabular-nums lining-nums; } .ds-body { margin: 1rem 0 0; max-width: 60ch; font-size: 1.125rem; line-height: 1.6; color: #606D80; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Live Marbling Ink",
+    "overview": "Sumi indigo floats on paper-white water, and the water is code. The hero is a working WebGL marbling basin: moving the pointer stirs it, a click drops ink, and a new drop falls on its own every few seconds. Everything below the hero is the still margin of that basin. It is calm, light and printed-feeling: one humanist sans in light weights, 1px ink hairlines, wide-tracked small capitals for labels, and a lot of paper. The marbled currents are the only ornament. Where an image is missing, a marbled SVG drawn by script stands in, so the page never ships a raster it did not earn.\n\nThe palette is one indigo at four dilutions, from the deepest ink to a faint feather, on a cool paper ground. Contrast comes from dilution, not from a second hue. Exactly one section, Contact, is drenched in the deepest ink, and the light marbling turns pale over it. The system is flat: no shadows, 2px corners, borders as hairlines. Depth comes only from the frosted top bar and the drenched basin.\n\ndaisyUI 5 is the component base, themed into the ink as the custom theme \"ink\" (stock themes are switched off). The screen and the printed A4 CV are both first-class: the print stylesheet strips the ink and the interface and leaves a black-on-white document.",
+    "keyCharacteristics": [
+      "One indigo hue at four dilutions on paper-white; no second hue.",
+      "Alegreya Sans only; weight 300 for everything large, 500 for labels and buttons.",
+      "Live ink in the hero, marbled SVG for every placeholder; marbling is the only ornament.",
+      "Flat: no shadows, 2px corners, 1px hairlines.",
+      "A frosted, see-through top bar and one drenched indigo Contact basin.",
+      "A first-class print stylesheet: Save as PDF gives a clean A4 CV."
+    ],
+    "rules": [
+      { "name": "The Four Dilutions Rule", "body": "Every color on screen is the same indigo at a dilution, or paper. Never add a second hue for emphasis; step the ink up or down instead. (The theme's success, warning and error colors exist only to complete daisyUI and are not part of the visual system.)", "section": "colors" },
+      { "name": "The One Basin Rule", "body": "Only one section is drenched in Indigo Depth: Contact, at the end of the page. Every other section sits on paper.", "section": "colors" },
+      { "name": "The Feather Is Not Text Rule", "body": "Feathered is for markers, hairlines and the scrollbar. Text on paper goes no lighter than Dilute.", "section": "colors" },
+      { "name": "The Light Ink Rule", "body": "Large type gets lighter, not heavier: weight 300 for display, headlines and titles. Weight 500 is reserved for the small caps of labels and buttons.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "Alegreya Sans carries every role. Hierarchy comes from size, weight and tracking, never from a second typeface.", "section": "typography" },
+      { "name": "The Metadata Caps Rule", "body": "Tracked capitals label data that sits beside or under its subject (a date, a category, a level, a field name). They are never a decorative kicker set above a heading.", "section": "typography" },
+      { "name": "The Flat Water Rule", "body": "Nothing floats above the paper by shadow. If something must read as above, frost it or drench it.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** keep the frosted, see-through top bar: paper at 72% with a 14px blur, fixed, 4rem tall.",
+      "**Do** keep the four contact rows stacked in the order Email, Phone, LinkedIn, GitHub inside the one drenched basin.",
+      "**Do** keep every Save as PDF button wired to print, and check the A4 print stylesheet whenever the screen design changes.",
+      "**Do** build components from daisyUI themed as \"ink\" (2px radius, depth 0, noise 0); never enable a stock theme.",
+      "**Do** draw missing images as marbled SVG placeholders with an honest label tag, never as stock or generated rasters.",
+      "**Do** use the ink easing (cubic-bezier(.16, 1, .3, 1)) for underlines and arrow nudges, and respect reduced motion.",
+      "**Do** keep text on paper at Dilute or darker."
+    ],
+    "donts": [
+      "**Don't** introduce a second hue; step the indigo instead.",
+      "**Don't** add box shadows or lift cards; the system is flat.",
+      "**Don't** drench a second section in Indigo Depth.",
+      "**Don't** use a second typeface or heavy display weights; big type stays at 300.",
+      "**Don't** set tracked capitals as a kicker or eyebrow above a heading.",
+      "**Don't** use icon fonts, emoji or text glyphs as icons; icons are inline stroked SVG."
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+/* Jenny M. personal website and CV.
+   Build: npm run build  (writes assets/site.css, which index.html loads).
+   World: sumi ink on paper-white water. Tailwind CSS + daisyUI, themed into the ink. */
+@import "tailwindcss" source(none);
+@import "./fonts.css";
+@source "../index.html";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "ink";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #F6F7F9;
+  --color-base-200: #EDF0F3;
+  --color-base-300: #DDE2E8;
+  --color-base-content: #0A1A33;
+  --color-primary: #0A1A33;
+  --color-primary-content: #F6F7F9;
+  --color-secondary: #1E2D4A;
+  --color-secondary-content: #F6F7F9;
+  --color-accent: #606D80;
+  --color-accent-content: #F6F7F9;
+  --color-neutral: #1E2D4A;
+  --color-neutral-content: #F6F7F9;
+  --color-info: #1E2D4A;
+  --color-info-content: #F6F7F9;
+  --color-success: #1E4D3A;
+  --color-success-content: #F6F7F9;
+  --color-warning: #7A5A12;
+  --color-warning-content: #F6F7F9;
+  --color-error: #8A1F2B;
+  --color-error-content: #F6F7F9;
+  --radius-selector: 2px;
+  --radius-field: 2px;
+  --radius-box: 2px;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Alegreya Sans", "Segoe UI", ui-sans-serif, sans-serif;
+  --color-ink-depth: #0A1A33;
+  --color-ink: #1E2D4A;
+  --color-dilute: #606D80;
+  --color-feather: #AEB6C2;
+  --color-mist: #DDE2E8;
+  --color-paper: #F6F7F9;
+  --ease-ink: cubic-bezier(.16, 1, .3, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-depth);
+    background: var(--color-paper);
+    caret-color: var(--color-ink-depth);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-feather) var(--color-paper);
+  }
+  ::selection { background: var(--color-ink-depth); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-ink-depth); outline-offset: 3px; }
+  a { text-underline-offset: .22em; text-decoration-thickness: 1px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  /* Small tracked capitals: the world's label voice */
+  .caps { font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; line-height: 1.4; }
+  .shell { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+  .sec { padding-block: clamp(5rem, 11vw, 9rem); }
+  .sec-title { font-weight: 300; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.02; letter-spacing: -.02em; }
+
+  /* Buttons: daisyUI btn, set in tracked capitals */
+  .btn { letter-spacing: .16em; text-transform: uppercase; font-weight: 500; font-size: .8rem; height: 3rem; padding-inline: 1.5rem; }
+  .btn-sm { height: 2.25rem; padding-inline: 1rem; font-size: .72rem; }
+  .btn .arw { width: 1rem; height: 1rem; transition: translate .4s var(--ease-ink); }
+  .btn:hover .arw { translate: .25rem 0; }
+
+  /* Frosted top bar (kept from the old site by request) */
+  .topbar { background: color-mix(in oklab, var(--color-paper) 72%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid color-mix(in oklab, var(--color-feather) 55%, transparent); }
+  .navlink { position: relative; padding-block: .4rem; color: var(--color-dilute); transition: color .3s; }
+  .navlink:hover, .navlink[aria-current] { color: var(--color-ink-depth); }
+  .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-ink); }
+  .navlink:hover::after, .navlink[aria-current]::after { transform: scaleX(1); }
+
+  /* Hero basin */
+  .basin { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  .basin-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-wash { position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--color-paper) 94%, transparent) 0%, color-mix(in oklab, var(--color-paper) 92%, transparent) 40%, transparent 64%); }
+  @media (max-width: 767px) {
+    .hero-wash { background: linear-gradient(180deg, color-mix(in oklab, var(--color-paper) 30%, transparent) 0%, color-mix(in oklab, var(--color-paper) 88%, transparent) 42%, color-mix(in oklab, var(--color-paper) 92%, transparent) 100%); }
+  }
+  .name { font-weight: 300; font-size: clamp(4rem, 10.5vw, 6rem); line-height: .92; letter-spacing: -.035em; }
+
+  /* Marbled placeholders (drawn by script, so they never ship as rasters) */
+  .marble { position: relative; overflow: hidden; background: var(--color-base-200); }
+  .marble > svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: blur(.5px); }
+  .tag { position: absolute; left: .75rem; bottom: .75rem; z-index: 1; background: var(--color-paper); color: var(--color-ink-depth); padding: .3rem .6rem; }
+
+  /* Project rows */
+  .proj { display: grid; gap: 1.25rem; align-content: start; }
+  .proj figure { margin: 0; }
+  .proj .marble { aspect-ratio: 4 / 3; }
+  .proj-wide .marble { aspect-ratio: 16 / 9; }
+  .proj-tall .marble { aspect-ratio: 4 / 5; }
+  .proj h3 { font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.15; }
+  .proj a { text-decoration: none; }
+  .proj a:hover h3 { text-decoration: underline; }
+
+  /* The current: brand to browser */
+  .current { position: relative; }
+  .current-line { position: absolute; left: 0; right: 0; top: -.125rem; height: 2.5rem; width: 100%; overflow: visible; }
+  .current-line path { fill: none; stroke: var(--color-ink-depth); stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+  .stage-drop { width: 2.25rem; height: 2.25rem; position: relative; z-index: 1; }
+  @media (max-width: 767px) {
+    .current-line { display: none; }
+    .current { border-left: 1.25px solid var(--color-ink-depth); padding-left: 1.5rem; }
+    .stage-drop { margin-left: -2.66rem; background: var(--color-paper); }
+  }
+
+  /* Language scale */
+  .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; }
+  .scale span { height: .35rem; background: var(--color-mist); }
+  .scale span.on { background: var(--color-ink-depth); }
+
+  /* Contact basin (the one drenched section) */
+  .deep { background: var(--color-ink-depth); color: var(--color-paper); position: relative; overflow: hidden; }
+  .deep ::selection { background: var(--color-paper); color: var(--color-ink-depth); }
+  .deep :focus-visible { outline-color: var(--color-paper); }
+  .deep .marble { background: transparent; position: absolute; inset: 0; opacity: .22; pointer-events: none; }
+  .crow { display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: 1rem; padding-block: 1.35rem; border-top: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent); text-decoration: none; color: inherit; }
+  .crow:last-child { border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 22%, transparent); }
+  .crow svg.i { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .crow b { font-weight: 300; font-size: clamp(1.35rem, 3.2vw, 2.25rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .crow small { color: #C3CEE0; }
+  .crow .arw { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.25; transition: translate .4s var(--ease-ink); }
+  .crow:hover .arw { translate: .35rem 0; }
+  .crow:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .pc { display: none; }
+}
+
+/* Printed CV: one clean A4 document, no ink, no interface */
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+  .topbar, .basin, .basin-still, .hero-wash, .hint, .hero-actions, #work, .deep .marble, .no-print, .skip { display: none !important; }
+  .sec { padding-block: 0 6mm !important; }
+  .shell { max-width: none; padding-inline: 0; }
+  #top { min-height: 0 !important; padding: 0 0 5mm !important; display: block !important; }
+  #top .shell { padding: 0 !important; }
+  .name { font-size: 40pt; color: #000; }
+  .pc { display: block; margin-top: 2mm; font-size: 10pt; }
+  .pc a { color: #000; text-decoration: none; }
+  .sec-title { font-size: 16pt; margin-bottom: 3mm !important; }
+  .deep { background: #fff !important; color: #000 !important; }
+  .deep .crow { border-color: #bbb !important; padding-block: 2mm; }
+  .deep .crow small, .crow .arw { color: #444 !important; }
+  .crow b { font-size: 12pt; }
+  .print-break-avoid, .timeline > li, .stage { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .portrait { display: none !important; }
+  .current { border-left: 0 !important; padding-left: 0 !important; margin-top: 2mm !important; }
+  .current ol { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 5mm !important; }
+  .stage-drop, .current-line { display: none !important; }
+  .stage h3 { margin-top: 0 !important; font-size: 13pt !important; }
+  .stage ul { margin-top: 1mm !important; }
+  .stage ul li, #tools li { line-height: 1.35; }
+  #skills .sec-title { max-width: none; }
+  #skills p.mt-16 { margin-top: 4mm !important; padding-top: 2mm !important; }
+  #education .shell { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8mm !important; }
+  #education .shell > div { grid-column: auto !important; }
+  #about .shell, #experience .shell, #tools .shell { gap: 3mm !important; }
+  .timeline-end.mb-14 { margin-bottom: 4mm !important; }
+  .sec-title + * , #about .mt-8 { margin-top: 3mm !important; }
+  .deep footer { color: #444 !important; margin-top: 4mm !important; }
+  .crow { padding-block: 1.5mm !important; }
+  a { color: #000 !important; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "personalwebsite",
+  "private": true,
+  "description": "Jenny M. personal website and CV. Tailwind CSS + daisyUI build for index.html.",
+  "scripts": {
+    "build": "tailwindcss -i ./src/site.css -o ./assets/site.css --minify",
+    "watch": "tailwindcss -i ./src/site.css -o ./assets/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}
