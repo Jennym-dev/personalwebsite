@@ -1,0 +1,12 @@
+// Cloudflare setup for this site.
+// It tells Cloudflare: this is a plain website (no server code), and the files are in this folder.
+// "name" must stay the same as the Worker's name in the Cloudflare dashboard.
+// Files that should not go online are listed in .assetsignore.
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "personalwebsite",
+	"compatibility_date": "2026-12-04",
+	"assets": {
+		"directory": "./"
+	}
+}

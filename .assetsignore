@@ -1,0 +1,19 @@
+# Files Cloudflare must NOT put online.
+# The website is index.html (plus any images you add later).
+# Everything listed here is only for building the site.
+
+# Git and Cloudflare setup files
+.git
+.gitignore
+.gitattributes
+.assetsignore
+wrangler.jsonc
+.wrangler
+node_modules
+
+# Design tools and notes
+.claude
+.impeccable
+PRODUCT.md
+DESIGN.md
+README.md
