@@ -49,13 +49,15 @@ h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
 .ov::after{color:var(--m);translate:calc(.016em + var(--mx,0)*.025em) calc(-.012em + var(--my,0)*.02em);animation:pm 1.8s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes pc{from{translate:-.16em .08em}}@keyframes pm{from{translate:.16em -.08em}}@keyframes rise{from{scale:.5;opacity:0}}
 .hb{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem 2rem;align-items:end}
-.head{grid-column:1/8;font-size:clamp(2rem,4.6vw,4rem);line-height:.95;font-stretch:75%}
-.intro{grid-column:9/13;font:italic 400 1.3rem/1.45 var(--s)}
+.head{grid-column:1/8;grid-row:1;font-size:clamp(2rem,4.6vw,4rem);line-height:.95;font-stretch:75%}
+/* Proof line: the strongest credential, on the first screen */
+.proof{grid-column:1/8;grid-row:2;max-width:38ch;font:500 clamp(1.05rem,1.45vw,1.3rem)/1.35 var(--d)}.proof b{font-weight:800;white-space:nowrap}
+.intro{grid-column:9/13;grid-row:1/3;font:italic 400 1.3rem/1.45 var(--s)}
 .btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.8rem}
 .btn{display:inline-block;padding:.85rem 1.4rem;background:var(--k);color:var(--p);border:2px solid var(--k);font:600 1rem var(--d);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn.o{background:none;color:var(--k)}.btn:hover{background:var(--m);color:var(--k)}
 .cb{position:absolute;inset:auto 0 0;height:12px;display:flex}.cb i{flex:1}
-@media(max-width:860px){.head,.intro{grid-column:1/-1}.hero::before{width:70vw;top:14%}}
+@media(max-width:860px){.head,.intro,.proof{grid-column:1/-1;grid-row:auto}.hero::before{width:70vw;top:14%}}
 /* About: three disciplines overprinting into one */
 .about{display:grid;grid-template-columns:repeat(12,1fr);gap:1.75rem 2rem;align-items:center}
 .about h2{grid-column:1/8}.txt{grid-column:1/7;max-width:60ch}
@@ -85,6 +87,7 @@ h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
 .work{background:var(--p);padding-inline:0;padding-bottom:clamp(2rem,4vw,3.5rem)}
 .work>h2,.work>.wlead,.wc{margin-inline:var(--pad)}
 .wlead{font:italic 400 1.35rem/1.35 var(--s);margin-top:.9rem;max-width:40ch}
+.work>.wask{margin:1.3rem var(--pad) 0}
 .wc{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
 .wn{font:900 clamp(1.8rem,3vw,2.6rem)/1 var(--d);font-stretch:62%;white-space:nowrap}.wn span{opacity:.4}
 .wb{display:flex;gap:.7rem}
@@ -96,6 +99,8 @@ h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
 .w{flex:0 0 min(80vw,25rem);scroll-snap-align:start}
 .aura{padding:4px;border-radius:2px;background:conic-gradient(from var(--ang,0deg),var(--c),var(--m),var(--y),var(--k),var(--c));animation:spin 5s linear infinite}
 @keyframes spin{to{--ang:360deg}}
+/* A slot without a project image yet stays still: the aura is for real work */
+.w:not(:has(img)) .aura{animation:none;background:none;padding:0}
 .w:nth-child(3n+1){--g:var(--c)}.w:nth-child(3n+2){--g:var(--m)}.w:nth-child(3n){--g:var(--y)}
 .w figure{display:block}
 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:var(--g)}
@@ -143,23 +148,28 @@ h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
 /* Contact */
 .ct{background:var(--y)}
 .ct h2{font-size:clamp(3rem,9vw,8.5rem);line-height:.84;max-width:none}
-.cl{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:2.5rem;border-bottom:2px solid var(--k)}
-@media(max-width:860px){.cl{grid-template-columns:1fr}}
+/* Auto-fit: two columns when there is room, and a lone row (e.g. only email) spans the full width */
+.cl{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));column-gap:2.5rem;border-bottom:2px solid var(--k)}
 .cl a{display:grid;grid-template-columns:2rem 1fr;gap:1.2rem;align-items:center;padding:.9rem 0;border-top:2px solid var(--k);text-decoration:none;transition:background .25s,color .25s,padding .25s}
 .cl a:hover,.cl a:focus-visible{background:var(--k);color:var(--y);padding-inline:1.2rem}
 .cl small{display:block;font-size:.9rem;font-weight:500}.cl b{font:800 clamp(1.15rem,2.2vw,1.7rem)/1.1 var(--d);overflow-wrap:anywhere}
 .i{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 footer{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-weight:500}
+.pc{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .trk i{transform:none}}
 /* Print: a clean one-document CV, no interactive chrome */
 @page{size:A4;margin:13mm}
 @media print{
 *,::before,::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html{font-size:10pt}body{background:#fff}
-.nav,.prog,.cb,.reg,.btns,.venn,.work,.ov::before,.ov::after,.hero::before,footer button,.trk{display:none!important}
-section{padding:0 0 7mm!important;break-inside:avoid;background:none!important;color:#000!important}
-.hero{display:block;min-height:0}.top{margin-bottom:3mm}.nm{font-size:54pt;margin:0 0 6mm}
-.hb{display:block}.head{font-size:18pt}.intro{font-size:11pt;margin-top:2mm}
+.nav,.prog,.cb,.reg,.btns,.venn,.work,.ct,.ov::before,.ov::after,.hero::before,.trk{display:none!important}
+section{padding:0 0 7mm!important;background:none!important;color:#000!important}
+/* Long sections may break across pages; their individual entries may not */
+.rows li,.band,.tg>div,.edu,.lang>div{break-inside:avoid}h2,h3{break-after:avoid}
+.hero{display:block;min-height:0}.top{margin-bottom:3mm}.nm{font-size:54pt;margin:0 0 3mm}
+/* Contact line under the name, so a forwarded PDF always says how to reach Jenny */
+.pc{display:block;margin:0 0 6mm;font:600 11pt/1.3 var(--d)}.pc a{text-decoration:none}
+.hb{display:block}.head{font-size:18pt}.proof{font-size:11pt;margin-top:2mm;max-width:none}.intro{font-size:11pt;margin-top:2mm}
 h2{font-size:22pt;max-width:none;margin-bottom:3mm}
 .about,.edu,.lang,.duo,.xp{display:block}.lead{font-size:12pt}.txt{max-width:none}
 .rows{margin-top:2mm}.rows li{padding:2mm 0 3mm;border-color:#000}.rows h3{font-size:24pt}.yrs{font-size:20pt}.role{font-size:11pt}
@@ -191,8 +201,11 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
     <p>Athens,<br>Greece</p>
   </div>
   <h1 class="nm ov" id="name" data-t="Jenny M.">Jenny M.</h1>
+  <!-- Print only. The script below rebuilds this line from the visible contact rows plus the site address. -->
+  <p class="pc"><a href="mailto:jennym@gmail.com">jennym@gmail.com</a></p>
   <div class="hb">
     <p class="head disp">From brand to browser. One designer, every layer.</p>
+    <p class="proof">Seven years as a graphic designer at <b>Riot Games</b> and <b>NetEase Games</b>.</p>
     <p class="intro">A multidisciplinary graphic and digital designer. I move between brand identity, print, interface design and front-end code, and I work AI tools into the creative process.</p>
     <div class="btns"><a class="btn" href="#experience">See my experience</a><button class="btn o" type="button" data-print>Save as PDF</button></div>
   </div>
@@ -214,13 +227,14 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
   <h2 id="h-exp">Experience</h2>
   <ol class="rows">
     <li><h3>Riot Games</h3><p class="role">Graphic Designer</p><p class="yrs">5<small>years</small></p><div class="trk" aria-hidden="true" style="--w:71.43%;--a:var(--c)"><i></i></div></li>
-    <li><h3>Neteasy Games</h3><p class="role">Graphic Designer</p><p class="yrs">2<small>years</small></p><div class="trk" aria-hidden="true" style="--w:28.57%;--a:var(--m)"><i></i></div></li>
+    <li><h3>NetEase Games</h3><p class="role">Graphic Designer</p><p class="yrs">2<small>years</small></p><div class="trk" aria-hidden="true" style="--w:28.57%;--a:var(--m)"><i></i></div></li>
   </ol>
 </section>
 
 <section class="work" id="portfolio" aria-labelledby="h-work">
   <h2 id="h-work">Selected work.</h2>
-  <p class="wlead">A few projects across brand, print and screen. Use the arrows to browse.</p>
+  <p class="wlead">Case studies are on their way. Until then, I’m happy to send samples of brand, print and screen work.</p>
+  <a class="btn wask" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
   <div class="wc">
     <p class="wn" aria-live="polite"><b>01</b><span> / 06</span></p>
     <div class="wb">
@@ -235,7 +249,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-01.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">01</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>Branding</p></figcaption>
+      <figcaption><h3>Branding</h3><p>Coming soon</p></figcaption>
     </figure></li>
     <li class="w" role="group" aria-roledescription="slide" aria-label="2 of 6"><figure>
       <div class="aura"><div class="ph">
@@ -243,7 +257,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-02.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">02</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>UI/UX</p></figcaption>
+      <figcaption><h3>UI/UX</h3><p>Coming soon</p></figcaption>
     </figure></li>
     <li class="w" role="group" aria-roledescription="slide" aria-label="3 of 6"><figure>
       <div class="aura"><div class="ph">
@@ -251,7 +265,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-03.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">03</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>Print</p></figcaption>
+      <figcaption><h3>Print</h3><p>Coming soon</p></figcaption>
     </figure></li>
     <li class="w" role="group" aria-roledescription="slide" aria-label="4 of 6"><figure>
       <div class="aura"><div class="ph">
@@ -259,7 +273,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-04.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">04</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>Web design</p></figcaption>
+      <figcaption><h3>Web design</h3><p>Coming soon</p></figcaption>
     </figure></li>
     <li class="w" role="group" aria-roledescription="slide" aria-label="5 of 6"><figure>
       <div class="aura"><div class="ph">
@@ -267,7 +281,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-05.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">05</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>Packaging</p></figcaption>
+      <figcaption><h3>Packaging</h3><p>Coming soon</p></figcaption>
     </figure></li>
     <li class="w" role="group" aria-roledescription="slide" aria-label="6 of 6"><figure>
       <div class="aura"><div class="ph">
@@ -275,7 +289,7 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
              <img src="images/project-06.jpg" alt="Describe the project" loading="lazy">  -->
         <span class="n" aria-hidden="true">06</span>
       </div></div>
-      <figcaption><h3>Project title</h3><p>Social media</p></figcaption>
+      <figcaption><h3>Social media</h3><p>Coming soon</p></figcaption>
     </figure></li>
   </ul>
   <div class="wd" role="group" aria-label="Choose a position in the carousel"></div>
@@ -328,12 +342,12 @@ h2{font-size:22pt;max-width:none;margin-bottom:3mm}
   <h2 id="h-ct">Let’s make something.</h2>
   <ul class="cl">
     <li><a href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><small>Email</small><b>jennym@gmail.com</b></span></a></li>
-    <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
-    <li><a href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Phone</small><b>XXXXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full LinkedIn profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small>LinkedIn</small><b>XXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full GitHub profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small>GitHub</small><b>XXXXX</b></span></a></li>
+    <!-- Hidden until the real number is added: replace both XXXXXXX (digits with country code, e.g. +30...), then delete the word "hidden" -->
+    <li hidden><a href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Phone</small><b>XXXXXXX</b></span></a></li>
+    <!-- Hidden until the profile exists: put the full LinkedIn URL in href, the profile name in place of XXXXX, then delete the word "hidden" -->
+    <li hidden><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small>LinkedIn</small><b>XXXXX</b></span></a></li>
+    <!-- Hidden until the profile exists: put the full GitHub URL in href, the username in place of XXXXX, then delete the word "hidden" -->
+    <li hidden><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small>GitHub</small><b>XXXXX</b></span></a></li>
   </ul>
   <footer><span>Jenny M., Athens, Greece</span><button class="btn" type="button" data-print>Save as PDF</button></footer>
 </section>
@@ -380,6 +394,14 @@ if(wg){
   pv.addEventListener('click',()=>go(cur()-1));nx.addEventListener('click',()=>go(cur()+1));
   wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
   addEventListener('resize',build);build();
+}
+// Print contact line: built from the contact rows that are actually shown, plus this site's address when served over http(s)
+const pc=d.querySelector('.pc');
+if(pc){
+  const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+  const items=[...d.querySelectorAll('.cl li:not([hidden]) a')].map(a=>{const h=a.getAttribute('href'),x=d.createElement('a');x.href=h;x.textContent=/^(mailto|tel):/.test(h)?a.querySelector('b').textContent:bare(h);return x});
+  if(/^https?:$/.test(location.protocol)){const x=d.createElement('a');x.href=location.origin+location.pathname.replace(/index\.html$/,'');x.textContent=bare(x.href);items.push(x)}
+  if(items.length)pc.replaceChildren(...items.flatMap((x,k)=>k?[' · ',x]:[x]));
 }
 d.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
 })();
