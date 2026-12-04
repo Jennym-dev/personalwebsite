@@ -1,43 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="ink">
+<html lang="en" data-theme="jm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny M. | Graphic Designer, Web Designer, UI/UX Designer & Front-end Developer</title>
 <meta name="description" content="Personal website and CV of Jenny M., a multidisciplinary graphic and digital designer in Athens, Greece: branding, print, UI/UX, web design and front-end development.">
-<meta name="theme-color" content="#F6F7F9">
+<meta name="theme-color" content="#2B3BFF">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jenny M. | From brand to browser">
 <meta property="og:description" content="Graphic design, UI/UX, web design and front-end development, by one designer.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F6F7F9' stroke='%230A1A33' stroke-width='2'/%3E%3Cpath d='M6 18c5-6 9 4 14-2s6-2 6-2' fill='none' stroke='%230A1A33' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/alegreya-sans-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -12 116 116'%3E%3Crect x='-8' y='-12' width='116' height='116' fill='%232B3BFF'/%3E%3Cpath d='M20 80H30A10 10 0 0 0 40 70V20L60 55L80 20V80' fill='none' stroke='%23fff' stroke-width='12'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/anybody-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jenny M.","jobTitle":"Graphic Designer, Web Designer, UI/UX Designer, Front-end Developer","email":"mailto:jennym@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"alumniOf":"University of West Attica"}</script>
 </head>
-<body class="bg-paper text-ink-depth antialiased">
-<a class="skip btn btn-primary btn-sm fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0" href="#about">Skip to content</a>
+<body class="antialiased">
+<a class="skip btn btn-primary btn-sm fixed left-4 top-4 z-[60] -translate-y-24 focus:translate-y-0" href="#work">Skip to content</a>
 
 <!-- Frosted top bar -->
 <header class="topbar fixed inset-x-0 top-0 z-50">
   <nav class="shell flex h-16 items-center gap-6" aria-label="Main">
-    <a href="#top" class="mr-auto text-lg font-medium tracking-tight no-underline" aria-label="Jenny M., back to top">Jenny M.</a>
+    <a href="#top" class="mr-auto flex items-center gap-3 no-underline" aria-label="Jenny M., back to top">
+      <svg class="mono-mark h-8 w-8 bg-cobalt text-white" viewBox="-8 -12 116 116" aria-hidden="true"><path d="M20 80H30A10 10 0 0 0 40 70V20L60 55L80 20V80" stroke-width="12"/></svg>
+      <span class="disp text-[1.05rem] tracking-normal">Jenny M.</span>
+    </a>
     <ul class="hidden items-center gap-7 md:flex">
-      <li><a class="navlink caps no-underline" href="#about">About</a></li>
-      <li><a class="navlink caps no-underline" href="#experience">Experience</a></li>
-      <li><a class="navlink caps no-underline" href="#work">Work</a></li>
-      <li><a class="navlink caps no-underline" href="#skills">Skills</a></li>
-      <li><a class="navlink caps no-underline" href="#contact">Contact</a></li>
+      <li><a class="navlink meta no-underline" href="#work">Work</a></li>
+      <li><a class="navlink meta no-underline" href="#about">About</a></li>
+      <li><a class="navlink meta no-underline" href="#experience">Experience</a></li>
+      <li><a class="navlink meta no-underline" href="#skills">Skills</a></li>
+      <li><a class="navlink meta no-underline" href="#contact">Contact</a></li>
     </ul>
-    <button type="button" class="btn btn-outline btn-sm hidden sm:inline-flex" data-print>Save as PDF</button>
+    <button type="button" class="btn btn-primary btn-sm hidden sm:inline-flex" data-print>Save as PDF</button>
     <div class="dropdown dropdown-end md:hidden">
       <div tabindex="0" role="button" class="btn btn-ghost btn-sm" aria-label="Open menu">Menu</div>
-      <ul tabindex="0" class="dropdown-content menu z-10 mt-3 w-56 border border-mist bg-paper p-2">
+      <ul tabindex="0" class="dropdown-content menu z-10 mt-3 w-60 border-2 border-night bg-white p-2">
+        <li><a href="#work">Work</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#work">Work</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#education">Education &amp; languages</a></li>
+        <li><a href="#cv">Tools, education &amp; languages</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><button type="button" data-print>Save as PDF</button></li>
       </ul>
@@ -46,231 +50,341 @@
 </header>
 
 <main>
-<!-- HERO: the ink basin is live WebGL. Without WebGL, or with reduced motion, a still marbling is drawn instead. -->
-<section id="top" class="relative isolate flex min-h-[100svh] items-end overflow-hidden pb-[clamp(3rem,9vh,6rem)] pt-28 md:items-center md:pb-0" aria-labelledby="name">
-  <div class="basin-still marble absolute inset-0" data-marble="7" data-freq="0.0045" aria-hidden="true"></div>
-  <canvas class="basin" aria-hidden="true"></canvas>
-  <div class="hero-wash" aria-hidden="true"></div>
-
-  <div class="shell relative">
-    <div class="max-w-[40rem]">
-
-      <h1 id="name" class="name">Jenny M.</h1>
+<!-- HERO: name + the brand plate (mark, construction grid, source code) -->
+<section id="top" class="field relative flex min-h-[100svh] items-center pb-16 pt-28" aria-labelledby="name">
+  <div class="shell grid items-center gap-12 md:grid-cols-12 md:gap-8">
+    <div class="md:col-span-7">
+      <h1 id="name" class="name inline-block">Jenny M.</h1>
       <!-- Print only. The script rebuilds this line from the contact rows that hold real details. -->
       <p class="pc"><a href="mailto:jennym@gmail.com">jennym@gmail.com</a></p>
-      <p class="caps mt-4 text-dilute">Graphic Designer · Web Designer · UI/UX Designer · Front-end Developer</p>
-      <p class="mt-7 max-w-[30ch] text-[clamp(1.35rem,2.3vw,1.75rem)] font-light leading-snug">From brand to browser. I design the identity, then I build it in code.</p>
-      <p class="mt-4 max-w-[46ch] text-dilute">Seven years as a graphic designer at Riot Games and NetEase Games. Based in Athens, Greece.</p>
-      <div class="hero-actions mt-9 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href="mailto:jennym@gmail.com">Email me
-          <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <button type="button" class="btn btn-outline bg-paper/70" data-print>Save CV as PDF</button>
+      <p class="meta mt-6 flex max-w-[40rem] flex-wrap gap-x-5 gap-y-1 text-haze"><span>Graphic Designer</span><span>Web Designer</span><span>UI/UX Designer</span><span class="whitespace-nowrap">Front-end Developer</span></p>
+      <p class="mt-8 max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.05rem)] font-medium leading-[1.22]">From brand to browser. I design the identity, then I build it in code.</p>
+      <p class="mt-5 max-w-[46ch] text-haze">Seven years as a graphic designer at Riot Games and NetEase Games. Based in Athens, Greece.</p>
+      <div class="hero-actions mt-10 flex flex-wrap gap-3">
+        <a class="btn btn-white" href="mailto:jennym@gmail.com">Email me
+          <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <button type="button" class="btn btn-line-white" data-print>Save CV as PDF</button>
       </div>
-      <p class="hint caps mt-8 hidden text-dilute md:block">This ink is live code. Move through it, or click to drop more.</p>
+    </div>
+
+    <div class="plate-wrap md:col-span-5">
+      <figure class="plate draw" data-view="mark" aria-label="The JM monogram, drawn as one stroke">
+        <svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(10 17) scale(.8)">
+          <g class="cons">
+            <line x1="10" y1="0" x2="10" y2="100"/><line x1="20" y1="0" x2="20" y2="100"/><line x1="30" y1="0" x2="30" y2="100"/><line x1="40" y1="0" x2="40" y2="100"/><line x1="50" y1="0" x2="50" y2="100"/><line x1="60" y1="0" x2="60" y2="100"/><line x1="70" y1="0" x2="70" y2="100"/><line x1="80" y1="0" x2="80" y2="100"/><line x1="90" y1="0" x2="90" y2="100"/>
+            <line x1="0" y1="10" x2="100" y2="10"/><line x1="0" y1="20" x2="100" y2="20"/><line x1="0" y1="30" x2="100" y2="30"/><line x1="0" y1="40" x2="100" y2="40"/><line x1="0" y1="50" x2="100" y2="50"/><line x1="0" y1="60" x2="100" y2="60"/><line x1="0" y1="70" x2="100" y2="70"/><line x1="0" y1="80" x2="100" y2="80"/><line x1="0" y1="90" x2="100" y2="90"/>
+            <circle class="r" cx="30" cy="70" r="10"/>
+            <line class="axis" x1="40" y1="8" x2="40" y2="92"/><line class="axis" x1="8" y1="55" x2="92" y2="55"/>
+            <circle class="node" cx="20" cy="80" r="1.4"/><circle class="node" cx="30" cy="80" r="1.4"/><circle class="node" cx="40" cy="70" r="1.4"/><circle class="node" cx="40" cy="20" r="1.4"/><circle class="node" cx="60" cy="55" r="1.4"/><circle class="node" cx="80" cy="20" r="1.4"/><circle class="node" cx="80" cy="80" r="1.4"/>
+            <text x="42" y="17">shared stem, x 40</text><text x="62" y="58">apex 60,55</text><text x="12" y="88">bowl r 10</text><text x="66" y="88">stroke 12</text>
+          </g>
+          <path class="stroke" pathLength="1" d="M20 80H30A10 10 0 0 0 40 70V20L60 55L80 20V80"/></g>
+        </svg>
+        <pre class="code" aria-hidden="true"><span class="c">&lt;!-- one stroke: the J's stem is the M's first leg --&gt;</span>
+<span class="t">&lt;svg</span> <span class="a">viewBox</span>=<span class="v">"0 0 100 100"</span><span class="t">&gt;</span>
+  <span class="t">&lt;path</span> <span class="a">d</span>=<span class="v">"M20 80 H30
+     A10 10 0 0 0 40 70
+     V20 L60 55 L80 20 V80"</span>
+    <span class="a">fill</span>=<span class="v">"none"</span>
+    <span class="a">stroke</span>=<span class="v">"#2B3BFF"</span>
+    <span class="a">stroke-width</span>=<span class="v">"12"</span><span class="t">/&gt;</span>
+<span class="t">&lt;/svg&gt;</span></pre>
+        <figcaption class="plate-cap meta text-slate">JM monogram</figcaption>
+      </figure>
+      <div class="switch join mt-4" role="radiogroup" aria-label="Show the monogram as">
+        <input class="join-item btn" type="radio" name="plate" value="mark" aria-label="Mark" checked>
+        <input class="join-item btn" type="radio" name="plate" value="grid" aria-label="Grid">
+        <input class="join-item btn" type="radio" name="plate" value="code" aria-label="Code">
+      </div>
     </div>
   </div>
 </section>
 
+<!-- WORK: six placeholder case studies. To add a real image, replace the <svg> inside .fig with:
+     <img src="images/project-01.jpg" alt="Describe the project" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+     and delete the "Placeholder image" tag. -->
+<section id="work" class="sec pb-8" aria-labelledby="h-work">
+  <div class="shell">
+    <div class="flex flex-wrap items-end justify-between gap-6 pb-10">
+      <div class="max-w-[42rem]">
+        <h2 id="h-work" class="sec-title">Selected work</h2>
+        <p class="mt-5 text-slate">Every project shows the path it took, from brand to code. Case studies are on their way; until then, I’m happy to send samples.</p>
+      </div>
+      <a class="btn btn-outline border-night text-night hover:bg-night hover:text-white" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
+    </div>
+
+    <article class="case">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <circle cx="46" cy="50" r="24"/><path d="M33 63L46 33L59 63M38 53H54"/>
+        <rect class="f" x="86" y="36" width="50" height="8"/><path d="M86 52H122M86 58H112"/>
+        <rect class="f" x="86" y="74" width="10" height="10"/><rect x="100" y="74" width="10" height="10"/><rect class="f" x="114" y="74" width="10" height="10"/><rect x="128" y="74" width="10" height="10"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Lorem Ipsum Brand Identity</h3>
+        <p class="meta num mt-3 text-slate">Branding · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Identity, logo and guidelines.</p>
+        <div class="path meta mt-7" aria-label="Path: brand, print, screen"><span class="on">Brand</span><span class="on">Print</span><span class="on">Screen</span><span>Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Brief</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></li>
+            <li><span class="meta text-slate">Identity</span><span>Vivamus sagittis lacus vel augue laoreet rutrum faucibus.</span></li>
+            <li><span class="meta text-slate">Rollout</span><span>Donec id elit non mi porta gravida at eget metus.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="62" y="36" width="36" height="28"/><rect x="62" y="16" width="36" height="20"/><rect x="62" y="64" width="36" height="20"/>
+        <rect x="38" y="36" width="24" height="28"/><rect x="98" y="36" width="24" height="28"/><path d="M122 40L130 43V57L122 60"/>
+        <circle class="f" cx="80" cy="50" r="6"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Dolor Sit Packaging</h3>
+        <p class="meta num mt-3 text-slate">Packaging · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Sed posuere consectetur est at lobortis. Structure, labels and a small product family.</p>
+        <div class="path meta mt-7" aria-label="Path: brand, print"><span class="on">Brand</span><span class="on">Print</span><span>Screen</span><span>Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Brief</span><span>Aenean lacinia bibendum nulla sed consectetur.</span></li>
+            <li><span class="meta text-slate">Structure</span><span>Cras mattis consectetur purus sit amet fermentum.</span></li>
+            <li><span class="meta text-slate">Print</span><span>Maecenas faucibus mollis interdum.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+
+    <article class="case">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="22" y="14" width="58" height="72"/><rect x="80" y="14" width="58" height="72"/>
+        <rect class="f" x="28" y="20" width="46" height="34"/><path d="M28 62H74M28 67H74M28 72H62"/>
+        <path d="M86 22H132M86 28H120"/><path d="M86 40H107M86 45H107M86 50H107M86 55H107M86 60H107M86 65H102M111 40H132M111 45H132M111 50H132M111 55H132M111 60H132M111 65H126"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Amet Magazine</h3>
+        <p class="meta num mt-3 text-slate">Editorial · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Aenean lacinia bibendum nulla sed consectetur. Grid, typography and covers.</p>
+        <div class="path meta mt-7" aria-label="Path: print"><span>Brand</span><span class="on">Print</span><span>Screen</span><span>Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Brief</span><span>Nullam id dolor id nibh ultricies vehicula ut id elit.</span></li>
+            <li><span class="meta text-slate">Grid</span><span>Etiam porta sem malesuada magna mollis euismod.</span></li>
+            <li><span class="meta text-slate">Issue</span><span>Integer posuere erat a ante venenatis dapibus.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="30" y="12" width="28" height="76" rx="4"/><rect x="66" y="12" width="28" height="76" rx="4"/><rect x="102" y="12" width="28" height="76" rx="4"/>
+        <rect class="f" x="34" y="20" width="20" height="16"/><path d="M34 42H54M34 47H48M34 74H54"/>
+        <path d="M70 20H90M70 28H90M70 36H90M70 44H90M70 52H84"/><rect class="f" x="70" y="72" width="20" height="8"/>
+        <circle cx="116" cy="34" r="8"/><path d="M106 52H126M106 57H120"/><rect class="f" x="106" y="72" width="20" height="8"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Consectetur Mobile App</h3>
+        <p class="meta num mt-3 text-slate">UI/UX · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Lorem ipsum dolor sit amet. Research, flows, interface and a clickable prototype.</p>
+        <div class="path meta mt-7" aria-label="Path: brand, screen"><span class="on">Brand</span><span>Print</span><span class="on">Screen</span><span>Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Research</span><span>Vestibulum id ligula porta felis euismod semper.</span></li>
+            <li><span class="meta text-slate">Flows</span><span>Curabitur blandit tempus porttitor.</span></li>
+            <li><span class="meta text-slate">Prototype</span><span>Morbi leo risus, porta ac consectetur ac, vestibulum at eros.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+
+    <article class="case">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect x="18" y="12" width="124" height="76"/><path d="M18 21H142"/><circle cx="24" cy="16.5" r="1.6"/><circle cx="29" cy="16.5" r="1.6"/><circle cx="34" cy="16.5" r="1.6"/>
+        <rect class="f" x="26" y="28" width="108" height="26"/><path d="M32 36H76M32 42H62"/>
+        <rect x="26" y="60" width="33" height="22"/><rect x="63.5" y="60" width="33" height="22"/><rect x="101" y="60" width="33" height="22"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Adipiscing Website</h3>
+        <p class="meta num mt-3 text-slate">Web design &amp; code · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Vestibulum id ligula porta felis euismod semper. Designed in Figma, built by hand in HTML, CSS and JavaScript.</p>
+        <div class="path meta mt-7" aria-label="Path: brand, screen, code"><span class="on">Brand</span><span>Print</span><span class="on">Screen</span><span class="on">Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Design</span><span>Donec ullamcorper nulla non metus auctor fringilla.</span></li>
+            <li><span class="meta text-slate">Build</span><span>Sed posuere consectetur est at lobortis.</span></li>
+            <li><span class="meta text-slate">Launch</span><span>Nulla vitae elit libero, a pharetra augue.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <figure class="fig"><svg viewBox="0 0 160 100" aria-hidden="true">
+        <rect class="f" x="47" y="17" width="20" height="20"/><rect x="70" y="17" width="20" height="20"/><rect x="93" y="17" width="20" height="20"/>
+        <rect x="47" y="40" width="20" height="20"/><rect class="f" x="70" y="40" width="20" height="20"/><rect x="93" y="40" width="20" height="20"/>
+        <rect x="47" y="63" width="20" height="20"/><rect x="70" y="63" width="20" height="20"/><rect class="f" x="93" y="63" width="20" height="20"/>
+        <circle cx="80" cy="27" r="5"/><path d="M98 50H108M98 45H105M52 73H62M75 73H85"/>
+      </svg><span class="tag meta">Placeholder image</span></figure>
+      <div class="txt">
+        <h3>Elit Social Campaign</h3>
+        <p class="meta num mt-3 text-slate">Social media · 20XX</p>
+        <p class="mt-4 max-w-[48ch] text-slate">Nulla vitae elit libero, a pharetra augue. A post system, templates and motion.</p>
+        <div class="path meta mt-7" aria-label="Path: brand, screen"><span class="on">Brand</span><span>Print</span><span class="on">Screen</span><span>Code</span></div>
+        <details class="mt-7">
+          <summary class="meta"><svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span class="lbl">Read the case study</span></summary>
+          <ol class="steps mt-4">
+            <li><span class="meta text-slate">Concept</span><span>Cum sociis natoque penatibus et magnis dis parturient.</span></li>
+            <li><span class="meta text-slate">System</span><span>Maecenas sed diam eget risus varius blandit.</span></li>
+            <li><span class="meta text-slate">Results</span><span>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</span></li>
+          </ol>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- ABOUT -->
-<section id="about" class="sec" aria-labelledby="h-about">
+<section id="about" class="sec border-t-2 border-night" aria-labelledby="h-about">
   <div class="shell grid gap-12 md:grid-cols-12 md:gap-8">
-    <!-- PORTRAIT: replace the marbled box with your photo, for example:
-         <img src="images/jenny.jpg" alt="Jenny M., portrait" class="h-full w-full object-cover" width="800" height="1000">  -->
-    <figure class="portrait md:col-span-5 lg:col-span-4">
-      <div class="aspect-square border border-mist bg-base-200" aria-hidden="true"></div>
+    <!-- PORTRAIT: replace the empty square with your photo, for example:
+         <img src="images/jenny.jpg" alt="Jenny M., portrait" class="aspect-square w-full object-cover" width="800" height="800">  -->
+    <figure class="portrait max-w-[17rem] md:col-span-5 md:max-w-none lg:col-span-4">
+      <div class="aspect-square border-2 border-night bg-tint" aria-hidden="true"></div>
     </figure>
-    <div class="md:col-span-7 md:col-start-6 lg:col-start-6 lg:col-span-6 md:pt-6">
+    <div class="md:col-span-7 md:col-start-6 lg:col-span-7 lg:col-start-6">
       <h2 id="h-about" class="sec-title">One designer, from the first sketch to the working screen.</h2>
-      <div class="mt-8 max-w-[62ch] space-y-5">
-        <p class="text-[1.3rem] font-light leading-snug">I think of myself as a hybrid designer.</p>
+      <div class="mt-8 max-w-[64ch] space-y-5">
+        <p class="text-[1.35rem] font-medium leading-snug">I think of myself as a hybrid designer.</p>
         <p>On one side: branding, corporate identity, editorial and print design, packaging and social media. On the other: UI/UX, responsive web design and front-end development in HTML, CSS and JavaScript. Knowing how something is drawn and how it is built lets me carry an idea from the first sketch to a working screen. AI tools are one more instrument in the kit.</p>
-        <p class="text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
+        <p class="text-slate">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus, posuere velit aliquet. Donec ullamcorper nulla non metus auctor fringilla.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EXPERIENCE (dates and details are placeholders) -->
-<section id="experience" class="sec border-t border-mist" aria-labelledby="h-exp">
-  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
-    <h2 id="h-exp" class="sec-title md:col-span-4">Experience</h2>
-    <ul class="timeline timeline-vertical timeline-compact timeline-snap-icon md:col-span-8 [--timeline-col-start:0]">
-      <li class="print-break-avoid">
-        <div class="timeline-middle"><svg class="h-5 w-5" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#0A1A33"/></svg></div>
-        <div class="timeline-end mb-14 ml-4 md:ml-6">
-
-          <h3 class="mt-2 text-[1.9rem] font-light leading-tight">Riot Games</h3>
-          <p class="mt-1 font-medium">Graphic Designer</p>
-          <p class="caps num mt-2 text-dilute">5 years · 20XX – 20XX</p>
-          <p class="mt-4 max-w-[60ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
-          <ul class="mt-4 max-w-[60ch] list-disc space-y-1 pl-5 marker:text-feather">
-            <li>Lorem ipsum dolor sit amet, consectetur adipiscing.</li>
-            <li>Maecenas faucibus mollis interdum, sed posuere consectetur.</li>
-            <li>Cras mattis consectetur purus sit amet fermentum.</li>
-          </ul>
-        </div>
-        <hr class="bg-ink-depth">
-      </li>
-      <li class="print-break-avoid">
-        <hr class="bg-ink-depth">
-        <div class="timeline-middle"><svg class="h-5 w-5" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.25" fill="none" stroke="#0A1A33" stroke-width="1.5"/></svg></div>
-        <div class="timeline-end ml-4 md:ml-6">
-
-          <h3 class="mt-2 text-[1.9rem] font-light leading-tight">NetEase Games</h3>
-          <p class="mt-1 font-medium">Graphic Designer</p>
-          <p class="caps num mt-2 text-dilute">2 years · 20XX – 20XX</p>
-          <p class="mt-4 max-w-[60ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-          <ul class="mt-4 max-w-[60ch] list-disc space-y-1 pl-5 marker:text-feather">
-            <li>Donec id elit non mi porta gravida at eget metus.</li>
-            <li>Etiam porta sem malesuada magna mollis euismod.</li>
-          </ul>
-        </div>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- WORK: six placeholder projects. Replace each marbled box with an image when ready:
-     <img src="images/project-01.jpg" alt="Describe the project" class="h-full w-full object-cover" loading="lazy"> -->
-<section id="work" class="sec border-t border-mist" aria-labelledby="h-work">
+<section id="experience" class="sec pt-0" aria-labelledby="h-exp">
   <div class="shell">
-    <div class="flex flex-wrap items-end justify-between gap-6">
-      <div class="max-w-[40rem]">
-        <h2 id="h-work" class="sec-title">Selected work</h2>
-        <p class="mt-5 text-dilute">Case studies are on their way. Until then, I’m happy to send samples of brand, print and screen work.</p>
+    <h2 id="h-exp" class="sec-title mb-10">Experience</h2>
+    <div class="row print-break-avoid">
+      <p class="meta num text-slate">20XX – 20XX<br>5 years</p>
+      <div>
+        <h3 class="org">Riot Games</h3>
+        <p class="mt-2 font-semibold">Graphic Designer</p>
+        <p class="mt-4 max-w-[62ch] text-slate">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+        <ul class="mt-4 max-w-[62ch] list-[square] space-y-1 pl-5 marker:text-cobalt">
+          <li>Lorem ipsum dolor sit amet, consectetur adipiscing.</li>
+          <li>Maecenas faucibus mollis interdum, sed posuere consectetur.</li>
+          <li>Cras mattis consectetur purus sit amet fermentum.</li>
+        </ul>
       </div>
-      <a class="btn btn-outline" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
     </div>
-
-    <div class="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-12">
-      <article class="proj proj-wide md:col-span-8">
-        <figure><div class="marble" data-marble="3" data-freq="0.006"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Lorem Ipsum Brand Identity</h3><p class="caps num shrink-0 text-dilute">Branding · 20XX</p></div>
-        <p class="max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Identity, logo and guidelines.</p>
-      </article>
-      <article class="proj proj-tall md:col-span-4 md:mt-24">
-        <figure><div class="marble" data-marble="11" data-freq="0.011"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Dolor Sit Packaging</h3><p class="caps num shrink-0 text-dilute">Packaging · 20XX</p></div>
-        <p class="text-dilute">Sed posuere consectetur est at lobortis.</p>
-      </article>
-      <article class="proj proj-tall md:col-span-4">
-        <figure><div class="marble" data-marble="17" data-freq="0.008"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Amet Magazine</h3><p class="caps num shrink-0 text-dilute">Editorial · 20XX</p></div>
-        <p class="text-dilute">Aenean lacinia bibendum nulla sed consectetur.</p>
-      </article>
-      <article class="proj proj-wide md:col-span-8 md:mt-24">
-        <figure><div class="marble" data-marble="29" data-freq="0.005"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Consectetur Mobile App</h3><p class="caps num shrink-0 text-dilute">UI/UX · 20XX</p></div>
-        <p class="max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet. Research, flows, interface and prototype.</p>
-      </article>
-      <article class="proj md:col-span-6">
-        <figure><div class="marble" data-marble="41" data-freq="0.007"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Adipiscing Website</h3><p class="caps num shrink-0 text-dilute">Web design &amp; code · 20XX</p></div>
-        <p class="text-dilute">Vestibulum id ligula porta felis euismod semper.</p>
-      </article>
-      <article class="proj md:col-span-6">
-        <figure><div class="marble" data-marble="53" data-freq="0.01"><span class="tag caps">Placeholder image</span></div></figure>
-        <div class="flex items-baseline justify-between gap-4"><h3>Elit Social Campaign</h3><p class="caps num shrink-0 text-dilute">Social media · 20XX</p></div>
-        <p class="text-dilute">Nulla vitae elit libero, a pharetra augue.</p>
-      </article>
+    <div class="row print-break-avoid">
+      <p class="meta num text-slate">20XX – 20XX<br>2 years</p>
+      <div>
+        <h3 class="org">NetEase Games</h3>
+        <p class="mt-2 font-semibold">Graphic Designer</p>
+        <p class="mt-4 max-w-[62ch] text-slate">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+        <ul class="mt-4 max-w-[62ch] list-[square] space-y-1 pl-5 marker:text-cobalt">
+          <li>Donec id elit non mi porta gravida at eget metus.</li>
+          <li>Etiam porta sem malesuada magna mollis euismod.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SKILLS: one current from brand to browser -->
-<section id="skills" class="sec border-t border-mist" aria-labelledby="h-skills">
+<!-- SKILLS: one path from brand to browser -->
+<section id="skills" class="night sec" aria-labelledby="h-skills">
   <div class="shell">
-    <h2 id="h-skills" class="sec-title max-w-[18ch]">From brand to browser, in one current.</h2>
-    <div class="current mt-14">
-      <svg class="current-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 90 2, 170 38, 250 20 S 410 2, 500 20 S 660 38, 750 20 S 910 2, 1000 20"/></svg>
-      <ol class="grid gap-12 md:grid-cols-4 md:gap-8">
-        <li class="stage">
-          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="5" fill="#0A1A33"/></svg>
-          <h3 class="mt-5 text-[1.6rem] font-light">Brand</h3>
-          <ul class="mt-3 space-y-1 text-dilute"><li>Branding</li><li>Corporate identity</li><li>Visual communication</li><li>Graphic design</li></ul>
-        </li>
-        <li class="stage">
-          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="7" fill="none" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="2.5" fill="#0A1A33"/></svg>
-          <h3 class="mt-5 text-[1.6rem] font-light">Print</h3>
-          <ul class="mt-3 space-y-1 text-dilute"><li>Print design</li><li>Editorial design</li><li>Packaging design</li><li>Social media design</li></ul>
-        </li>
-        <li class="stage">
-          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#F6F7F9" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="9" fill="none" stroke="#0A1A33" stroke-width="1.25"/><circle cx="18" cy="18" r="5" fill="none" stroke="#0A1A33" stroke-width="1.25"/></svg>
-          <h3 class="mt-5 text-[1.6rem] font-light">Screen</h3>
-          <ul class="mt-3 space-y-1 text-dilute"><li>UI design</li><li>UX design</li><li>Web design</li><li>Responsive web design</li><li>Digital experiences</li></ul>
-        </li>
-        <li class="stage">
-          <svg class="stage-drop" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="#0A1A33"/><path d="M14 13l-5 5 5 5M22 13l5 5-5 5" fill="none" stroke="#F6F7F9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h3 class="mt-5 text-[1.6rem] font-light">Code</h3>
-          <ul class="mt-3 space-y-1 text-dilute"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        </li>
-      </ol>
-    </div>
-    <p class="mt-16 max-w-[70ch] border-t border-mist pt-6"><span class="caps mr-3 text-dilute">Also in the kit</span>AI and generative tools, used daily: ChatGPT, Claude AI, Google Gemini, prompt engineering, AI-assisted content creation and generative AI workflows.</p>
+    <h2 id="h-skills" class="sec-title max-w-[16ch]">From brand to browser, one path.</h2>
+    <ol class="rail mt-16 grid gap-12 md:grid-cols-4 md:gap-8">
+      <li>
+        <div class="node" aria-hidden="true"></div>
+        <h3 class="stage-name mt-7">Brand</h3>
+        <ul class="mt-4 space-y-1 text-[#B9BCD6]"><li>Branding</li><li>Corporate identity</li><li>Visual communication</li><li>Graphic design</li></ul>
+      </li>
+      <li>
+        <div class="node" aria-hidden="true"></div>
+        <h3 class="stage-name mt-7">Print</h3>
+        <ul class="mt-4 space-y-1 text-[#B9BCD6]"><li>Print design</li><li>Editorial design</li><li>Packaging design</li><li>Social media design</li></ul>
+      </li>
+      <li>
+        <div class="node" aria-hidden="true"></div>
+        <h3 class="stage-name mt-7">Screen</h3>
+        <ul class="mt-4 space-y-1 text-[#B9BCD6]"><li>UI design</li><li>UX design</li><li>Web design</li><li>Responsive web design</li><li>Digital experiences</li></ul>
+      </li>
+      <li>
+        <div class="node end" aria-hidden="true"></div>
+        <h3 class="stage-name mt-7">Code</h3>
+        <ul class="mt-4 space-y-1 text-[#B9BCD6]"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+      </li>
+    </ol>
+    <p class="mt-16 max-w-[72ch] border-t-2 border-[#2A2C44] pt-6 text-[#B9BCD6]"><span class="meta mr-3 text-white">Also in the kit</span>AI and generative tools, used daily: ChatGPT, Claude AI, Google Gemini, prompt engineering, AI-assisted content creation and generative AI workflows.</p>
   </div>
 </section>
 
-<!-- TOOLS -->
-<section id="tools" class="sec border-t border-mist" aria-labelledby="h-tools">
-  <div class="shell grid gap-10 md:grid-cols-12 md:gap-8">
-    <h2 id="h-tools" class="sec-title md:col-span-4">Tools</h2>
-    <div class="grid gap-10 sm:grid-cols-3 md:col-span-8">
-      <div><h3 class="caps text-dilute">Adobe Creative Cloud</h3><ul class="mt-4 space-y-1.5"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Premiere Pro</li><li>After Effects</li><li>Media Encoder</li></ul></div>
-      <div><h3 class="caps text-dilute">Design &amp; code</h3><ul class="mt-4 space-y-1.5"><li>Figma</li><li>Visual Studio Code</li></ul>
-        <h3 class="caps mt-8 text-dilute">Productivity</h3><ul class="mt-4 space-y-1.5"><li>Microsoft Office</li></ul></div>
-      <div><h3 class="caps text-dilute">AI</h3><ul class="mt-4 space-y-1.5"><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li></ul></div>
+<!-- TOOLS, EDUCATION & LANGUAGES (degree and years are placeholders) -->
+<section id="cv" class="sec" aria-label="Tools, education and languages">
+  <div class="shell grid gap-14 md:grid-cols-3 md:gap-10">
+    <div id="tools" class="print-break-avoid">
+      <h2 class="sec-title text-[clamp(1.9rem,3.4vw,2.6rem)]">Tools</h2>
+      <div class="mt-8 grid grid-cols-2 gap-8 border-t-2 border-night pt-6">
+        <div><h3 class="meta text-slate">Adobe CC</h3><ul class="mt-3 space-y-1"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Premiere Pro</li><li>After Effects</li><li>Media Encoder</li></ul></div>
+        <div><h3 class="meta text-slate">Design &amp; code</h3><ul class="mt-3 space-y-1"><li>Figma</li><li>Visual Studio Code</li><li>Microsoft Office</li></ul>
+          <h3 class="meta mt-6 text-slate">AI</h3><ul class="mt-3 space-y-1"><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li></ul></div>
+      </div>
     </div>
-  </div>
-</section>
-
-<!-- EDUCATION & LANGUAGES (degree and years are placeholders) -->
-<section id="education" class="sec border-t border-mist" aria-labelledby="h-edu">
-  <div class="shell grid gap-14 md:grid-cols-12 md:gap-8">
-    <div class="md:col-span-6 print-break-avoid">
-      <h2 id="h-edu" class="sec-title">Education</h2>
-      <h3 class="mt-8 text-[1.6rem] font-light leading-tight">Graphic Design</h3>
-      <p class="mt-1">University of West Attica (UNIWA)</p>
-      <p class="caps num mt-3 text-dilute">Degree · 20XX – 20XX</p>
-      <p class="mt-4 max-w-[52ch] text-dilute">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
+    <div id="education" class="print-break-avoid">
+      <h2 class="sec-title text-[clamp(1.9rem,3.4vw,2.6rem)]">Education</h2>
+      <div class="mt-8 border-t-2 border-night pt-6">
+        <h3 class="org text-[1.6rem]">Graphic Design</h3>
+        <p class="mt-2">University of West Attica (UNIWA)</p>
+        <p class="meta num mt-3 text-slate">Degree · 20XX – 20XX</p>
+        <p class="mt-4 text-slate">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum sociis natoque penatibus et magnis dis parturient montes.</p>
+      </div>
     </div>
-    <div class="md:col-span-5 md:col-start-8 print-break-avoid" id="languages">
-      <h2 class="sec-title">Languages</h2>
-      <dl class="mt-8 space-y-7">
-        <div><div class="flex items-baseline justify-between"><dt class="text-[1.35rem] font-light">Greek</dt><dd class="caps text-dilute">Native</dd></div>
-          </div>
-        <div><div class="flex items-baseline justify-between"><dt class="text-[1.35rem] font-light">English</dt><dd class="caps text-dilute">C2 Proficiency</dd></div>
-
-          </div>
+    <div id="languages" class="print-break-avoid">
+      <h2 class="sec-title text-[clamp(1.9rem,3.4vw,2.6rem)]">Languages</h2>
+      <dl class="mt-8 border-t-2 border-night">
+        <div class="flex items-baseline justify-between gap-4 border-b border-line py-4"><dt class="org text-[1.6rem]">Greek</dt><dd class="meta text-slate">Native</dd></div>
+        <div class="flex items-baseline justify-between gap-4 border-b border-line py-4"><dt class="org text-[1.6rem]">English</dt><dd class="meta text-slate">C2 Proficiency</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- CONTACT: the one drenched indigo basin -->
-<section id="contact" class="deep sec" aria-labelledby="h-ct">
-  <div class="marble" data-marble="5" data-freq="0.004" data-dark aria-hidden="true"></div>
-  <div class="shell relative grid gap-12 md:grid-cols-12 md:gap-8">
+<!-- CONTACT: the cobalt close -->
+<section id="contact" class="field deep sec" aria-labelledby="h-ct">
+  <div class="shell grid gap-12 md:grid-cols-12 md:gap-8">
+    <h2 id="h-ct" class="sec-title text-[clamp(2.5rem,7vw,5.5rem)] md:col-span-12">Let’s make something.</h2>
     <div class="md:col-span-5">
-      <h2 id="h-ct" class="sec-title">Let’s make something.</h2>
-      <button type="button" class="btn mt-10 border-paper bg-transparent text-paper hover:bg-paper hover:text-ink-depth no-print" data-print>Save CV as PDF</button>
+      <p class="max-w-[34ch] text-[1.2rem] text-haze">A job, a brand, a website, or all three. Write to me.</p>
+      <button type="button" class="btn btn-line-white mt-10 no-print" data-print>Save CV as PDF</button>
     </div>
     <ul class="md:col-span-7">
-      <li><a class="crow" href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small class="caps block">Email</small><b>jennym@gmail.com</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-      <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
-      <li><a class="crow" href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small class="caps block">Phone</small><b>XXXXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-      <!-- Replace href="#" with the full LinkedIn profile URL -->
-      <li><a class="crow" href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small class="caps block">LinkedIn</small><b>XXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-      <!-- Replace href="#" with the full GitHub profile URL -->
-      <li><a class="crow" href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small class="caps block">GitHub</small><b>XXXXX</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <li><a class="crow" href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6.5l9 6.5 9-6.5"/></svg><span><small class="meta block">Email</small><b>jennym@gmail.com</b></span><svg class="arw no-print" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
+      <!-- When you have the number: change <div class="crow"> to <a class="crow" href="tel:+30..."> and </div> to </a> -->
+      <li><div class="crow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small class="meta block">Phone</small><b>XXXXXXX</b></span></div></li>
+      <!-- When you have the link: change <div class="crow"> to <a class="crow" href="https://linkedin.com/in/..." rel="noopener"> and </div> to </a> -->
+      <li><div class="crow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small class="meta block">LinkedIn</small><b>XXXXX</b></span></div></li>
+      <!-- When you have the link: change <div class="crow"> to <a class="crow" href="https://github.com/..." rel="noopener"> and </div> to </a> -->
+      <li><div class="crow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small class="meta block">GitHub</small><b>XXXXX</b></span></div></li>
     </ul>
   </div>
-  <footer class="shell relative mt-20 flex flex-wrap items-center justify-between gap-4 text-[#C3CEE0]">
-    <span>© 2026 Jenny M., Athens, Greece</span>
-    <a href="#top" class="caps no-underline hover:text-paper no-print">Back to top</a>
+  <footer class="shell mt-20 flex flex-wrap items-center justify-between gap-4 text-haze">
+    <span class="flex items-center gap-3"><svg class="mono-mark h-6 w-6" viewBox="-8 -12 116 116" aria-hidden="true"><path d="M20 80H30A10 10 0 0 0 40 70V20L60 55L80 20V80" stroke-width="12"/></svg>© 2026 Jenny M., Athens, Greece</span>
+    <a href="#top" class="meta no-underline hover:text-white no-print">Back to top</a>
   </footer>
 </section>
 </main>
 
-<script src="assets/ink.js" defer></script>
+<script src="assets/brand.js" defer></script>
 </body>
 </html>

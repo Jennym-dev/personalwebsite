@@ -7,22 +7,22 @@ related_targets: []
 
 # Surface brief: index.html (home, personal website + CV)
 
-Scope: the whole one-page site. Mode: Persuade. Audience: employers hiring a designer and freelance clients, equally. Job: in five seconds, believe "one person, brand to code"; then scan the CV; then email or save the CV as PDF.
+Scope: the whole one-page site. Mode: Persuade. Audience: employers hiring a designer and freelance clients, equally. Job: in five seconds, believe "one person, brand to code"; see the work; then scan the CV; then email or save the CV as PDF.
 
-Content: real structure, placeholder facts. Lorem ipsum where content is missing (user request, 2026-12-04). Portrait slot waits for the user's photo. Project images are placeholders, clearly labelled.
+Content: real structure, placeholder facts. Lorem ipsum where content is missing. Portrait slot waits for the user's photo. Project images are authored placeholder plates, clearly labelled.
 
-Must keep: Save as PDF (clean A4 print CV), four contact rows stacked (Email, Phone, LinkedIn, GitHub), frosted see-through top nav. Built with Tailwind CSS + daisyUI (user request); daisyUI themed into the ink world, never stock.
+Must keep: Save as PDF (clean A4 print CV), four contact rows stacked (Email, Phone, LinkedIn, GitHub), frosted see-through top nav. Tailwind CSS + daisyUI (user request), daisyUI themed, never stock. Not print-like (user, 2026-12-04).
 
 ## Direction contract
 
-THESIS: Ink on paper, running as live code. The hero is a working marbling basin the visitor stirs, which proves brand to code in one gesture. It refuses the big-name-over-a-card-grid portfolio.
+THESIS: The site is Jenny's own identity program: she is the client. One JM monogram drawn as a single unbroken stroke (the J's stem is the M's first leg: one person, both crafts) and one cobalt, shown the way a brand book shows a mark, and the mark lives in code. Refuses the soft paper look and the name-over-card-grid portfolio.
 
-OWN-WORLD: Paper-white water (#F6F7F9) as the ground; sumi indigo at four dilutions (indigo depth #0A1A33, ink current #1E2D4A, dilute #606D80, feathered #AEB6C2) and mist #DDE2E8 rules. Marbled currents are the only ornament. A light humanist sans with a calligraphic root for display, wide-tracked small caps for labels, 1px ink hairlines. Buttons are tracked caps with a filled indigo primary and an outline secondary, at 2px radius. Contact is the one drenched indigo basin.
+OWN-WORLD: Cobalt #2B3BFF owns whole fields (hero, contact); white #FAFAFC ground; night #0C0D1A text and one night band. Anybody (variable width 50-150) for display, wide and heavy; Archivo for text. Square corners, 2px cobalt rules, construction-grid lines, single-stroke line drawings for every placeholder plate. No shadows, no gradients.
 
-STORY: She is a designer who also writes the code (the ink is the proof). The visitor scans experience, skills from brand to code, tools, education and languages in a still margin, then emails her or saves the PDF.
+STORY: She designs a brand and builds it. The visitor sees the mark, its construction and its source code in one plate, then six case studies with the path each took (Brand, Print, Screen, Code), then the CV, then emails or saves the PDF.
 
-FIRST VIEWPORT: A full-bleed WebGL ink basin under the frosted nav. Left 7 of 12 columns: "Jenny M." at about 6rem light with the four titles as a tracked subtitle under it, a one-line pitch, then Email me (primary) and Save CV as PDF (outline). Live currents own the right half, and a fresh drop falls every few seconds. On phones the text stacks over a paper wash, with the basin behind.
+FIRST VIEWPORT: Full-bleed cobalt under the frosted nav. Left 7/12: "Jenny M." at 6rem, weight 800, its width axis following the pointer; four titles under it; one-line pitch; Email me (white, primary) and Save CV as PDF (outline). Right 5/12: the brand plate, the JM monogram drawing itself on a construction grid, with a Mark / Grid / Code switch. Phones: plate below the text.
 
-FORM: Live Marbling Ink, fused from catalog world medium-native-fluid-ink-basin (bolder register, re-roll 2; not on the grounded list). seed:bc7b0edaa15876b0
+FORM: Personal brand identity program (user-approved direction, 2026-12-04). seed: none (pinned) "a bold personal brand style ... your own logo mark, like a JM monogram ... one strong signature color ... on clean white or near-black ... big, confident type ... the work leads: large project images ... mini case study ... small code-made moments" (proposed, user answered "Yes, redesign it").
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
