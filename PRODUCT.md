@@ -30,8 +30,8 @@ A hybrid designer who covers the whole path from brand to browser: graphic desig
 
 ## Capabilities and Constraints
 
-- One page, `index.html`. Styles are Tailwind CSS v4 + daisyUI 5 (custom "jm" theme) in `src/site.css`, built with `npm run build` to `assets/site.css`. The built CSS is committed, so Cloudflare needs no build step. Script: `assets/brand.js` (stretchy name, Mark/Grid/Code brand plate, print line). Fonts: Anybody and Archivo (variable), self-hosted in `assets/fonts` (personal-brand redesign of 2026-12-04, second redesign that day).
-- Sections: hero (name + JM monogram plate), selected work (6 placeholder case studies), about (with portrait slot), experience, skills (brand → print → screen → code), tools / education / languages, contact.
+- A single static file, `index.html`, with inline CSS and JavaScript. No framework and no build step. Web fonts (Archivo, Newsreader) load from Google Fonts.
+- Sections: hero, about, experience, portfolio carousel (6 slots), expertise, tools, education, languages, contact.
 - Content is in English only.
 - Print-to-PDF must keep working whenever the screen design changes.
 - Still to be supplied by Jenny: phone number, LinkedIn URL and GitHub URL (currently placeholders), and confirmation that `jennym@gmail.com` is the contact email to show.
@@ -50,7 +50,7 @@ A hybrid designer who covers the whole path from brand to browser: graphic desig
 - **Education (placeholder):** Graphic Design, University of West Attica (UNIWA).
 - **Languages (placeholder):** Greek, native; English, C2 Proficiency.
 - **Tools (placeholder):** Adobe Illustrator, Photoshop, InDesign, Premiere Pro, After Effects, Media Encoder; Figma; Visual Studio Code; Microsoft Office; ChatGPT, Claude, Google Gemini.
-- **Portfolio:** no project images or case studies yet. The 6 case-study slots stay placeholders until Jenny supplies real work (decided 2026-12-04). Do not invent project titles, clients, images or descriptions.
+- **Portfolio:** no project images or case studies yet. The 6 carousel slots stay placeholders until Jenny supplies real work (decided 2026-12-04). Do not invent project titles, clients, images or descriptions.
 - **Not on hand:** testimonials, client lists, press, awards or metrics. Do not fabricate any.
 
 ## Product Principles
