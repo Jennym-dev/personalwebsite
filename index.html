@@ -53,7 +53,7 @@ try{var m=localStorage.getItem('mode');if(m==='rgb'||m==='cmyk')document.documen
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}  /* phones keep the text size when turned sideways */
 body{background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 /* print-style dot grid behind everything, 10% ink */
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,var(--tx) 1px,transparent 1.3px);background-size:16px 16px;background-position:center top;opacity:.1}
@@ -125,7 +125,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .menu::-webkit-scrollbar{display:none}
 .menu a{display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:500;color:color-mix(in srgb,var(--tx) 78%,transparent);text-shadow:0 0 6px rgba(255,255,255,.9);text-decoration:none;white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
 .menu a .n{font:500 10.5px var(--mono);color:var(--mut)}
-.menu a:hover{color:var(--tx);background:rgba(255,255,255,.45)}
+@media (hover:hover){.menu a:hover{color:var(--tx);background:rgba(255,255,255,.45)}}  /* hover looks only where there is a mouse: on touch screens they would stay stuck on after a tap */
 /* the current section: a more solid piece of glass, no colour */
 .menu a[aria-current="true"]{color:var(--tx);font-weight:600;background:#fff;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.6),0 0 0 1px var(--glass-rim),0 4px 12px -4px var(--glass-sh)}
 .menu a[aria-current="true"] .n{color:var(--tx)}
@@ -195,10 +195,10 @@ main{position:relative;padding:0 var(--pad)}
 .cs{color:var(--mut);margin-top:2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:none;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.btn.ghost:hover{background:var(--panel)}
+@media (hover:hover){.btn.ghost:hover{background:var(--panel)}}
 .btn.pri{background:var(--acc);color:var(--acc-tx);border-color:color-mix(in srgb,var(--acc),#fff 18%)}
-.btn.pri:hover{background:var(--acc-h)}
-.btn.out{border-color:var(--line2);background:var(--panel)}.btn.out:hover{background:var(--panel2)}
+@media (hover:hover){.btn.pri:hover{background:var(--acc-h)}}
+.btn.out{border-color:var(--line2);background:var(--panel)}@media (hover:hover){.btn.out:hover{background:var(--panel2)}}
 
 /* ---------- Small boxes (the building block of every section) ---------- */
 .stack{display:grid;gap:10px;margin-top:22px}
@@ -245,15 +245,15 @@ main{position:relative;padding:0 var(--pad)}
 /* Portfolio */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);font-size:13px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
-.chip:hover{color:var(--tx)}
+@media (hover:hover){.chip:hover{color:var(--tx)}}
 .chip[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .proj{padding:0;overflow:hidden;text-decoration:none;display:block;transition:border-color .2s,translate .25s,opacity .3s}
-.proj:hover{border-color:var(--mut2);translate:0 -2px}
+@media (hover:hover){.proj:hover{border-color:var(--mut2);translate:0 -2px}}
 .proj.off{opacity:.18;pointer-events:none}
 .thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden;background:
   linear-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16px 16px,var(--panel)}
 .thumb::after{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--d);mix-blend-mode:var(--blend);opacity:.9;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
-.proj:hover .thumb::after{scale:1.12}
+@media (hover:hover){.proj:hover .thumb::after{scale:1.12}}
 .thumb b{position:relative;z-index:1;font:500 13px var(--mono);color:var(--mut);position:absolute;left:10px;top:8px}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .proj .meta{padding:10px 12px;border-top:1px solid var(--line2)}
@@ -296,10 +296,10 @@ main{position:relative;padding:0 var(--pad)}
 
 /* Contact */
 .link{display:flex;align-items:center;gap:12px;text-decoration:none;transition:border-color .2s,background .2s}
-.link:hover{border-color:var(--mut2);background:var(--panel)}
+@media (hover:hover){.link:hover{border-color:var(--mut2);background:var(--panel)}}
 .link .v{overflow-wrap:anywhere}
 .link .go{margin-left:auto;color:var(--mut);transition:translate .2s,color .2s}
-.link:hover .go{translate:3px 0;color:var(--tx)}
+@media (hover:hover){.link:hover .go{translate:3px 0;color:var(--tx)}}
 /* ---------- Footer ---------- */
 .ftr{position:relative;margin:0 var(--pad);scroll-margin-top:calc(var(--top) + 12px)}
 .ftr-in{padding:64px 0 28px}
@@ -307,7 +307,7 @@ main{position:relative;padding:0 var(--pad)}
 .foot-r{position:relative;display:flex;align-items:center;gap:14px;justify-self:end}
 /* back to top: sits past the right guide line, level with "Made in Athens" */
 .top{position:absolute;left:calc(100% + var(--pad) + var(--inset) + 18px);top:50%;translate:0 -50%;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--tx);transition:border-color .2s,transform .2s}
-.top:hover{border-color:var(--tx);transform:translateY(-2px)}
+@media (hover:hover){.top:hover{border-color:var(--tx);transform:translateY(-2px)}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
@@ -341,8 +341,19 @@ main{position:relative;padding:0 var(--pad)}
   .venn{margin-inline:auto}
   .spec .aa{width:120px}
   .sw-lab small{display:none}
+  /* the intro circle sits lower, behind the glass role boxes as on desktop, so it never covers the tagline */
+  .sec.hero::before{top:198px}
+  /* headings break into even lines and paragraphs avoid a lone last word */
+  .ct{text-wrap:balance}
+  .cs,.tag,.box p{text-wrap:pretty}
+  .search input{font-size:16px}   /* 16px stops iPhones zooming the page in when the search box is tapped */
 }
+@media (max-width:480px){.tag em{display:block}}   /* the tagline breaks at its full stop, not mid-phrase */
 @media (max-width:440px){.g2,.g3{grid-template-columns:1fr}.menu a .n{display:none}}
+@media (max-width:360px){.eyebrow{font-size:11px}}   /* keeps "Curriculum vitae · Portfolio" on one line on small phones */
+/* Touch screens under ~1120px wide (phones turned sideways, tablets): there is no room for the back-to-top
+   button outside the card, it would sit off the screen, so it goes in the footer row as on phones */
+@media (max-width:1119px) and (hover:none){.top{position:static;translate:none}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -720,7 +731,7 @@ menu.forEach(a=>{const s=d.querySelector(a.getAttribute('href'));if(s)a.style.se
 let cur=null,raf=0;
 /* The colour of the side-line gradient (c1 0%, c2 36%, c3 70%, c4 100%) at position p, so the dot always
    matches the line under it. In CMYK the line is multiplied onto the paper, so the dot is too. */
-const hex=v=>{v=v.trim().replace('#','');if(v.length===3)v=v.replace(/./g,'let cur=null,raf=0;let cur=null,raf=0;');return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16))};
+const hex=v=>{v=v.trim().replace('#','');if(v.length===3)v=v.replace(/./g,'$&$&');return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16))};
 const tip=p=>{
   const cs=getComputedStyle(r),ink=k=>hex(cs.getPropertyValue(k));
   const st=[[0,ink('--c1')],[.36,ink('--c2')],[.70,ink('--c3')],[1,ink('--c4')]];
@@ -778,6 +789,16 @@ if(hero&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(ho
     hero.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));hero.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
   hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
 }
+
+/* ---- Phones: an email that does not fit breaks after the @, not in the middle of a word.
+   Only at phone width, so the desktop text stays exactly as written. ---- */
+const narrow=matchMedia('(max-width:760px)'),mails=[...d.querySelectorAll('.link .v')].filter(v=>v.textContent.includes('@'));
+const mailBreak=()=>mails.forEach(v=>{
+  v.querySelectorAll('wbr').forEach(w=>w.remove());v.normalize();
+  const t=v.firstChild,i=narrow.matches&&t&&t.nodeType===3?t.data.indexOf('@'):-1;
+  if(i>-1){t.splitText(i+1);v.insertBefore(d.createElement('wbr'),t.nextSibling)}
+});
+narrow.addEventListener('change',mailBreak);mailBreak();
 
 /* ---- Print ---- */
 d.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
