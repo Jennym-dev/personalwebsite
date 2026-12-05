@@ -1,410 +1,766 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="rgb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jenny M. | Graphic Designer, Web Designer, UI/UX Designer & Front-end Developer</title>
-<meta name="description" content="Personal website and CV of Jenny M., a multidisciplinary graphic and digital designer in Athens, Greece: branding, print, UI/UX, web design and front-end development.">
-<meta name="theme-color" content="#FAFAFA">
+<meta name="description" content="Online CV of Jenny M., a multidisciplinary graphic and digital designer in Athens, Greece: branding, print, UI/UX, web design and front-end development.">
+<meta name="theme-color" content="#f5f6f8">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Jenny M. | Hybrid Designer">
 <meta property="og:description" content="From brand to browser: graphic design, UI/UX, web design and front-end development.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2300AEEF'/%3E%3Ccircle cx='20' cy='12' r='10' fill='%23EC008C' fill-opacity='.8'/%3E%3Ccircle cx='16' cy='20' r='10' fill='%23FFE800' fill-opacity='.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Apply the saved colour mode before first paint (no flash) */
+try{var m=localStorage.getItem('mode');if(m==='rgb'||m==='cmyk')document.documentElement.dataset.mode=m}catch(e){}
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jenny M.","jobTitle":"Graphic Designer, Web Designer, UI/UX Designer, Front-end Developer","email":"mailto:jennym@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Athens","addressCountry":"GR"},"alumniOf":"University of West Attica"}</script>
 <style>
-/* Design system: CMYK process inks on white paper. One signature moment: the name printed with misregistered plates. */
-:root{--p:#FAFAFA;--k:#000;--c:#00AEEF;--m:#EC008C;--y:#FFE800;--d:"Archivo","Arial Narrow",Arial,sans-serif;--s:"Newsreader",Georgia,serif;--pad:clamp(1.25rem,5vw,4.5rem)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
-body{background:var(--p);color:var(--k);font:400 1.05rem/1.55 var(--d);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* ==========================================================================
+   Design system
+   Two colour modes share one layout:
+   RGB  = light on a screen: black canvas, red / green / blue, colours ADD (screen blend)
+   CMYK = ink on paper: warm white sheet, cyan / magenta / yellow / key, colours MULTIPLY
+   Layout borrows a dashboard "wizard": dotted grid rails, boxed cards, a step list.
+   ========================================================================== */
+:root{
+  --cw:min(1000px,calc(100vw - 40px));  /* distance between the two rails */
+  --inset:30px;          /* gap between the rails / top + bottom lines and the card */
+  --pad:56px;            /* padding inside the card */
+  --r:14px;
+  --f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+}
+[data-mode="rgb"]{
+  --bg:#f5f6f8;--panel:#fff;--panel2:#f8f9fb;--line:#e1e4ea;--line2:#d3d7df;--grid:#c3c8d2;
+  --tx:#111318;--mut:#646b78;--mut2:#9aa1ad;
+  --acc:#0a5bd8;--acc-h:#2a74ec;--acc-tx:#fff;
+  --c1:#ff3b4e;--c2:#1fbf5f;--c3:#2f7bff;--c4:#111318;
+  --blend:normal;--scr:screen;--scrbg:#000;--vbg:#000;--shade:#1d2433;--fold:#e7eaf0;
+  --hdr:rgba(245,246,248,.8);--glass-hi:rgba(255,255,255,.55);--glass-lo:rgba(240,243,248,.28);--glass-rim:rgba(255,255,255,.7);--glass-sh:rgba(20,30,55,.18);
+  color-scheme:light;
+}
+[data-mode="cmyk"]{
+  --bg:#f3f1ea;--panel:#fff;--panel2:#f8f7f3;--line:#dcd8cd;--line2:#cbc6b9;--grid:#c4bfb2;
+  --tx:#151515;--mut:#68645b;--mut2:#9a958a;
+  --acc:#cf007c;--acc-h:#e1008a;--acc-tx:#fff;
+  --c1:#00aeef;--c2:#ec008c;--c3:#ffe800;--c4:#151515;
+  --blend:multiply;--scr:multiply;--scrbg:transparent;--vbg:#fff;--shade:#4a4232;--fold:#e4dfd2;
+  --hdr:rgba(243,241,234,.8);--glass-hi:rgba(255,253,246,.58);--glass-lo:rgba(243,238,226,.3);--glass-rim:rgba(255,252,243,.75);--glass-sh:rgba(60,45,20,.18);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* print-style dot grid behind everything, 10% ink */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,var(--tx) 1px,transparent 1.3px);background-size:16px 16px;background-position:center top;opacity:.1}
+@media print{body::before{display:none}}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--m);outline-offset:3px}
-section{padding:clamp(3rem,6vw,5.5rem) var(--pad)}
-.disp,h1,h2,h3{font-family:var(--d);font-weight:900;font-stretch:62%;letter-spacing:-.01em}
-h2{font-size:clamp(2.5rem,5.5vw,4.75rem);line-height:.88;max-width:14ch}
-.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:var(--k);color:var(--p);padding:.5rem 1rem;z-index:50}
-/* Navigation + progress (a CMYK strip that fills as you scroll) */
-/* Frosted white bar: translucent paper over a blurred page */
-.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem var(--pad);color:var(--k);background:rgba(250,250,250,.76);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-bottom:1px solid rgba(0,0,0,.08);font-weight:600;font-size:.9rem}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav{background:rgba(250,250,250,.94)}}
-.nav a:hover,.nav button:hover{color:var(--m)}
-.nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}
-.nav a,.nav button{text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
-.nav a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
-.nav .logo{font:900 1.3rem/1 var(--d);font-stretch:62%}
-.prog{position:fixed;inset:0 0 auto;height:5px;z-index:30;background:linear-gradient(90deg,var(--c) 0 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0);clip-path:inset(0 calc(100% - var(--pg,0%)) 0 0)}
-@media(max-width:860px){.nav li:not(.keep){display:none}}
-/* Hero */
-.hero{position:relative;min-height:100svh;padding-top:6rem;padding-bottom:2.5rem;display:flex;flex-direction:column;gap:2rem;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-5vw;top:20%;width:min(48vw,46rem);aspect-ratio:1;border-radius:50%;background:var(--y);mix-blend-mode:multiply;translate:calc(var(--mx,0)*34px) calc(var(--my,0)*34px);transition:translate .4s ease-out;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) backwards}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;font-weight:600;line-height:1.3}
-.top ul{list-style:none;padding:0}
-.reg{width:2.2rem;aspect-ratio:1;border:2px solid var(--k);border-radius:50%;background:linear-gradient(var(--k),var(--k)) center/2px 150% no-repeat,linear-gradient(var(--k),var(--k)) center/150% 2px no-repeat}
-.nm{position:relative;margin:auto 0 .2em -.03em;font-size:clamp(3.5rem,20.5vw,22rem);line-height:.8;letter-spacing:-.02em;white-space:nowrap}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--c3);outline-offset:3px;border-radius:6px}
+[data-mode="cmyk"] :focus-visible{outline-color:var(--c2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:-99rem;top:1rem;z-index:99;background:var(--tx);color:var(--bg);padding:.5rem 1rem;border-radius:8px}.skip:focus{left:1rem}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono)}
+
+/* Colour change: everything fades together, only while switching */
+.tr :where(body,header,main,nav) :not(.sw,.sw *),.tr body{transition:background-color .5s,color .5s,border-color .5s,fill .5s,stroke .5s!important}
+
+/* ---------- Guide frame ----------
+   Four dotted lines, --inset outside the card. Each runs from one corner mark to the next and stops there.
+   Corner marks: a little square on screen (RGB), a registration mark on paper (CMYK). */
+.frame{position:absolute;inset:calc(-1*var(--inset));pointer-events:none;--dash:3px;--gap:4px;--w:1px}
+[data-mode="rgb"] .frame{--dash:2px;--gap:4px;--w:2px}   /* RGB: the dots are little square pixels */
+.gl{position:absolute}
+.gl.v{top:0;bottom:0;width:var(--w);translate:-50% 0;background:repeating-linear-gradient(to bottom,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
+.gl.h{left:0;right:0;height:var(--w);translate:0 -50%;background:repeating-linear-gradient(to right,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
+.gl.l,.prog.l,.head.l{left:0}.gl.r,.prog.r,.head.r{left:100%}.gl.t{top:0}.gl.b{top:100%}
+/* scroll progress: the two side lines fill with ink, top mark to bottom mark, as you read. RGB light or CMYK ink.
+   --p (0..1) = how far down the page you are; --hc = colour of the section you are in (both set by JS) */
+.prog{position:absolute;top:0;bottom:0;width:2px;translate:-50% 0;border-radius:2px;
+  background:linear-gradient(180deg,var(--c1),var(--c2) 36%,var(--c3) 70%,var(--c4));
+  clip-path:inset(0 0 calc((1 - var(--p,0))*100%) 0)}
+[data-mode="cmyk"] .prog{mix-blend-mode:multiply}
+/* the dot at the tip, with a ring in the colour of the section you are in; it starts on the top mark and ends on the bottom one */
+.head{position:absolute;top:calc(var(--p,0)*100%);width:10px;height:10px;translate:-50% -50%;border-radius:50%;
+  background:var(--hc,var(--c1));box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--hc,var(--c1));transition:background .3s,box-shadow .3s}
+[data-mode="rgb"] .head{border-radius:3px}  /* square on screen, round in print */
+/* the marks are hollow, so the lines run on inside them and meet in the middle */
+.mk{position:absolute;width:15px;height:15px;translate:-50% -50%;background:none;border:1.5px solid var(--mut2);border-radius:3px}
+.mk.t{top:calc(-1*var(--inset))}.mk.b{bottom:calc(-1*var(--inset));translate:-50% 50%}
+.mk.l{left:calc(-1*var(--inset))}.mk.r{left:calc(100% + var(--inset))}
+[data-mode="cmyk"] .mk{border-radius:50%;border-color:var(--tx);background:linear-gradient(var(--tx),var(--tx)) center/1px 100% no-repeat,linear-gradient(var(--tx),var(--tx)) center/100% 1px no-repeat}
+/* the dotted dividers between sections, inside the card */
+.hline{position:absolute;left:calc(-1*var(--pad));right:calc(-1*var(--pad));top:0;height:1px;background:repeating-linear-gradient(to right,var(--line2) 0 3px,transparent 3px 7px);pointer-events:none}
+[data-mode="rgb"] .hline{height:2px;background:repeating-linear-gradient(to right,var(--line2) 0 2px,transparent 2px 6px)}
+
+/* ---------- Header ---------- */
+/* Liquid-glass header: a floating, curved pane of frosted glass. Layers: a soft tint, heavy blur + saturation
+   behind it, a bright rim (inset highlights), a glossy sheen across the top half, and a soft drop shadow. */
+.hdr{position:fixed;top:12px;left:50%;translate:-50% 0;z-index:40;width:min(1180px,calc(100% - 24px));height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 10px 0 14px;
+  border-radius:999px;isolation:isolate;
+  background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
+  backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);
+  border:1px solid var(--glass-rim);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 20px rgba(255,255,255,.35),
+    0 10px 34px -8px var(--glass-sh),0 2px 6px -2px var(--glass-sh)}
+.hdr::before{content:"";position:absolute;z-index:-1;inset:1px 1px 50%;border-radius:999px 999px 40px 40px / 999px 999px 18px 18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:14px}
+.logo{width:28px;height:28px;position:relative;isolation:isolate;flex:none;border-radius:7px;background:var(--scrbg)}
+.logo i{position:absolute;width:15px;height:15px;border-radius:50%;mix-blend-mode:var(--scr)}
+.logo i:nth-child(1){left:3px;top:3px;background:var(--c1)}.logo i:nth-child(2){right:3px;top:3px;background:var(--c2)}.logo i:nth-child(3){left:6.5px;bottom:2px;background:var(--c3)}
+
+/* section menu, in the header */
+.menu{display:flex;gap:2px;margin:-10px auto;padding:10px 6px;overflow-x:auto;scrollbar-width:none}  /* padding gives the pills' shadows room: overflow-x:auto would otherwise crop them */
+.menu::-webkit-scrollbar{display:none}
+.menu a{display:flex;align-items:baseline;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:500;color:color-mix(in srgb,var(--tx) 78%,transparent);text-shadow:0 0 6px rgba(255,255,255,.9);text-decoration:none;white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
+.menu a .n{font:500 10.5px var(--mono);color:var(--mut)}
+.menu a:hover{color:var(--tx);background:rgba(255,255,255,.45)}
+/* the current section: a more solid piece of glass, no colour */
+.menu a[aria-current="true"]{color:var(--tx);font-weight:600;background:#fff;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.6),0 0 0 1px var(--glass-rim),0 4px 12px -4px var(--glass-sh)}
+.menu a[aria-current="true"] .n{color:var(--tx)}
+.hr{display:flex;align-items:center;gap:14px}
+
+/* ---------- The RGB / CMYK switch ---------- */
+.mode{display:flex;align-items:center;gap:12px}
+.sw-lab{display:grid;text-align:right;line-height:1.15;width:74px}  /* fixed width: "RGB"/"CMYK" and "for screens"/"for print" differ in length, which used to shift the menu */
+.sw-lab b{font:600 13px var(--mono);letter-spacing:.06em}
+.sw-lab small{font-size:11px;color:var(--mut)}
+.sw{zoom:.78;position:relative;width:96px;height:44px;padding:0;border:0;border-radius:999px;cursor:pointer;background:var(--panel2);isolation:isolate;
+  box-shadow:inset 0 3px 7px rgba(30,40,60,.25),inset 0 -2px 2px rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.9),0 0 0 1px var(--line)}
+.sw-t{position:absolute;inset:3px;border-radius:inherit;overflow:hidden;transition:opacity .5s}
+/* tracks: a soft ombre of each mode's inks, no dots */
+.sw-t.k{opacity:0;background:linear-gradient(90deg,#bfe9fb,#f7c2e0 55%,#fff3a6)}
+.sw-t.s{background:linear-gradient(90deg,#ffc9cf,#c4f0d4 50%,#c6dcff)}
+[data-mode="cmyk"] .sw-t.k{opacity:1}[data-mode="cmyk"] .sw-t.s{opacity:0}
+.sw-k{position:absolute;top:4px;left:4px;width:36px;height:36px;border-radius:50%;isolation:isolate;
+  background:radial-gradient(circle at 35% 30%,#2a2a2a,#050505);
+  box-shadow:0 4px 9px rgba(20,30,50,.35),inset 0 1px 1px rgba(255,255,255,.18),inset 0 -2px 3px rgba(0,0,0,.6);
+  transition:left .45s ease-in-out,background .45s,box-shadow .45s}
+[data-mode="cmyk"] .sw-k{left:calc(100% - 40px);background:radial-gradient(circle at 35% 30%,#fff,#ece9e1);box-shadow:0 4px 9px rgba(70,55,20,.28),inset 0 1px 1px #fff,inset 0 -2px 3px rgba(0,0,0,.08)}
+.sw-k i{position:absolute;width:15px;height:15px;border-radius:50%;mix-blend-mode:var(--scr);transition:background .45s}
+.sw-k i:nth-child(1){left:6px;top:7px;background:var(--c1)}
+.sw-k i:nth-child(2){right:6px;top:7px;background:var(--c2)}
+.sw-k i:nth-child(3){left:10.5px;bottom:5.5px;background:var(--c3)}
+
+/* ---------- Sections: one long page, divided by the dotted grid lines ---------- */
+:root{--top:72px}
+/* one card holds everything, with a folded top-right corner like the old bookmark cards */
+.sheet{position:relative;z-index:1;width:calc(var(--cw) - 2*var(--inset));margin:calc(var(--top) + 2*var(--inset)) auto calc(2*var(--inset))}
+/* the card face is its own layer, so the clip for the folded corner does not cut off the back-to-top button outside the card */
+.sheet-in{position:relative;isolation:isolate}
+.sheet-in::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.sheet-in::before{content:"";position:absolute;z-index:2;top:0;right:0;width:34px;height:34px;border-bottom-left-radius:6px;
+  background:linear-gradient(225deg,transparent 50%,var(--fold) 50%);filter:drop-shadow(-2px 2px 2px rgba(20,30,50,.18))}
+main{position:relative;padding:0 var(--pad)}
+.sec{position:relative;padding:64px 0;scroll-margin-top:calc(var(--top) + 12px)}
+/* Intro, borrowed from the first CV: a big ink circle drifts with the pointer behind the intro,
+   and the name is printed with misregistered plates that slide apart as the pointer moves. */
+.sec.hero{padding-top:36px;margin:0 calc(-1*var(--pad));padding-inline:var(--pad);overflow:hidden;border-radius:var(--r) var(--r) 0 0;isolation:isolate}
+.sec.hero::before{content:"";position:absolute;z-index:-1;right:-7%;top:9%;width:min(54%,460px);aspect-ratio:1;border-radius:50%;background:var(--c3);opacity:var(--circ,1);
+  translate:calc(var(--mx,0)*34px) calc(var(--my,0)*34px);transition:translate .4s ease-out;animation:rise 1.5s cubic-bezier(.2,.8,.2,1) backwards}
+[data-mode="rgb"] .sec.hero{--circ:.82}
+.ov{position:relative}
 .ov::before,.ov::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;left:0;top:0;mix-blend-mode:multiply;pointer-events:none}
-.ov::before{color:var(--c);translate:calc(-.016em + var(--mx,0)*-.025em) calc(.012em + var(--my,0)*-.02em);animation:pc 1.8s cubic-bezier(.2,.8,.2,1) backwards}
-.ov::after{color:var(--m);translate:calc(.016em + var(--mx,0)*.025em) calc(-.012em + var(--my,0)*.02em);animation:pm 1.8s cubic-bezier(.2,.8,.2,1) backwards}
+.ov::before{color:var(--c1);translate:calc(-.016em + var(--mx,0)*-.025em) calc(.012em + var(--my,0)*-.02em);animation:pc 1.8s cubic-bezier(.2,.8,.2,1) backwards}
+.ov::after{color:var(--c2);translate:calc(.016em + var(--mx,0)*.025em) calc(-.012em + var(--my,0)*.02em);animation:pm 1.8s cubic-bezier(.2,.8,.2,1) backwards}
+/* the intro boxes use the same liquid glass as the menu bar: same tint and opacity, blur, rim, sheen and shadow */
+.hero .box{isolation:isolate;
+  background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo));
+  backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);border:1px solid var(--glass-rim);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 20px rgba(255,255,255,.35),
+    0 0 0 1px var(--line),0 10px 34px -8px var(--glass-sh),0 2px 6px -2px var(--glass-sh)}
+.hero .box::before{content:"";position:absolute;z-index:-1;inset:1px 1px 50%;border-radius:9px 9px 24px 24px / 9px 9px 10px 10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.hero .ic{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 1px #fff,0 0 0 1px var(--line)}
 @keyframes pc{from{translate:-.16em .08em}}@keyframes pm{from{translate:.16em -.08em}}@keyframes rise{from{scale:.5;opacity:0}}
-.hb{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem 2rem;align-items:end}
-.head{grid-column:1/8;grid-row:1;font-size:clamp(2rem,4.6vw,4rem);line-height:.95;font-stretch:75%}
-/* Proof line: the strongest credential, on the first screen */
-.proof{grid-column:1/8;grid-row:2;max-width:38ch;font:500 clamp(1.05rem,1.45vw,1.3rem)/1.35 var(--d)}.proof b{font-weight:800;white-space:nowrap}
-.intro{grid-column:9/13;grid-row:1/3;font:italic 400 1.3rem/1.45 var(--s)}
-.btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.8rem}
-.btn{display:inline-block;padding:.85rem 1.4rem;background:var(--k);color:var(--p);border:2px solid var(--k);font:600 1rem var(--d);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.btn.o{background:none;color:var(--k)}.btn:hover{background:var(--m);color:var(--k)}
-.cb{position:absolute;inset:auto 0 0;height:12px;display:flex}.cb i{flex:1}
-@media(max-width:860px){.head,.intro,.proof{grid-column:1/-1;grid-row:auto}.hero::before{width:70vw;top:14%}}
-/* About: three disciplines overprinting into one */
-.about{display:grid;grid-template-columns:repeat(12,1fr);gap:1.75rem 2rem;align-items:center}
-.about h2{grid-column:1/8}.txt{grid-column:1/7;max-width:60ch}
-.lead{font:italic 400 1.45rem/1.35 var(--s);margin-bottom:.9rem}
-.venn{grid-column:8/13;grid-row:1/3;justify-self:end;width:100%;max-width:26rem;position:relative;aspect-ratio:1;isolation:isolate;container-type:inline-size}
-.venn b{position:absolute;width:66%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply;display:grid;text-align:center;font:700 clamp(.72rem,1.6vw,1.05rem)/1.1 var(--d)}
-.v1{left:0;top:0;background:var(--c);place-items:start;padding:22% 0 0 13%}
-.v2{right:0;top:0;background:var(--m);place-items:start end;padding:22% 13% 0 0}
-.v3{left:17%;bottom:0;background:var(--y);place-items:end center;padding:0 0 12%}
-.vc{position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:2;text-align:center;color:#fff;white-space:nowrap;word-spacing:.3em;letter-spacing:.02em;font:900 clamp(.6rem,3.4cqw,1.3rem)/1.25 var(--d);font-stretch:62%}
-/* One shared size for all four labels so they stay consistent and inside the circle guides */
-.venn b,.vc{font-size:clamp(.7rem,4.2cqw,1.5rem)}
-@media(max-width:860px){.about h2,.txt,.venn{grid-column:1/-1;grid-row:auto}.venn{max-width:28rem}}
+.sh{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:14px}
+.sh .n{color:var(--tx)}
+.sh h2{font:inherit}
+.sh::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tc,var(--c1));mix-blend-mode:var(--blend)}
+
+/* ---------- Section headings and buttons ---------- */
+.ct{font-size:clamp(24px,4vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.cs{color:var(--mut);margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid transparent;background:none;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.ghost:hover{background:var(--panel)}
+.btn.pri{background:var(--acc);color:var(--acc-tx);border-color:color-mix(in srgb,var(--acc),#fff 18%)}
+.btn.pri:hover{background:var(--acc-h)}
+.btn.out{border-color:var(--line2);background:var(--panel)}.btn.out:hover{background:var(--panel2)}
+
+/* ---------- Small boxes (the building block of every section) ---------- */
+.stack{display:grid;gap:10px;margin-top:22px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.box{position:relative;border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:12px 14px;min-width:0}
+.box.row{display:flex;align-items:center;gap:12px}
+.box .k{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:3px}
+.box .v{font-weight:500}
+.box p{color:var(--mut)}
+.ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--tx)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--d,var(--c1));flex:none}
+.sub{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:22px 0 -12px}
+
+/* Hero */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:4px 10px 4px 8px}
+.hero h1{font-size:clamp(58px,12vw,124px);font-weight:800;letter-spacing:-.05em;line-height:.9;margin-top:8px;color:#000;white-space:nowrap}
+.tag{font-size:17px;margin-top:14px;color:var(--tx);max-width:46ch}
+.tag em{font-style:normal;color:var(--mut)}
+
+/* About: Venn */
+.venn-box{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center}
+.venn{position:relative;width:150px;aspect-ratio:1;isolation:isolate;background:var(--vbg);border-radius:10px;border:1px solid var(--line2)}
+.venn i{position:absolute;width:62px;height:62px;border-radius:50%;mix-blend-mode:var(--scr)}
+.venn i:nth-child(1){left:28px;top:30px;background:var(--c1)}
+.venn i:nth-child(2){left:60px;top:30px;background:var(--c2)}
+.venn i:nth-child(3){left:44px;top:58px;background:var(--c3)}
+.legend{list-style:none;padding:0;display:grid;gap:8px}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend li:last-child{padding-top:8px;border-top:1px dashed var(--line2);font-weight:600}
+.mix{width:14px;height:14px;border-radius:50%;flex:none;background:conic-gradient(var(--c1) 0 33%,var(--c2) 0 66%,var(--c3) 0)}
+
 /* Experience */
-.exp{background:var(--k);color:var(--p)}
-.rows{list-style:none;padding:0;margin-top:2rem}
-.rows li{display:grid;grid-template-columns:1fr auto;gap:.6rem 2rem;align-items:end;padding:1.2rem 0 1.4rem;border-top:2px solid var(--p)}
-.rows h3{font-size:clamp(2.4rem,6.5vw,5.5rem);line-height:.88}
-.role{font:italic 400 1.2rem var(--s)}
-.yrs{grid-row:1/3;grid-column:2;text-align:right;font:900 clamp(2.8rem,6vw,5rem)/.8 var(--d);font-stretch:62%}
-.yrs small{display:block;font:500 1rem/1.4 var(--d)}
-.trk{grid-column:1/-1;height:10px;margin-top:.8rem;background:rgba(255,255,255,.16)}
-.trk i{display:block;height:100%;width:var(--w);background:var(--a);transform-origin:0 50%}
-.js .trk i{transform:scaleX(0);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}.js .trk.in i{transform:none}
-/* Portfolio: scroll-snap carousel (arrows, dots, keys, touch swipe) with a rotating four-ink "aura" on each card */
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-.work{background:var(--p);padding-inline:0;padding-bottom:clamp(2rem,4vw,3.5rem)}
-.work>h2,.work>.wlead,.wc{margin-inline:var(--pad)}
-.wlead{font:italic 400 1.35rem/1.35 var(--s);margin-top:.9rem;max-width:40ch}
-.work>.wask{margin:1.3rem var(--pad) 0}
-.wc{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
-.wn{font:900 clamp(1.8rem,3vw,2.6rem)/1 var(--d);font-stretch:62%;white-space:nowrap}.wn span{opacity:.4}
-.wb{display:flex;gap:.7rem}
-.wb button{width:3.2rem;aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--k);border-radius:50%;background:none;color:var(--k);cursor:pointer;transition:background .2s}
-.wb button:hover:not(:disabled){background:var(--m)}.wb button:disabled{opacity:.3;cursor:default}
-.wb svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.wg{list-style:none;margin:1rem 0 0;padding:.6rem var(--pad) 1rem;display:flex;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
-.wg::-webkit-scrollbar{display:none}
-.w{flex:0 0 min(80vw,25rem);scroll-snap-align:start}
-.aura{padding:4px;border-radius:2px;background:conic-gradient(from var(--ang,0deg),var(--c),var(--m),var(--y),var(--k),var(--c));animation:spin 5s linear infinite}
-@keyframes spin{to{--ang:360deg}}
-/* A slot without a project image yet stays still: the aura is for real work */
-.w:not(:has(img)) .aura{animation:none;background:none;padding:0}
-.w:nth-child(3n+1){--g:var(--c)}.w:nth-child(3n+2){--g:var(--m)}.w:nth-child(3n){--g:var(--y)}
-.w figure{display:block}
-.ph{position:relative;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;background:var(--g)}
-.ph .n{font:900 clamp(4rem,8vw,7rem)/.8 var(--d);font-stretch:62%;letter-spacing:-.02em}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.w:hover .ph img{transform:scale(1.04)}
-.w figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-top:.7rem}
-.w h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:.95;font-stretch:68%}
-.w figcaption p{font:italic 400 1.05rem var(--s);white-space:nowrap}
-.wd{display:flex;gap:.6rem;margin:.5rem var(--pad) 0}
-.wd button{width:2.2rem;height:.7rem;border:2px solid var(--k);background:none;padding:0;cursor:pointer;transition:background .2s}
-.wd button[aria-current="true"]{background:var(--k)}.wd button:hover{background:var(--m)}
-/* Expertise: four ink bands */
-.xp{padding-inline:0;padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:0;display:grid;grid-template-columns:1fr 1fr}.xp>h2{grid-column:1/-1;padding-inline:var(--pad);margin-bottom:2rem}
-.band{display:grid;grid-template-columns:1fr;align-content:start;gap:1.1rem;padding:1.8rem var(--pad)}
-.band h3{font-size:clamp(1.7rem,2.8vw,2.6rem);line-height:.92;font-stretch:68%}
-.band p{margin-top:.5rem;font:italic 400 1.15rem var(--s);max-width:30ch}
-.band ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.band li{border:2px solid currentColor;padding:.3rem .75rem;font-size:.95rem;font-weight:500;transition:background .2s,color .2s}
-.band li:hover{background:var(--k);color:var(--p);border-color:var(--k)}
-.big li{font-size:1.25rem;font-weight:700;padding:.4rem 1rem}
-.b1{background:var(--c)}.b2{background:var(--m)}.b3{background:var(--y)}.b4{background:var(--k);color:var(--p)}.b4 li:hover{background:var(--p);color:var(--k);border-color:var(--p)}
-@media(max-width:860px){.xp{grid-template-columns:1fr}}
+.job{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
+.job .ic{grid-row:1/3;font:600 12px var(--mono);position:relative}
+.job .ic .dot{position:absolute;right:-3px;top:-3px;border:2px solid var(--panel2);width:11px;height:11px}
+.job h3{font-size:15px;font-weight:600}
+.job .yrs{grid-row:1/3;grid-column:3;text-align:right;font:500 22px/1 var(--mono)}
+.job .yrs small{display:block;font-size:11px;color:var(--mut);margin-top:3px}
+.job .role{color:var(--mut);font-size:14px}
+.job .desc{grid-column:2/4;color:var(--mut);font-size:13.5px;margin-top:6px}
+.stat .v{font:500 28px/1.1 var(--mono);letter-spacing:-.02em}
+
+/* Portfolio */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);font-size:13px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s,border-color .2s}
+.chip:hover{color:var(--tx)}
+.chip[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.proj{padding:0;overflow:hidden;text-decoration:none;display:block;transition:border-color .2s,translate .25s,opacity .3s}
+.proj:hover{border-color:var(--mut2);translate:0 -2px}
+.proj.off{opacity:.18;pointer-events:none}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/16px 16px,var(--panel)}
+.thumb::after{content:"";position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:var(--d);mix-blend-mode:var(--blend);opacity:.9;transition:scale .4s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .thumb::after{scale:1.12}
+.thumb b{position:relative;z-index:1;font:500 13px var(--mono);color:var(--mut);position:absolute;left:10px;top:8px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.proj .meta{padding:10px 12px;border-top:1px solid var(--line2)}
+.proj .meta strong{display:block;font-size:14px;font-weight:600}
+.proj .meta span{font-size:12.5px;color:var(--mut)}
+
+/* Skills */
+.search{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);margin-top:20px}
+.search input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:14px}
+.search input::placeholder{color:var(--mut)}
+.search:focus-within{border-color:var(--mut)}
+.search .cnt{font:500 11px var(--mono);color:var(--mut);white-space:nowrap}
+.sk h3{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:10px}
+.sk h3 small{margin-left:auto;font:500 11px var(--mono);color:var(--mut)}
+.sk .note{font-size:13px;margin:-4px 0 10px}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:13px;padding:3px 10px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);transition:opacity .2s,border-color .2s}
+.tags li.hit{border-color:var(--tx)}
+.tags li.miss{opacity:.2}
+.sk.empty{opacity:.45}
+
 /* Tools */
-.tools{background:#EDEDED}
-.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem 2.5rem;margin-top:2rem}
-.tg h3{font:700 1.15rem var(--d);font-stretch:100%;padding-bottom:.55rem;margin-bottom:.8rem;border-bottom:4px solid var(--g)}
-.tl{list-style:none;padding:0;display:grid;gap:.45rem}
-.tl li{display:flex;align-items:center;gap:.9rem;font-weight:500}
-.bd{flex:none;width:2.35rem;aspect-ratio:1;display:grid;place-items:center;background:var(--b);color:var(--f);font:800 .9rem var(--d);box-shadow:inset 0 0 0 2px var(--f)}
-/* Education as a type specimen */
-.duo{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--k)}
-.edu{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2.5rem;align-items:center}
-.aa{position:relative;font:900 clamp(6rem,12vw,11rem)/.8 var(--d);font-stretch:62%;letter-spacing:-.02em}
-.edu h2{max-width:none}.edu p{font:italic 400 1.25rem/1.35 var(--s);margin-top:.8rem;max-width:32ch}
-@media(max-width:1000px){.duo{grid-template-columns:1fr}.duo .lang{border-left:0;border-top:2px solid var(--k)}}
-@media(max-width:560px){.edu{grid-template-columns:1fr}}
+.tool{display:flex;align-items:center;gap:12px}
+.badge{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;background:var(--b);color:var(--fg);font:700 12px var(--f);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.tool .v{font-size:14px}.tool small{display:block;font-size:12px;color:var(--mut)}
+
+/* Education */
+.spec{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.aa{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line2);border-radius:10px;background:var(--panel);font:700 56px/1 var(--f);letter-spacing:-.04em;position:relative;isolation:isolate}
+.aa span{position:relative}
+.aa span::before,.aa span::after{content:"Aa";position:absolute;inset:0;mix-blend-mode:var(--blend);z-index:-1}
+.aa span::before{color:var(--c1);translate:-3px 2px}.aa span::after{color:var(--c2);translate:3px -2px}
+
 /* Languages */
-.lang{border-left:2px solid var(--k);display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;align-content:center}
-.lang h2{grid-column:1/-1}
-.lang h3{font-size:clamp(2.2rem,4vw,3.6rem);line-height:.9}.lang p{font:italic 400 1.2rem var(--s);margin:.3rem 0 .8rem}
-.sc{height:1rem;background:linear-gradient(var(--h),var(--h)) 100% 0/calc(16.666% - 4px) 100% no-repeat,repeating-linear-gradient(90deg,var(--k) 0 calc(16.666% - 4px),transparent 0 16.666%)}
-.lv{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;margin-top:.3rem}.lv span{flex:1}
-@media(max-width:480px){.lang{grid-template-columns:1fr}}
+.lvl{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:12px}
+.lvl i{height:8px;border-radius:3px;background:var(--line2)}
+.lvl i.on{background:var(--d)}
+.lvl-l{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font:500 10.5px var(--mono);color:var(--mut);margin-top:5px;text-align:center}
+.lang .v{font-size:18px;font-weight:600}
+
 /* Contact */
-.ct{background:var(--y)}
-.ct h2{font-size:clamp(3rem,9vw,8.5rem);line-height:.84;max-width:none}
-/* Contact rows stack one below the other */
-.cl{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:1fr;border-bottom:2px solid var(--k)}
-.cl a{display:grid;grid-template-columns:2rem 1fr;gap:1.2rem;align-items:center;padding:.9rem 0;border-top:2px solid var(--k);text-decoration:none;transition:background .25s,color .25s,padding .25s}
-.cl a:hover,.cl a:focus-visible{background:var(--k);color:var(--y);padding-inline:1.2rem}
-.cl small{display:block;font-size:.9rem;font-weight:500}.cl b{font:800 clamp(1.15rem,2.2vw,1.7rem)/1.1 var(--d);overflow-wrap:anywhere}
-.i{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-footer{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-weight:500}
-.pc{display:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.js .trk i{transform:none}}
-/* Print: a clean one-document CV, no interactive chrome */
-@page{size:A4;margin:13mm}
+.link{display:flex;align-items:center;gap:12px;text-decoration:none;transition:border-color .2s,background .2s}
+.link:hover{border-color:var(--mut2);background:var(--panel)}
+.link .v{overflow-wrap:anywhere}
+.link .go{margin-left:auto;color:var(--mut);transition:translate .2s,color .2s}
+.link:hover .go{translate:3px 0;color:var(--tx)}
+/* ---------- Footer ---------- */
+.ftr{position:relative;margin:0 var(--pad);scroll-margin-top:calc(var(--top) + 12px)}
+.ftr-in{padding:64px 0 28px}
+.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;color:var(--mut);font:500 12px var(--mono);margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+.foot-r{position:relative;display:flex;align-items:center;gap:14px;justify-self:end}
+/* back to top: sits past the right guide line, level with "Made in Athens" */
+.top{position:absolute;left:calc(100% + var(--pad) + var(--inset) + 18px);top:50%;translate:0 -50%;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--tx);transition:border-color .2s,transform .2s}
+.top:hover{border-color:var(--tx);transform:translateY(-2px)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  /* the menu drops to a second header row */
+  :root{--top:124px}
+  .hdr{flex-wrap:wrap;height:auto;padding:8px 14px 0;row-gap:4px;border-radius:28px}
+  .hdr::before{border-radius:27px 27px 0 0;bottom:45%}
+  .hdr .brand,.hdr .hr{height:44px}
+  .menu{order:3;width:calc(100% + 28px);margin:-6px -14px 0;padding:6px 10px 12px;justify-content:center}
+}
+@media (max-width:860px){.menu{justify-content:flex-start}}
+@media (max-width:760px){
+  :root{--cw:calc(100vw - 24px);--inset:12px;--pad:18px}
+  /* phone header: a compact glass card; the menu sits in a recessed glass track that fades out at both ends */
+  :root{--top:118px}
+  .hdr{top:8px;width:calc(100% - 16px);padding:8px 8px 8px 12px;border-radius:26px;row-gap:8px;
+    background:linear-gradient(180deg,var(--glass-hi),var(--glass-lo) 70%);backdrop-filter:blur(20px) saturate(200%);-webkit-backdrop-filter:blur(20px) saturate(200%)}
+  .hdr::before{border-radius:25px 25px 0 0;bottom:55%}
+  .hdr .brand,.hdr .hr{height:36px}
+  .sw{zoom:.7}
+  .menu{order:3;width:100%;margin:0;padding:4px;gap:2px;justify-content:flex-start;border-radius:999px;
+    background:rgba(255,255,255,.2);box-shadow:inset 0 1px 3px rgba(20,30,55,.13),inset 0 -1px 0 rgba(255,255,255,.75);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+  .menu a{padding:6px 12px;background:none}
+  .menu a[aria-current="true"]{box-shadow:inset 0 1px 1px #fff,0 0 0 1px var(--glass-rim),0 2px 6px -2px var(--glass-sh)}
+  .sec{padding:48px 0}
+  .top{position:static;translate:none}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between}.foot-r{margin-left:auto}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .venn-box,.spec{grid-template-columns:1fr}
+  .venn{margin-inline:auto}
+  .spec .aa{width:120px}
+  .sw-lab small{display:none}
+}
+@media (max-width:440px){.g2,.g3{grid-template-columns:1fr}.menu a .n{display:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+/* ---------- Print: a clean, light, one-document CV ---------- */
+@page{size:A4;margin:12mm}
 @media print{
-*,::before,::after{animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html{font-size:10pt}body{background:#fff}
-.nav,.prog,.cb,.reg,.btns,.venn,.work,.ct,.ov::before,.ov::after,.hero::before,.trk{display:none!important}
-section{padding:0 0 7mm!important;background:none!important;color:#000!important}
-/* Long sections may break across pages; their individual entries may not */
-.rows li,.band,.tg>div,.edu,.lang>div{break-inside:avoid}h2,h3{break-after:avoid}
-.hero{display:block;min-height:0}.top{margin-bottom:3mm}.nm{font-size:54pt;margin:0 0 3mm}
-/* Contact line under the name, so a forwarded PDF always says how to reach Jenny */
-.pc{display:block;margin:0 0 6mm;font:600 11pt/1.3 var(--d)}.pc a{text-decoration:none}
-.hb{display:block}.head{font-size:18pt}.proof{font-size:11pt;margin-top:2mm;max-width:none}.intro{font-size:11pt;margin-top:2mm}
-h2{font-size:22pt;max-width:none;margin-bottom:3mm}
-.about,.edu,.lang,.duo,.xp{display:block}.lead{font-size:12pt}.txt{max-width:none}
-.rows{margin-top:2mm}.rows li{padding:2mm 0 3mm;border-color:#000}.rows h3{font-size:24pt}.yrs{font-size:20pt}.role{font-size:11pt}
-.xp{padding-inline:0!important}.xp>h2{padding:0;margin-bottom:3mm}
-.band{padding:2.5mm 0;background:none!important;color:#000!important;border-top:1px solid #000;grid-template-columns:4fr 8fr}.band h3{font-size:14pt}.band p{display:none}
-.band li{padding:.5mm 2mm;font-size:9pt;border-width:1px}
-.tg{margin-top:2mm;gap:4mm}.aa{font-size:60pt;display:inline-block}.edu p{font-size:12pt}
-.lang h3{font-size:22pt}.lang{border:0}.lang>div{margin-bottom:3mm}
-.cl{margin-top:2mm}.cl a{padding:1.5mm 0}.ct h2{font-size:26pt}
+  :root,[data-mode]{--bg:#fff;--panel:#fff;--panel2:#fff;--line:#bbb;--line2:#ccc;--tx:#000;--mut:#444;--c1:#00aeef;--c2:#ec008c;--c3:#ffe800;--c4:#000;--blend:multiply;--scr:multiply;--scrbg:transparent;--vbg:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-snap-type:none;font-size:10pt}body{font-size:10pt}
+  .hdr,.frame,.hline,.mk,.acts,.chips,.search,.top{display:none!important}
+  .sheet{width:auto;margin:0}.sheet-in::before,.sheet-in::after{display:none}
+  main{padding:0}.ftr{margin:0}
+  .sec{padding:0 0 5mm;break-inside:avoid}
+  .sh{margin-bottom:1mm}.ct{font-size:13pt}
+  .ftr{background:none}.ftr-in{width:auto;padding:0}.foot{margin:0}
+  .box{break-inside:avoid;padding:2.5mm 3mm}
+  .proj .thumb{display:none}
+  .hero h1{font-size:30pt}.ov::before,.ov::after,.sec.hero::before{display:none}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div class="prog" aria-hidden="true"></div>
-<nav class="nav" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Jenny M., back to top">J.M</a>
-  <ul>
-    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#tools">Tools</a></li><li><a href="#education">Education</a></li><li><a href="#languages">Languages</a></li>
-    <li class="keep"><a href="#contact">Contact</a></li>
-    <li class="keep"><button type="button" data-print>Save as PDF</button></li>
-  </ul>
-</nav>
-<main>
-<section class="hero" id="top" aria-labelledby="name">
-  <div class="top">
-    <ul><li>Graphic Designer</li><li>Web Designer</li><li>UI/UX Designer</li><li>Front-end Developer</li></ul>
-    <i class="reg" aria-hidden="true"></i>
-    <p>Athens,<br>Greece</p>
-  </div>
-  <h1 class="nm ov" id="name" data-t="Jenny M.">Jenny M.</h1>
-  <!-- Print only. The script below rebuilds this line from the visible contact rows plus the site address. -->
-  <p class="pc"><a href="mailto:jennym@gmail.com">jennym@gmail.com</a></p>
-  <div class="hb">
-    <p class="head disp">From brand to browser. One designer, every layer.</p>
-    <p class="proof">Seven years as a graphic designer at <b>Riot Games</b> and <b>NetEase Games</b>.</p>
-    <p class="intro">A multidisciplinary graphic and digital designer. I move between brand identity, print, interface design and front-end code, and I work AI tools into the creative process.</p>
-    <div class="btns"><a class="btn" href="#experience">See my experience</a><button class="btn o" type="button" data-print>Save as PDF</button></div>
-  </div>
-  <div class="cb" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></div>
-</section>
 
-<section class="about" id="about" aria-labelledby="h-about">
-  <h2 id="h-about">Not one discipline. Every layer.</h2>
-  <div class="venn" role="img" aria-label="Three overlapping circles: graphic design, UI/UX and web, and front-end development. They meet in the middle.">
-    <b class="v1">Graphic<br>design</b><b class="v2">UI/UX<br>&amp; web</b><b class="v3">Front-end<br>code</b><span class="vc">Hybrid<br>designer</span>
-  </div>
-  <div class="txt">
-    <p class="lead">I think of myself as a hybrid designer.</p>
-    <p>On one side: branding, corporate identity, editorial and print design, packaging and social media. On the other: UI/UX, responsive web design and front-end development in HTML, CSS and JavaScript. Knowing how something is drawn and how it is built lets me carry an idea from the first sketch to a working screen. AI tools are one more instrument in the kit.</p>
-  </div>
-</section>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+</svg>
 
-<section class="exp" id="experience" aria-labelledby="h-exp">
-  <h2 id="h-exp">Experience</h2>
-  <ol class="rows">
-    <li><h3>Riot Games</h3><p class="role">Graphic Designer</p><p class="yrs">5<small>years</small></p><div class="trk" aria-hidden="true" style="--w:71.43%;--a:var(--c)"><i></i></div></li>
-    <li><h3>NetEase Games</h3><p class="role">Graphic Designer</p><p class="yrs">2<small>years</small></p><div class="trk" aria-hidden="true" style="--w:28.57%;--a:var(--m)"><i></i></div></li>
-  </ol>
-</section>
 
-<section class="work" id="portfolio" aria-labelledby="h-work">
-  <h2 id="h-work">Selected work.</h2>
-  <p class="wlead">Case studies are on their way. Until then, I’m happy to send samples of brand, print and screen work.</p>
-  <a class="btn wask" href="mailto:jennym@gmail.com?subject=Portfolio%20samples">Ask for samples</a>
-  <div class="wc">
-    <p class="wn" aria-live="polite"><b>01</b><span> / 06</span></p>
-    <div class="wb">
-      <button type="button" data-dir="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<header class="hdr">
+  <a class="brand" href="#top" aria-label="Jenny M., back to top">
+    <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>Jenny M.</span>
+  </a>
+  <nav class="menu" aria-label="Sections">
+    <a href="#about"><span class="n">02</span>About</a>
+    <a href="#experience"><span class="n">03</span>Experience</a>
+    <a href="#education"><span class="n">04</span>Education</a>
+    <a href="#portfolio"><span class="n">05</span>Portfolio</a>
+    <a href="#skills"><span class="n">06</span>Skills</a>
+    <a href="#tools"><span class="n">07</span>Tools</a>
+    <a href="#languages"><span class="n">08</span>Languages</a>
+    <a href="#contact"><span class="n">09</span>Contact</a>
+  </nav>
+  <div class="hr">
+    <div class="mode">
+      <span class="sw-lab" aria-hidden="true"><b>RGB</b><small>for screens</small></span>
+      <button class="sw" type="button" role="switch" aria-label="CMYK colour mode (off: RGB for screens, on: CMYK for print)" aria-checked="false">
+        <span class="sw-t s"></span><span class="sw-t k"></span>
+        <span class="sw-k" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
     </div>
   </div>
-  <ul class="wg" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected projects">
-    <li class="w" role="group" aria-roledescription="slide" aria-label="1 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-01.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">01</span>
-      </div></div>
-      <figcaption><h3>Branding</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="2 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-02.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">02</span>
-      </div></div>
-      <figcaption><h3>UI/UX</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="3 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-03.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">03</span>
-      </div></div>
-      <figcaption><h3>Print</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="4 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-04.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">04</span>
-      </div></div>
-      <figcaption><h3>Web design</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="5 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-05.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">05</span>
-      </div></div>
-      <figcaption><h3>Packaging</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-    <li class="w" role="group" aria-roledescription="slide" aria-label="6 of 6"><figure>
-      <div class="aura"><div class="ph">
-        <!-- To add your image, put the file in an "images" folder and add before the number:
-             <img src="images/project-06.jpg" alt="Describe the project" loading="lazy">  -->
-        <span class="n" aria-hidden="true">06</span>
-      </div></div>
-      <figcaption><h3>Social media</h3><p>Coming soon</p></figcaption>
-    </figure></li>
-  </ul>
-  <div class="wd" role="group" aria-label="Choose a position in the carousel"></div>
-</section>
+</header>
 
-<section class="xp" id="expertise" aria-labelledby="h-xp">
-  <h2 id="h-xp">What I do, layer by layer.</h2>
-  <div class="band b1"><h3>Graphic Design &amp; Visual Communication</h3><ul><li>Graphic Design</li><li>Branding</li><li>Corporate Identity</li><li>Visual Communication</li><li>Social Media Design</li><li>Print Design</li><li>Editorial Design</li><li>Packaging Design</li></ul></div>
-  <div class="band b2"><h3>Digital Design &amp; UI/UX</h3><ul><li>UI Design</li><li>UX Design</li><li>UI/UX Design</li><li>Web Design</li><li>Responsive Web Design</li><li>Digital Experiences</li><li>User Interface Design</li></ul></div>
-  <div class="band b3"><h3>Front-end Development</h3><ul class="big"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-  <div class="band b4"><div><h3>AI &amp; Generative Technologies</h3><p>An added creative advantage, used daily in my workflow.</p></div><ul><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li><li>Prompt Engineering</li><li>AI-assisted Content Creation</li><li>Generative AI Workflows</li></ul></div>
-</section>
 
-<section class="tools" id="tools" aria-labelledby="h-tools">
-  <h2 id="h-tools">The tools on my desk.</h2>
-  <div class="tg">
-    <div style="--g:var(--m)"><h3>Adobe Creative Suite</h3><ul class="tl">
-      <li><span class="bd" style="--b:#330000;--f:#FF9A00" aria-hidden="true">Ai</span>Adobe Illustrator</li>
-      <li><span class="bd" style="--b:#001E36;--f:#31A8FF" aria-hidden="true">Ps</span>Adobe Photoshop</li>
-      <li><span class="bd" style="--b:#49021F;--f:#FF3366" aria-hidden="true">Id</span>Adobe InDesign</li>
-      <li><span class="bd" style="--b:#00005B;--f:#EA77FF" aria-hidden="true">Pr</span>Adobe Premiere Pro</li>
-      <li><span class="bd" style="--b:#00005B;--f:#9999FF" aria-hidden="true">Ae</span>Adobe After Effects</li>
-      <li><span class="bd" style="--b:#00263A;--f:#00D0FF" aria-hidden="true">Me</span>Adobe Media Encoder</li></ul></div>
-    <div style="--g:var(--c)"><h3>UI/UX &amp; Web Development</h3><ul class="tl">
-      <li><span class="bd" style="--b:#1E1E1E;--f:#F24E1E" aria-hidden="true">Fg</span>Figma</li>
-      <li><span class="bd" style="--b:#0B2A4A;--f:#3AA0FF" aria-hidden="true">VS</span>Visual Studio Code</li></ul>
-      <h3 style="margin-top:1.6rem;--g:var(--y)">Productivity</h3><ul class="tl">
-      <li><span class="bd" style="--b:#3A0A0A;--f:#FF6A3D" aria-hidden="true">Of</span>Microsoft Office</li></ul></div>
-    <div style="--g:var(--k)"><h3>AI tools</h3><ul class="tl">
-      <li><span class="bd" style="--b:#0F2F2A;--f:#74E0C3" aria-hidden="true">GPT</span>ChatGPT</li>
-      <li><span class="bd" style="--b:#3A1A0E;--f:#E8956B" aria-hidden="true">Cl</span>Claude AI</li>
-      <li><span class="bd" style="--b:#12163A;--f:#8AA4FF" aria-hidden="true">Gm</span>Google Gemini</li></ul></div>
+<div class="sheet">
+<div class="frame" aria-hidden="true"><i class="gl v l"></i><i class="gl v r"></i><i class="gl h t"></i><i class="gl h b"></i><i class="prog l"></i><i class="prog r"></i><i class="head l"></i><i class="head r"></i></div>
+<i class="mk t l" aria-hidden="true"></i><i class="mk t r" aria-hidden="true"></i><i class="mk b l" aria-hidden="true"></i><i class="mk b r" aria-hidden="true"></i>
+<div class="sheet-in">
+<main>
+<!-- 01 INTRO -->
+<section class="sec hero" id="top" aria-labelledby="name" data-title="Intro">
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <span class="eyebrow"><span class="dot" style="--d:var(--c2)"></span>Curriculum vitae · Portfolio</span>
+        <h1 class="ov" id="name" data-t="Jenny M.">Jenny M.</h1>
+        <p class="tag">From brand to browser. <em>One designer, every layer.</em></p>
+        <div class="stack">
+          <div class="g2">
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><span><span class="k">Role 01</span><span class="v">Graphic Designer</span></span></div>
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-globe"/></svg></span><span><span class="k">Role 02</span><span class="v">Web Designer</span></span></div>
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-layout"/></svg></span><span><span class="k">Role 03</span><span class="v">UI/UX Designer</span></span></div>
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-code"/></svg></span><span><span class="k">Role 04</span><span class="v">Front-end Developer</span></span></div>
+          </div>
+          <div class="box"><span class="k">In short</span><p>A multidisciplinary graphic and digital designer. I move between brand identity, print, interface design and front-end code, and I work AI tools into the creative process.</p></div>
+          <div class="box row"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><span><span class="k">Based in</span><span class="v">Athens, Greece</span></span></div>
+        </div>
+        <div class="acts">
+          <a class="btn pri" href="#contact">Get in touch <svg class="i"><use href="#i-arrow"/></svg></a>
+          <button class="btn out" type="button" data-print><svg class="i"><use href="#i-download"/></svg>Save as PDF</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="duo">
-<section class="edu" id="education" aria-labelledby="h-edu">
-  <div class="aa ov" data-t="Aa" aria-hidden="true">Aa</div>
-  <div><h2 id="h-edu">Graphic Design</h2><p>University of West Attica (UNIWA). My academic background in graphic design.</p></div>
+<!-- 02 ABOUT -->
+<section class="sec" id="about" aria-labelledby="h-about" data-title="About">
+  <div class="sh"><span class="n">02</span><h2 id="h-about">About</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">Not one discipline. Every layer.</h3>
+        <p class="cs">I think of myself as a hybrid designer.</p>
+        <div class="stack">
+          <div class="box venn-box">
+            <div class="venn" role="img" aria-label="Three overlapping circles: graphic design, UI/UX and web, and front-end code. They meet in the middle as a hybrid designer."><i></i><i></i><i></i></div>
+            <ul class="legend">
+              <li><span class="dot" style="--d:var(--c1)"></span>Graphic design</li>
+              <li><span class="dot" style="--d:var(--c2)"></span>UI/UX &amp; web</li>
+              <li><span class="dot" style="--d:var(--c3)"></span>Front-end code</li>
+              <li><span class="mix"></span>Hybrid designer</li>
+            </ul>
+          </div>
+          <div class="g2">
+            <div class="box"><span class="k">On one side</span><p>Branding, corporate identity, editorial and print design, packaging and social media.</p></div>
+            <div class="box"><span class="k">On the other</span><p>UI/UX, responsive web design and front-end development in HTML, CSS and JavaScript.</p></div>
+          </div>
+          <div class="box"><span class="k">Why both</span><p>Knowing how something is drawn and how it is built lets me carry an idea from the first sketch to a working screen. AI tools are one more instrument in the kit.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="lang" id="languages" aria-labelledby="h-lang">
-  <h2 id="h-lang">Languages</h2>
-  <div><h3>Greek</h3><p>Native</p><div class="sc" style="--h:var(--c)" aria-hidden="true"></div></div>
-  <div><h3>English</h3><p>C2 Proficiency</p><div class="sc" style="--h:var(--m)" aria-hidden="true"></div><div class="lv" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div></div>
+<!-- 03 EXPERIENCE -->
+<section class="sec" id="experience" aria-labelledby="h-exp" data-title="Experience">
+  <div class="sh"><span class="n">03</span><h2 id="h-exp">Experience</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">Experience</h3>
+        <p class="cs">Where I have been designing.</p>
+        <div class="stack">
+          <div class="g2">
+            <div class="box stat"><span class="k">Total</span><span class="v">7 yrs</span></div>
+            <div class="box stat"><span class="k">Studios</span><span class="v">2</span></div>
+          </div>
+          <div class="box">
+            <div class="job">
+              <span class="ic" aria-hidden="true">RG<span class="dot" style="--d:var(--c1)"></span></span>
+              <h3>Riot Games</h3>
+              <p class="yrs">5<small>years</small></p>
+              <p class="role">Graphic Designer</p>
+              <p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+          </div>
+          <div class="box">
+            <div class="job">
+              <span class="ic" aria-hidden="true">NG<span class="dot" style="--d:var(--c2)"></span></span>
+              <h3>Neteasy Games</h3>
+              <p class="yrs">2<small>years</small></p>
+              <p class="role">Graphic Designer</p>
+              <p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
+
+<!-- 04 EDUCATION -->
+<section class="sec" id="education" aria-labelledby="h-edu" data-title="Education">
+  <div class="sh"><span class="n">04</span><h2 id="h-edu">Education</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">Trained in type, grid and colour.</h3>
+        <p class="cs">My academic background in graphic design.</p>
+        <div class="stack">
+          <div class="box spec">
+            <div class="aa" aria-hidden="true"><span>Aa</span></div>
+            <div>
+              <span class="k">Degree</span>
+              <p class="v" style="font-size:20px;font-weight:600;color:var(--tx)">Graphic Design</p>
+              <p>University of West Attica (UNIWA)</p>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><span><span class="k">Institution</span><span class="v">UNIWA, Athens</span></span></div>
+            <div class="box row"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><span><span class="k">Period</span><span class="v">Lorem – Ipsum</span></span></div>
+          </div>
+          <div class="box"><span class="k">Focus</span><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 PORTFOLIO -->
+<section class="sec" id="portfolio" aria-labelledby="h-work" data-title="Portfolio">
+  <div class="sh"><span class="n">05</span><h2 id="h-work">Portfolio</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">Projects</h3>
+        <p class="cs">A few projects across brand, print and screen.</p>
+        <div class="chips" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" aria-pressed="true" data-f="all">All</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="Branding">Branding</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="UI/UX">UI/UX</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="Print">Print</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="Web design">Web</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="Packaging">Packaging</button>
+          <button class="chip" type="button" aria-pressed="false" data-f="Social media">Social</button>
+        </div>
+        <!-- To add an image to a project: put the file in an "images" folder and add inside its .thumb:
+             <img src="images/project-01.jpg" alt="Describe the project" loading="lazy">
+             Replace href="#" with a link to the case study if you have one. -->
+        <div class="g3 stack">
+          <a class="box proj" href="#" data-cat="Branding" style="--d:var(--c1)"><div class="thumb"><b>01</b></div><div class="meta"><strong>Project title</strong><span>Branding</span></div></a>
+          <a class="box proj" href="#" data-cat="UI/UX" style="--d:var(--c2)"><div class="thumb"><b>02</b></div><div class="meta"><strong>Project title</strong><span>UI/UX</span></div></a>
+          <a class="box proj" href="#" data-cat="Print" style="--d:var(--c3)"><div class="thumb"><b>03</b></div><div class="meta"><strong>Project title</strong><span>Print</span></div></a>
+          <a class="box proj" href="#" data-cat="Web design" style="--d:var(--c1)"><div class="thumb"><b>04</b></div><div class="meta"><strong>Project title</strong><span>Web design</span></div></a>
+          <a class="box proj" href="#" data-cat="Packaging" style="--d:var(--c2)"><div class="thumb"><b>05</b></div><div class="meta"><strong>Project title</strong><span>Packaging</span></div></a>
+          <a class="box proj" href="#" data-cat="Social media" style="--d:var(--c3)"><div class="thumb"><b>06</b></div><div class="meta"><strong>Project title</strong><span>Social media</span></div></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SKILLS -->
+<section class="sec" id="skills" aria-labelledby="h-xp" data-title="Skills">
+  <div class="sh"><span class="n">06</span><h2 id="h-xp">Skills</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">What I do, layer by layer.</h3>
+        <p class="cs">Four layers, one workflow.</p>
+        <label class="search"><svg class="i"><use href="#i-search"/></svg><span class="sr">Search skills</span><input type="search" placeholder="Search skills..." autocomplete="off" id="sq"><span class="cnt" aria-live="polite"></span></label>
+        <div class="stack">
+          <div class="box sk"><h3><span class="dot" style="--d:var(--c1)"></span>Graphic Design &amp; Visual Communication<small></small></h3>
+            <ul class="tags"><li>Graphic Design</li><li>Branding</li><li>Corporate Identity</li><li>Visual Communication</li><li>Social Media Design</li><li>Print Design</li><li>Editorial Design</li><li>Packaging Design</li></ul></div>
+          <div class="box sk"><h3><span class="dot" style="--d:var(--c2)"></span>Digital Design &amp; UI/UX<small></small></h3>
+            <ul class="tags"><li>UI Design</li><li>UX Design</li><li>UI/UX Design</li><li>Web Design</li><li>Responsive Web Design</li><li>Digital Experiences</li><li>User Interface Design</li></ul></div>
+          <div class="g2">
+            <div class="box sk"><h3><span class="dot" style="--d:var(--c3)"></span>Front-end<small></small></h3>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+            <div class="box sk"><h3><span class="dot" style="--d:var(--c4)"></span>AI &amp; Generative<small></small></h3>
+              <p class="note">An added creative advantage, used daily.</p>
+              <ul class="tags"><li>ChatGPT</li><li>Claude AI</li><li>Google Gemini</li><li>Prompt Engineering</li><li>AI-assisted Content Creation</li><li>Generative AI Workflows</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TOOLS -->
+<section class="sec" id="tools" aria-labelledby="h-tools" data-title="Tools">
+  <div class="sh"><span class="n">07</span><h2 id="h-tools">Tools</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">The tools on my desk.</h3>
+        <p class="cs">Software I use every day.</p>
+        <p class="sub">Adobe Creative Suite</p>
+        <div class="g2 stack">
+          <div class="box tool"><span class="badge" style="--b:#330000;--fg:#FF9A00" aria-hidden="true">Ai</span><span><span class="v">Illustrator</span><small>Vector &amp; identity</small></span></div>
+          <div class="box tool"><span class="badge" style="--b:#001E36;--fg:#31A8FF" aria-hidden="true">Ps</span><span><span class="v">Photoshop</span><small>Image &amp; compositing</small></span></div>
+          <div class="box tool"><span class="badge" style="--b:#49021F;--fg:#FF3366" aria-hidden="true">Id</span><span><span class="v">InDesign</span><small>Editorial &amp; print</small></span></div>
+          <div class="box tool"><span class="badge" style="--b:#00005B;--fg:#EA77FF" aria-hidden="true">Pr</span><span><span class="v">Premiere Pro</span><small>Video editing</small></span></div>
+          <div class="box tool"><span class="badge" style="--b:#00005B;--fg:#9999FF" aria-hidden="true">Ae</span><span><span class="v">After Effects</span><small>Motion graphics</small></span></div>
+          <div class="box tool"><span class="badge" style="--b:#00263A;--fg:#00D0FF" aria-hidden="true">Me</span><span><span class="v">Media Encoder</span><small>Export &amp; delivery</small></span></div>
+        </div>
+        <p class="sub">UI/UX, web &amp; productivity</p>
+        <div class="g3 stack">
+          <div class="box tool"><span class="badge" style="--b:#1E1E1E;--fg:#F24E1E" aria-hidden="true">Fg</span><span class="v">Figma</span></div>
+          <div class="box tool"><span class="badge" style="--b:#0B2A4A;--fg:#3AA0FF" aria-hidden="true">VS</span><span class="v">VS Code</span></div>
+          <div class="box tool"><span class="badge" style="--b:#3A0A0A;--fg:#FF6A3D" aria-hidden="true">Of</span><span class="v">MS Office</span></div>
+        </div>
+        <p class="sub">AI tools</p>
+        <div class="g3 stack">
+          <div class="box tool"><span class="badge" style="--b:#0F2F2A;--fg:#74E0C3" aria-hidden="true">GPT</span><span class="v">ChatGPT</span></div>
+          <div class="box tool"><span class="badge" style="--b:#3A1A0E;--fg:#E8956B" aria-hidden="true">Cl</span><span class="v">Claude AI</span></div>
+          <div class="box tool"><span class="badge" style="--b:#12163A;--fg:#8AA4FF" aria-hidden="true">Gm</span><span class="v">Gemini</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 LANGUAGES -->
+<section class="sec" id="languages" aria-labelledby="h-lang" data-title="Languages">
+  <div class="sh"><span class="n">08</span><h2 id="h-lang">Languages</h2></div>
+  <div class="col">
+    <div class="card">
+      <div class="cb">
+        <h3 class="ct">Two languages, fluently.</h3>
+        <p class="cs">Measured on the CEFR scale.</p>
+        <div class="g2 stack">
+          <div class="box lang">
+            <span class="k">Native</span><span class="v">Greek</span>
+            <div class="lvl" role="img" aria-label="Native speaker"><i class="on" style="--d:var(--c1)"></i><i class="on" style="--d:var(--c1)"></i><i class="on" style="--d:var(--c1)"></i><i class="on" style="--d:var(--c1)"></i><i class="on" style="--d:var(--c1)"></i><i class="on" style="--d:var(--c1)"></i></div>
+            <div class="lvl-l" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span>Native</span></div>
+          </div>
+          <div class="box lang">
+            <span class="k">C2 Proficiency</span><span class="v">English</span>
+            <div class="lvl" role="img" aria-label="C2, the highest level"><i class="on" style="--d:var(--c2)"></i><i class="on" style="--d:var(--c2)"></i><i class="on" style="--d:var(--c2)"></i><i class="on" style="--d:var(--c2)"></i><i class="on" style="--d:var(--c2)"></i><i class="on" style="--d:var(--c2)"></i></div>
+            <div class="lvl-l" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 09 CONTACT (lives in the footer) -->
+<footer class="ftr" id="contact" aria-labelledby="h-ct" style="--tc:var(--c1)">
+  <span class="hline" aria-hidden="true"></span>
+  <div class="ftr-in">
+    <div class="sh"><span class="n">09</span><h2 id="h-ct">Contact</h2></div>
+    <h3 class="ct">Let’s make something.</h3>
+    <p class="cs">Pick a channel, I usually reply within a day or two.</p>
+    <div class="stack">
+      <a class="box link" href="mailto:jennym@gmail.com"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><span><span class="k">Email</span><span class="v">jennym@gmail.com</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      <div class="g2">
+        <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
+        <a class="box link" href="tel:XXXXXXX"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><span><span class="k">Phone</span><span class="v">XXXXXXX</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+        <!-- Replace href="#" with the full GitHub profile URL -->
+        <a class="box link" href="#" rel="noopener"><span class="ic"><svg class="i"><use href="#i-gh"/></svg></span><span><span class="k">GitHub</span><span class="v">XXXXX</span></span><svg class="i go"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn out" type="button" data-print><svg class="i"><use href="#i-download"/></svg>Save as PDF</button>
+    </div>
+    <div class="foot"><span>JM-CV-01 · Rev 2026.12</span><span>© 2026 Jenny M</span><span class="foot-r">Made in Athens<a class="top" href="#top" aria-label="Back to top" title="Back to top"><svg class="i"><use href="#i-up"/></svg></a></span></div>
+  </div>
+</footer>
+</div>
 </div>
 
-<section class="ct" id="contact" aria-labelledby="h-ct">
-  <h2 id="h-ct">Let’s make something.</h2>
-  <ul class="cl">
-    <li><a href="mailto:jennym@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span><small>Email</small><b>jennym@gmail.com</b></span></a></li>
-    <!-- Replace XXXXXXX with the real number (digits only, with country code, e.g. +30...) -->
-    <li><a href="tel:XXXXXXX"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small>Phone</small><b>XXXXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full LinkedIn profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13.5c0-3 5-3 5 0V17"/></svg><span><small>LinkedIn</small><b>XXXXX</b></span></a></li>
-    <!-- Replace href="#" with the full GitHub profile URL -->
-    <li><a href="#" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.3-3.9 1.5a13.4 13.4 0 0 0-7 0C6.3 1.9 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span><small>GitHub</small><b>XXXXX</b></span></a></li>
-  </ul>
-  <footer><span>© 2026 Jenny M., Athens, Greece</span><button class="btn" type="button" data-print>Save as PDF</button></footer>
-</section>
-</main>
 <script>
 (()=>{
 const d=document,r=d.documentElement;r.classList.add('js');
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// One scroll reveal: experience bars fill when they enter view
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.6});
-d.querySelectorAll('.trk').forEach(t=>io.observe(t));
-// Active nav link
-const links=[...d.querySelectorAll('.nav a[href^="#"]')];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));const a=links.find(l=>l.hash==='#'+e.target.id);if(a&&e.target.id!=='top')a.setAttribute('aria-current','true')}}),{rootMargin:'-45% 0px -50% 0px'});
-d.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
-// Progress strip
-const pg=d.querySelector('.prog');let t=0;
-const upd=()=>{pg.style.setProperty('--pg',Math.min(100,scrollY/Math.max(1,r.scrollHeight-innerHeight)*100)+'%');t=0};
-addEventListener('scroll',()=>{t||(t=requestAnimationFrame(upd))},{passive:true});upd();
-// Hero: the cyan and magenta plates drift with the pointer (misregistration)
-const h=d.querySelector('.hero');
-if(!rm&&matchMedia('(hover:hover)').matches)h.addEventListener('pointermove',e=>{const b=h.getBoundingClientRect();h.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));h.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
-// Portfolio carousel. The track ends with project 6 against the right edge (no empty space), so on wide
-// screens there are fewer stops than cards. Arrows, dots and the counter all work from those stops.
-const wg=d.querySelector('.wg');
-if(wg){
-  const cs=[...wg.children],wd=d.querySelector('.wd'),pv=d.querySelector('[data-dir="-1"]'),nx=d.querySelector('[data-dir="1"]'),num=d.querySelector('.wn b');
-  const p2=n=>String(n).padStart(2,'0');
-  let stops=[0],dots=[],q=0;
-  const cur=()=>stops.reduce((b,s,k)=>Math.abs(s-wg.scrollLeft)<Math.abs(stops[b]-wg.scrollLeft)?k:b,0);
-  const go=k=>wg.scrollTo({left:stops[Math.max(0,Math.min(stops.length-1,k))],behavior:rm?'auto':'smooth'});
-  const sync=()=>{q=0;const i=cur(),r=wg.getBoundingClientRect();
-    // Counter shows the projects that are (almost) fully in view, e.g. "05–06"
-    const vis=cs.map((c,k)=>{const b=c.getBoundingClientRect();return (Math.min(b.right,r.right)-Math.max(b.left,r.left))/b.width>=.9?k+1:0}).filter(Boolean);
-    num.textContent=vis.length?p2(vis[0])+(vis.length>1?'\u2013'+p2(vis[vis.length-1]):''):p2(i+1);
-    dots.forEach((b,k)=>k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-    pv.disabled=i===0;nx.disabled=i===stops.length-1};
-  const build=()=>{const m=Math.max(0,wg.scrollWidth-wg.clientWidth),o=cs.map(c=>c.offsetLeft-cs[0].offsetLeft),st=o[1]-o[0];
-    // One stop per card start, except starts the track cannot (or can barely) reach; the last stop is the end of the track
-    stops=o.filter(x=>x<m-st*.25);if(!stops.length||m>stops[stops.length-1])stops.push(m);
-    wd.innerHTML=stops.map((_,k)=>`<button type="button" aria-label="Go to position ${k+1} of ${stops.length}"></button>`).join('');
-    dots=[...wd.children];dots.forEach((b,k)=>b.addEventListener('click',()=>go(k)));sync()};
-  wg.addEventListener('scroll',()=>{q||(q=requestAnimationFrame(sync))},{passive:true});
-  pv.addEventListener('click',()=>go(cur()-1));nx.addEventListener('click',()=>go(cur()+1));
-  wg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
-  addEventListener('resize',build);build();
+
+/* ---- RGB / CMYK switch ---- */
+const sw=d.querySelector('.sw'),lb=d.querySelector('.sw-lab b'),lc=d.querySelector('.sw-lab small'),meta=d.querySelector('meta[name="theme-color"]');
+const paint=m=>{
+  r.dataset.mode=m;
+  sw.setAttribute('aria-checked',String(m==='cmyk'));
+  lb.textContent=m==='rgb'?'RGB':'CMYK';
+  lc.textContent=m==='rgb'?'for screens':'for print';
+  meta.content=m==='rgb'?'#f5f6f8':'#f3f1ea';
+};
+const setMode=m=>{
+  r.classList.add('tr');clearTimeout(setMode.t);setMode.t=setTimeout(()=>r.classList.remove('tr'),650);
+  paint(m);try{localStorage.setItem('mode',m)}catch(e){}
+};
+paint(r.dataset.mode==='cmyk'?'cmyk':'rgb');
+sw.addEventListener('click',()=>setMode(r.dataset.mode==='rgb'?'cmyk':'rgb'));
+d.querySelectorAll('[data-mode-to]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.modeTo)));
+
+/* ---- Sections: dotted divider lines + the menu follows the scroll ---- */
+const secs=[...d.querySelectorAll('.sec')],spots=[...secs,d.getElementById('contact')],menu=[...d.querySelectorAll('.menu a')];
+const inks=['--c1','--c2','--c3','--c4'];
+secs.forEach((s,i)=>{
+  s.style.setProperty('--tc','var('+inks[i%4]+')');
+  if(i)s.insertAdjacentHTML('afterbegin','<span class="hline" aria-hidden="true"></span>');
+});
+menu.forEach(a=>{const s=d.querySelector(a.getAttribute('href'));if(s)a.style.setProperty('--tc',getComputedStyle(s).getPropertyValue('--tc'))});
+let cur=null,raf=0;
+const rails=d.querySelector('.frame');
+const spy=()=>{
+  raf=0;let c=null;
+  const max=d.documentElement.scrollHeight-innerHeight;
+  rails.style.setProperty('--p',max>0?Math.min(1,scrollY/max).toFixed(4):0);
+  spots.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s});
+  if(innerHeight+scrollY>=d.documentElement.scrollHeight-4)c=spots[spots.length-1];   // reached the bottom: contact
+  if(c===cur)return;cur=c;
+  rails.style.setProperty('--hc',c?c.style.getPropertyValue('--tc'):'var(--c1)');
+  menu.forEach(a=>{const on=!!c&&a.getAttribute('href')==='#'+c.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+    if(on&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})});
+};
+addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(spy))},{passive:true});
+addEventListener('resize',spy);spy();
+
+
+/* ---- Portfolio filter ---- */
+const chips=[...d.querySelectorAll('.chip')],projs=[...d.querySelectorAll('.proj')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+  const f=c.dataset.f;
+  projs.forEach(p=>{const off=f!=='all'&&p.dataset.cat!==f;p.classList.toggle('off',off);off?p.setAttribute('tabindex','-1'):p.removeAttribute('tabindex')});
+}));
+
+/* ---- Skills search ---- */
+const q=d.getElementById('sq'),cnt=d.querySelector('.search .cnt'),groups=[...d.querySelectorAll('.sk')];
+const all=groups.reduce((n,g)=>n+g.querySelectorAll('li').length,0);
+const filt=()=>{
+  const v=q.value.trim().toLowerCase();let hits=0;
+  groups.forEach(g=>{
+    const li=[...g.querySelectorAll('li')];let n=0;
+    li.forEach(l=>{const m=!v||l.textContent.toLowerCase().includes(v);if(m)n++;l.classList.toggle('miss',!m);l.classList.toggle('hit',!!v&&m)});
+    hits+=n;g.classList.toggle('empty',!!v&&!n);
+    g.querySelector('h3 small').textContent=v?n+'/'+li.length:li.length;
+  });
+  cnt.textContent=v?hits+' of '+all:all+' skills';
+};
+q.addEventListener('input',filt);filt();
+
+/* ---- Intro: the circle and the name's colour plates follow the pointer ---- */
+const hero=d.querySelector('.sec.hero');
+if(hero&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&matchMedia('(hover:hover)').matches){
+  hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();
+    hero.style.setProperty('--mx',((e.clientX-b.left)/b.width*2-1).toFixed(3));hero.style.setProperty('--my',((e.clientY-b.top)/b.height*2-1).toFixed(3))});
+  hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
 }
-// Print contact line: built from the contact rows that hold real details (rows still showing "#" or XXX are skipped),
-// plus this site's address when served over http(s)
-const pc=d.querySelector('.pc');
-if(pc){
-  const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
-  const real=a=>{const h=a.getAttribute('href')||'';return h!=='#'&&!/X{3,}/.test(h+a.textContent)};
-  const items=[...d.querySelectorAll('.cl li:not([hidden]) a')].filter(real).map(a=>{const h=a.getAttribute('href'),x=d.createElement('a');x.href=h;x.textContent=/^(mailto|tel):/.test(h)?a.querySelector('b').textContent:bare(h);return x});
-  if(/^https?:$/.test(location.protocol)){const x=d.createElement('a');x.href=location.origin+location.pathname.replace(/index\.html$/,'');x.textContent=bare(x.href);items.push(x)}
-  if(items.length)pc.replaceChildren(...items.flatMap((x,k)=>k?[' · ',x]:[x]));
-}
+
+/* ---- Print ---- */
 d.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));
 })();
 </script>
