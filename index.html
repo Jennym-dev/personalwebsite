@@ -75,23 +75,28 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
    Corner marks: a little square on screen (RGB), a registration mark on paper (CMYK). */
 .frame{position:absolute;inset:calc(-1*var(--inset));pointer-events:none;--dash:3px;--gap:4px;--w:1px}
 [data-mode="rgb"] .frame{--dash:2px;--gap:4px;--w:2px}   /* RGB: the dots are little square pixels */
+/* Alignment: every line, the moving dot and the corner marks share one centre. Their sizes keep the same
+   odd/even pixel count in each mode (CMYK all odd, RGB all even) and they are centred with margins, not
+   translate, so the browser rounds them all onto the same pixel. */
+.sheet{--pw:3px;--hs:11px;--ms:15px}
+[data-mode="rgb"] .sheet{--pw:2px;--hs:10px;--ms:16px}
 .gl{position:absolute}
-.gl.v{top:0;bottom:0;width:var(--w);translate:-50% 0;background:repeating-linear-gradient(to bottom,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
-.gl.h{left:0;right:0;height:var(--w);translate:0 -50%;background:repeating-linear-gradient(to right,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
+.gl.v{top:0;bottom:0;width:var(--w);margin-left:calc(var(--w)/-2);background:repeating-linear-gradient(to bottom,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
+.gl.h{left:0;right:0;height:var(--w);margin-top:calc(var(--w)/-2);background:repeating-linear-gradient(to right,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
 .gl.l,.prog.l,.head.l{left:0}.gl.r,.prog.r,.head.r{left:100%}.gl.t{top:0}.gl.b{top:100%}
 /* scroll progress: the two side lines fill with ink, top mark to bottom mark, as you read. RGB light or CMYK ink.
    --p (0..1) = how far down the page you are; --hc = colour of the section you are in (both set by JS) */
-.prog{position:absolute;top:0;bottom:0;width:2px;translate:-50% 0;border-radius:2px;
+.prog{position:absolute;top:0;bottom:0;width:var(--pw);margin-left:calc(var(--pw)/-2);border-radius:2px;
   background:linear-gradient(180deg,var(--c1),var(--c2) 36%,var(--c3) 70%,var(--c4));
   clip-path:inset(0 0 calc((1 - var(--p,0))*100%) 0)}
 [data-mode="cmyk"] .prog{mix-blend-mode:multiply}
 /* the dot at the tip, with a ring in the colour of the section you are in; it starts on the top mark and ends on the bottom one */
-.head{position:absolute;top:calc(var(--p,0)*100%);width:10px;height:10px;translate:-50% -50%;border-radius:50%;
+.head{position:absolute;top:calc(var(--p,0)*100%);width:var(--hs);height:var(--hs);margin:calc(var(--hs)/-2) 0 0 calc(var(--hs)/-2);border-radius:50%;
   background:var(--hc,var(--c1));box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--hc,var(--c1));transition:background .3s,box-shadow .3s}
 [data-mode="rgb"] .head{border-radius:3px}  /* square on screen, round in print */
 /* the marks are hollow, so the lines run on inside them and meet in the middle */
-.mk{position:absolute;width:15px;height:15px;translate:-50% -50%;background:none;border:1.5px solid var(--mut2);border-radius:3px}
-.mk.t{top:calc(-1*var(--inset))}.mk.b{bottom:calc(-1*var(--inset));translate:-50% 50%}
+.mk{position:absolute;width:var(--ms);height:var(--ms);margin:calc(var(--ms)/-2) 0 0 calc(var(--ms)/-2);background:none;border:1.5px solid var(--mut2);border-radius:3px}
+.mk.t{top:calc(-1*var(--inset))}.mk.b{top:calc(100% + var(--inset))}
 .mk.l{left:calc(-1*var(--inset))}.mk.r{left:calc(100% + var(--inset))}
 [data-mode="cmyk"] .mk{border-radius:50%;border-color:var(--tx);background:linear-gradient(var(--tx),var(--tx)) center/1px 100% no-repeat,linear-gradient(var(--tx),var(--tx)) center/100% 1px no-repeat}
 /* the dotted dividers between sections, inside the card */
