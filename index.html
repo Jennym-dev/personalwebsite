@@ -85,14 +85,14 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .gl.h{left:0;right:0;height:var(--w);margin-top:calc(var(--w)/-2);background:repeating-linear-gradient(to right,var(--grid) 0 var(--dash),transparent var(--dash) calc(var(--dash) + var(--gap)))}
 .gl.l,.prog.l,.head.l{left:0}.gl.r,.prog.r,.head.r{left:100%}.gl.t{top:0}.gl.b{top:100%}
 /* scroll progress: the two side lines fill with ink, top mark to bottom mark, as you read. RGB light or CMYK ink.
-   --p (0..1) = how far down the page you are; --hc = colour of the section you are in (both set by JS) */
+   --p (0..1) = how far down the page you are; --hc = the gradient's colour right where the dot sits (both set by JS) */
 .prog{position:absolute;top:0;bottom:0;width:var(--pw);margin-left:calc(var(--pw)/-2);border-radius:2px;
   background:linear-gradient(180deg,var(--c1),var(--c2) 36%,var(--c3) 70%,var(--c4));
   clip-path:inset(0 0 calc((1 - var(--p,0))*100%) 0)}
 [data-mode="cmyk"] .prog{mix-blend-mode:multiply}
 /* the dot at the tip, with a ring in the colour of the section you are in; it starts on the top mark and ends on the bottom one */
 .head{position:absolute;top:calc(var(--p,0)*100%);width:var(--hs);height:var(--hs);margin:calc(var(--hs)/-2) 0 0 calc(var(--hs)/-2);border-radius:50%;
-  background:var(--hc,var(--c1));box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--hc,var(--c1));transition:background .3s,box-shadow .3s}
+  background:var(--hc,var(--c1));box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--hc,var(--c1))}
 [data-mode="rgb"] .head{border-radius:3px}  /* square on screen, round in print */
 /* the marks are hollow, so the lines run on inside them and meet in the middle */
 .mk{position:absolute;width:var(--ms);height:var(--ms);margin:calc(var(--ms)/-2) 0 0 calc(var(--ms)/-2);background:none;border:1.5px solid var(--mut2);border-radius:3px}
@@ -718,20 +718,34 @@ secs.forEach((s,i)=>{
 });
 menu.forEach(a=>{const s=d.querySelector(a.getAttribute('href'));if(s)a.style.setProperty('--tc',getComputedStyle(s).getPropertyValue('--tc'))});
 let cur=null,raf=0;
+/* The colour of the side-line gradient (c1 0%, c2 36%, c3 70%, c4 100%) at position p, so the dot always
+   matches the line under it. In CMYK the line is multiplied onto the paper, so the dot is too. */
+const hex=v=>{v=v.trim().replace('#','');if(v.length===3)v=v.replace(/./g,'let cur=null,raf=0;let cur=null,raf=0;');return[0,2,4].map(i=>parseInt(v.slice(i,i+2),16))};
+const tip=p=>{
+  const cs=getComputedStyle(r),ink=k=>hex(cs.getPropertyValue(k));
+  const st=[[0,ink('--c1')],[.36,ink('--c2')],[.70,ink('--c3')],[1,ink('--c4')]];
+  let i=0;while(i<st.length-2&&p>st[i+1][0])i++;
+  const [a,ca]=st[i],[b,cb]=st[i+1],t=Math.min(1,Math.max(0,(p-a)/(b-a)));
+  let c=ca.map((v,k)=>v+(cb[k]-v)*t);
+  if(r.dataset.mode==='cmyk'){const bg=hex(cs.getPropertyValue('--bg'));c=c.map((v,k)=>v*bg[k]/255)}
+  return 'rgb('+c.map(Math.round).join(',')+')';
+};
 const rails=d.querySelector('.frame');
 const spy=()=>{
   raf=0;let c=null;
   const max=d.documentElement.scrollHeight-innerHeight;
-  rails.style.setProperty('--p',max>0?Math.min(1,scrollY/max).toFixed(4):0);
+  const p=max>0?Math.min(1,scrollY/max):0;
+  rails.style.setProperty('--p',p.toFixed(4));
+  rails.style.setProperty('--hc',tip(p));
   spots.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=s});
   if(innerHeight+scrollY>=d.documentElement.scrollHeight-4)c=spots[spots.length-1];   // reached the bottom: contact
   if(c===cur)return;cur=c;
-  rails.style.setProperty('--hc',c?c.style.getPropertyValue('--tc'):'var(--c1)');
   menu.forEach(a=>{const on=!!c&&a.getAttribute('href')==='#'+c.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
     if(on&&a.parentNode.scrollWidth>a.parentNode.clientWidth)a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})});
 };
 addEventListener('scroll',()=>{raf||(raf=requestAnimationFrame(spy))},{passive:true});
 addEventListener('resize',spy);spy();
+new MutationObserver(spy).observe(r,{attributes:true,attributeFilter:['data-mode']});   // RGB <-> CMYK: recolour the dot
 
 
 /* ---- Portfolio filter ---- */
